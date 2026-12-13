@@ -75,6 +75,7 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 
 - `PROOF.md`: 下界の定義、定理、証明、検査の範囲
 - `UPPER.md`: 上界の証明の概略
+- `FORMAL.md`: 上界を Lean で形式化する計画
 - `map.html`: PrSS から WBM までの定義日と強さの図 (ブラウザで開く)
 - `tools/bms.js`: BM4 (Goucher の参照定義に合わせた実装)
 - `tools/oney.js`: 1-Y 数列 (Phyrion の定義の独立実装)
