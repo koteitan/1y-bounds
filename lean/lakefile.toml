@@ -14,7 +14,7 @@ rev = "fd800eccc0d345f9d23dddbe86781d92c0de86b0"
 [[require]]
 name = "OneYWoPor"
 git = "https://github.com/koteitan/1y-wo-por.git"
-rev = "d555ade85feeb21d8f042911b4db5c1dc4c06e43"
+rev = "bc30234b315da5d9a0bf4e97164d50953b4de0d4"
 
 [[lean_lib]]
 name = "OneYBounds"

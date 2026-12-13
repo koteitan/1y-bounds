@@ -1,6 +1,6 @@
 # upper.md の形式化の計画
 
-**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述)、M1 (外側の (E1)–(E4) と内部の言語)、M2 (補題 A')、M3 (WO 符号の上の $`R`$ と (S1)–(S3))、M4 (符号に依らないこと、補題 D、補題 E)、M5 (三階の内部の言語、補題 B、上端の述語 $`\mathrm{Top}`$)、M6 (名前、最初の隙間、鎖、補題 C') が済んだ。補題 C' は証明済みである (`Supplied.lemmaC`)。目標の定理は、展開の整礎性 (`WellFounded Step`) だけを仮定とした形で証明済みである (`Supplied.upperBound`)。残るのは、展開の整礎性の証明を import することだけである (5 節)。進捗は [task.md](task.md) にある。Lean のコードは [lean/](../lean/) にある。残りは計画である。[upper.md](../upper.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
+**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述)、M1 (外側の (E1)–(E4) と内部の言語)、M2 (補題 A')、M3 (WO 符号の上の $`R`$ と (S1)–(S3))、M4 (符号に依らないこと、補題 D、補題 E)、M5 (三階の内部の言語、補題 B、上端の述語 $`\mathrm{Top}`$)、M6 (名前、最初の隙間、鎖、補題 C') が済んだ。M7 (結合) も済んだ。補題 C' は証明済みであり (`Supplied.lemmaC`)、目標の定理 `UpperBound` は仮定なしに証明済みである (`OneYBounds.upperBound`)。進捗は [task.md](task.md) にある。Lean のコードは [lean/](../lean/) にある。残りは計画である。[upper.md](../upper.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
 
 ## 0. 要約
 
@@ -37,7 +37,7 @@ def UpperBound : Prop :=
 
 `wo` は 1y-wo-por の `generated_strictWellOrder expansion_wellFounded` で与えられる。これは Goucher の `bm4Type wo` と同じ形である。
 
-Lean のファイルは次のとおりである (計 10,973 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
+Lean のファイルは次のとおりである (計 11,000 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
 
 | ファイル | 内容 |
 |---|---|
@@ -82,6 +82,7 @@ Lean のファイルは次のとおりである (計 10,973 行)。どれも `so
 | [Names.lean](../lean/OneYBounds/Names.lean) | 名前 `Raw`、名前のない最小の型 $`\nu_0`$ と場合 (a)、(b) `gap`、各操作の値の存在 (`val_winK`、`val_winS`、`val_goodK`、`val_goodS`) |
 | [Assemble.lean](../lean/OneYBounds/Assemble.lean) | 証人の始切片の同型に沿った移送 `transfer`、$`R^-`$ の符号の取り替え (`fix_agree`、`sat_fix`)、良い点の増加列 `chain` |
 | [LemmaC.lean](../lean/OneYBounds/LemmaC.lean) | 補題 C' `lemmaC`: 場合 (a) `caseA` (補題 E)、場合 (b) `caseB` (`good_top`)。展開の整礎性だけを仮定とした目標の定理 `upperBound` |
+| [Main.lean](../lean/OneYBounds/Main.lean) | 1y-wo-por の `Por.expansion_wellFounded` を使った、仮定のない目標の定理 `upperBound` と、その順序型の形 `generated_lt_pto₃` |
 
 ## 2. 証明の形
 
@@ -169,7 +170,7 @@ $`M`$ を `theory₃ 1` のモデルとする。
 5. 完全性定理 (`derive₃`) から `theory₃ 1` での導出が得られ、`Presentation₃ 1` の元ができる。
 6. (E3) によってその順序型は $`|\text{1-Y}|`$ より大きい。`oneYType_lt_pto₃_of_lt_type` で目標の命題が従う。
 
-1–6 は、補題 C' (`Final.LemmaC`) と展開の整礎性 (`WellFounded Step`) を仮定とした形で証明済みである (`Final.upperBound`)。補題 C' は証明済みなので (`Supplied.lemmaC`)、目標の定理は展開の整礎性だけを仮定とした形で証明済みである (`Supplied.upperBound`)。
+1–6 は、補題 C' (`Final.LemmaC`) と展開の整礎性 (`WellFounded Step`) を仮定とした形で証明済みである (`Final.upperBound`)。補題 C' は証明済みなので (`Supplied.lemmaC`)、目標の定理は展開の整礎性だけを仮定とした形で証明済みである (`Supplied.upperBound`)。展開の整礎性は 1y-wo-por の `Por.expansion_wellFounded` で与えられるので、目標の定理は仮定なしに証明済みである (`OneYBounds.upperBound`)。
 
 ## 3. 段階
 
@@ -182,29 +183,25 @@ $`M`$ を `theory₃ 1` のモデルとする。
 | M4 (済) | 符号に依らないこと、補題 D、補題 E (2.4 節の 2–4) | 689 (実績) | z2_eq_bm4 の `OrdinalChart`、`OrdinalTypes` |
 | M5 (済) | 三階の内部の言語、補題 B、上端の述語 (2.4 節の 5) | 1,624 (実績) | `Reduct` の翻訳、M3 の再帰の形 |
 | M6 (済) | $`\mathrm{Top}`$ が符号に依らないこと、名前、最初の隙間、鎖、補題 C' (2.4 節の 6、7) | 1,960 (実績) | z2_eq_bm4 の `FirstGap`、`OrdinalTypes` |
-| M7 (一部済) | 結合と目標の定理: 展開の整礎性を仮定とした形は済。残りは展開の整礎性の import (5 節) | | 1y-wo-por の `Por.expansion_wellFounded` |
+| M7 (済) | 結合と目標の定理 | 65 (実績) | 1y-wo-por の `Por.expansion_wellFounded` |
 
-済んだ部分は 10,973 行である。以前の計画では、モデルの内部に $`L`$ を作る段 (15,000–30,000 行) があったが、2.4 節の名前の方法で要らなくなった。
+済んだ部分は 11,000 行である。以前の計画では、モデルの内部に $`L`$ を作る段 (15,000–30,000 行) があったが、2.4 節の名前の方法で要らなくなった。
 
 ## 4. 依存とライセンス
 
 - z2_eq_bm4 と hzyhhzy の proof-theoretic-ordinal-results には、ライセンスの表示がない。hzyhhzy と同じく、lake の依存として固定した版を取得するだけにし、コードは写さない。
 - 1y-wo-por (Apache-2.0。Phyrion のコードの改変を含む) も lake の依存とする。コードを写したり改変したりする場合は、THIRDPARTY.md に出典と著作権表示を書く。
-- ツールチェーンは z2_eq_bm4 に合わせて Lean v4.33.0-rc1 にした。1y-wo-por は v4.33.1 用だが、ZeroY/、OneY/、Por/BMS/ は Lean のコアしか import しないので、v4.33.0-rc1 でそのまま組めた (確かめた)。依存の版は [lakefile.toml](../lean/lakefile.toml) で固定している (z2_eq_bm4 は `fd800ec`、1y-wo-por は `d555ade`)。
+- ツールチェーンは z2_eq_bm4 に合わせて Lean v4.33.0-rc1 にした。1y-wo-por は v4.33.1 と Mathlib v4.33.1 用だが、ZeroY/、OneY/、Por/BMS/ は Lean のコアしか import せず、Por/ の残りは Mathlib の 3 つのモジュール (`Mathlib.Algebra.Order.BigOperators.Group.List`、`Mathlib.Data.List.GetD`、`Mathlib.SetTheory.Cardinal.Regular`) しか import しないので、v4.33.0-rc1 と z2_eq_bm4 の Mathlib (`eba3d88`) でそのまま組めた (確かめた)。依存の版は [lakefile.toml](../lean/lakefile.toml) で固定している (z2_eq_bm4 は `fd800ec`、1y-wo-por は `bc30234`)。
 
 ## 5. 未確定の点
 
 | 点 | 内容 |
 |---|---|
-| 展開の整礎性の import | 1y-wo-por の `Por.expansion_wellFounded` は展開の整礎性を無条件に証明している。しかし Por/ は Mathlib 全体を import し、共有している Mathlib (z2_eq_bm4 の版) は z2_eq_bm4 が使う部分しかビルドされていないので、組めなかった。今は (E2) と順序型の比較が `WellFounded Step` を仮定に取る。`Por.expansion_wellFounded` の型は `WellFounded Step` と同じなので、import できれば `Supplied.upperBound Por.expansion_wellFounded` で目標の定理が閉じる。この版の Mathlib 全体 (8,278 モジュールのうち 772 がビルド済み) を用意するか、Por/ の `import Mathlib` (Por/Tuple.lean の 1 か所) を必要なモジュールだけにするかを決める |
 | `pto₃` が自明でないこと | 標準モデルでの健全性から `pto₃ k` はどの表示の順序型以上でもあるが、表示の例 (たとえば $`\omega`$) はまだ作っていない。M2 と M3 の道具で作れる |
 
 ## 6. 次の作業
 
-M0–M6 は済んだ。残るのは 5 節の展開の整礎性の import だけである。
-
-1. Mathlib の用意の方法を決める (5 節)。
-2. Por/WellOrdering.lean を import し、`Supplied.upperBound Por.expansion_wellFounded` で `UpperBound` を無条件に証明する。
+M0–M7 は済み、上界の形式化は終わった。残るのは 5 節の点である。
 
 Goucher の z2_eq_bm4 の Converse/ (約 12,000 行) は、BM4 について同じ形の議論 (自由に生成した枠、有限の証書、モデルの中での検査器の健全性) を形式化している。ライセンスの表示がないのでコードは写さず、import して使える部分 (たとえば `Source/Constructible/` の原始再帰的な関係の算術化) を使う。
 

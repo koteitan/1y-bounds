@@ -27,7 +27,7 @@
   - 🚨 1-2 定理 B $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|`$
     - 🚨 1-2-1 $`|Z_2| \le |\Pi^2_0\text{-}\mathsf{CA}_0|`$
     - 🚨 1-2-2 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ は $`\mathcal L_2`$ の文について $`Z_2`$ の保存拡大
-  - 🚨 1-3 上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+  - ✅️ 1-3 上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
     <details><summary>子 4 行、すべて ✅️</summary>
 
     - ✅️ 1-3-1 表示の順序型が $`|\text{1-Y}|`$ より大きければ $`|\text{1-Y}| \lt |\Pi^2_k\text{-}\mathsf{CA}_0|`$

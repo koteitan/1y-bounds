@@ -11,8 +11,8 @@ $`|\Pi^x_y\text{-}\mathsf{CA}_0|`$ の形の上界としては $`x = 2`$, $`y = 
 **状態.**
 
 - 証明は、順序 $`P`$ の構成 (1 節)、補題 A' (3 節)、補題 C' (5 節) と、それらの結合 (6 節) からなる。
-- 1 節の $`|\text{1-Y}| \lt \mathrm{otp}(P)`$、補題 A'、補題 C'、結合は Lean で検査した ([docs/plan.md](docs/plan.md))。Lean の定理 `Supplied.upperBound` は、1-Y の展開の整礎性を仮定として、目標の不等式を結論する。
-- 展開の整礎性は [1y-wo-por](https://github.com/koteitan/1y-wo-por) で Lean で証明されている (`Por.expansion_wellFounded`)。型理論での証明なので強さの上界には使えないが、1 節の外側の事実として使うのは問題ない。この定理はまだ取り込んでいない。
+- 1 節の $`|\text{1-Y}| \lt \mathrm{otp}(P)`$、補題 A'、補題 C'、結合は Lean で検査した ([docs/plan.md](docs/plan.md))。Lean の定理 `OneYBounds.upperBound` は、仮定なしに目標の不等式を結論する。
+- 展開の整礎性は [1y-wo-por](https://github.com/koteitan/1y-wo-por) で Lean で証明されている (`Por.expansion_wellFounded`)。型理論での証明なので強さの上界には使えないが、1 節の外側の事実として使うのは問題ない。Lean のプロジェクトはこの定理を import して使う。
 - Phyrion は $`Z_3`$ での上界を未確定としている ([1y-well-ordering-proof.md](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-well-ordering-proof.md) 冒頭)。本稿の概略が正しければ、それより強い上界になる。
 
 意味の層には 1y-wo-por の関係 $`R`$ を使う。1y-wo-por は、Phyrion の証明 ([Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)) の組合せの層をそのまま使い、意味の層を patterns of resemblance による関係に取り替えて、1-Y の整礎性を Lean で証明したものである。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ と $`|T|`$ の定義は [lower.md の 1.4 節](lower.md#14-理論と証明論的順序数) のとおりである。
@@ -196,7 +196,7 @@ R^-(i,\eta,x,y) :\iff \eta \le x \lt y \land \forall \Phi\, \forall f\, \bigl(\m
 
 **定理 (概略).** $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は $`P`$ の整礎性を証明する。したがって $`|\text{1-Y}| \lt \mathrm{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|`$ である。
 
-*証明.* 補題 C' と補題 A' により、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルで $`\mathrm{WO}(P)`$ が成り立つ。完全性定理により導出がある。1 節の外側の事実と合わせる。補題 C' とこの結合は Lean で検査した (`Supplied.lemmaC`、`Supplied.upperBound`)。 $`\square`$
+*証明.* 補題 C' と補題 A' により、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルで $`\mathrm{WO}(P)`$ が成り立つ。完全性定理により導出がある。1 節の外側の事実と合わせる。補題 C' とこの結合は Lean で検査した (`Supplied.lemmaC`、`OneYBounds.upperBound`)。 $`\square`$
 
 **注.**
 
@@ -250,5 +250,4 @@ T_{\mathrm{1Y}} = \Pi^2_0\text{-}\mathsf{CA}_0 + \text{「上端の述語 } \mat
 
 | 点 | 内容 |
 |---|---|
-| 展開の整礎性の取り込み | 1y-wo-por の Lean の定理を、この Lean プロジェクトにまだ取り込んでいない |
 | 補題 B の一般の形 | 充足クラスをとる形は概略である。5 節で使う形 (充足クラスをとらない場合) は Lean で検査した (`ClassRec.exists_fix`) |

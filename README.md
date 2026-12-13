@@ -17,7 +17,7 @@ $`k = 0`$ である。
 
 ここで $`o(s)`$ は 1-Y の標準列 $`s`$ の順序数、$`|\text{1-Y}|`$ は標準列全体の辞書式順序の順序型である。
 
-上界は $`x = 2`$, $`y = 1`$ である (Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている)。
+上界は $`x = 2`$, $`y = 1`$ である (Lean で検査済み)。
 
 ```math
 |\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
@@ -48,7 +48,7 @@ $`k = 0`$ である。
 | $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy と Goucher の Lean 証明 |
 | 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
 | one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md)。Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md)。Lean で検査済み |
 
 ## 計算機検査
 

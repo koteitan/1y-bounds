@@ -29,7 +29,7 @@ $`q_m = (1,2,4,\ldots,2^m)`$ と書く。$`o(s)`$ は 1-Y 数列 $`s`$ の順序
 | 補題 3.6 (種の等式)、補題 3.7 (移送) | 本稿の紙の証明 + 計算機検査 |
 | 定理 A と系の組み立て | 本稿の紙の証明 |
 | 定理 B | 本稿の紙の証明 (標準的なモデル論の議論) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 ([upper.md](upper.md))。Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 ([upper.md](upper.md))。Lean で検査済み |
 
 本稿の部分は Lean で形式化していない。計算機検査の範囲は 6 節にある。
 
@@ -352,7 +352,7 @@ $`Z_2 \nvdash \theta`$ なら、$`Z_2 + \lnot\theta`$ のモデルをこのよ�
 
 $`k \ge 1`$ なら $`\Pi^2_k\text{-}\mathsf{CA}_0`$ は $`\Pi^2_1\text{-}\mathsf{CA}_0`$ を含むので、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \ge |\Pi^2_1\text{-}\mathsf{CA}_0| \gt |\text{1-Y}|`$ である。よって、この概略が正しければ、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たす $`k`$ は $`0`$ だけである。
 
-概略のうち、補題 A' (供給文から整礎性を導く部分)、補題 C' ($`\Pi^2_1\text{-}\mathsf{CA}_0`$ のモデルで供給文を満たす集合を作る部分)、それらの結合は Lean で検査した。展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている (upper.md 8 節)。
+概略のうち、補題 A' (供給文から整礎性を導く部分)、補題 C' ($`\Pi^2_1\text{-}\mathsf{CA}_0`$ のモデルで供給文を満たす集合を作る部分)、それらの結合は Lean で検査した。1-Y の展開の整礎性は 1y-wo-por の Lean の証明を使う。
 
 下界 $`|Z_2|`$ と上界 $`|\Pi^2_1\text{-}\mathsf{CA}_0|`$ の間は広い。以下は 1-Y の実際の強さについての見込みであって、証明ではない。
 

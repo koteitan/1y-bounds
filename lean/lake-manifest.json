@@ -19,10 +19,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "d555ade85feeb21d8f042911b4db5c1dc4c06e43",
+   "rev": "bc30234b315da5d9a0bf4e97164d50953b4de0d4",
    "name": "OneYWoPor",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "d555ade85feeb21d8f042911b4db5c1dc4c06e43",
+   "inputRev": "bc30234b315da5d9a0bf4e97164d50953b4de0d4",
    "inherited": false,
    "configFile": "lakefile.toml"
   },
