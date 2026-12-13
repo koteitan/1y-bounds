@@ -1,5 +1,5 @@
 'use strict';
-// Checks of the staircase simulation (PROOF.md, sections 2 and 3).
+// Checks of the staircase simulation (lower.md, sections 2 and 3).
 // Usage: node tools/check-simulation.js hMin hMax maxCols maxN
 //   For every h in [hMin, hMax], every generated matrix X with X != A_{h+1} that is
 //   reached from A_{h+1} = (0^{h+1})(1^{h+1}) by expansions with parameters <= maxN

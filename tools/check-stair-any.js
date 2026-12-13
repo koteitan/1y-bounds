@@ -1,5 +1,5 @@
 'use strict';
-// Checks Lemmas 3.2 and 3.3 of PROOF.md on ALL matrices X with at most h rows,
+// Checks Lemmas 3.2 and 3.3 of lower.md on ALL matrices X with at most h rows,
 // at most maxCols columns and entries at most maxVal (not only generated ones):
 //   Lemma 3.2: for r <= h-2, the r-parent of the image of column i in St_h(X) is the
 //              image of the r-parent of i in X, or P_{h-2} when i has no r-parent;

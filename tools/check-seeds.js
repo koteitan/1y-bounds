@@ -1,5 +1,5 @@
 'use strict';
-// Lemma 3.6 of PROOF.md for m, h up to the given bound:
+// Lemma 3.6 of lower.md for m, h up to the given bound:
 //   (i)   E_m((1,3)) = q_m = (1,2,4,...,2^m)        (1-Y)
 //   (ii)  q_m is one-layer
 //   (iii) D(q_m) = R_m = (pi_0, ..., pi_m) with m rows

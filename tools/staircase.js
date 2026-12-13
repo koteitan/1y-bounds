@@ -1,7 +1,7 @@
 'use strict';
 // The staircase map St_h from BMS matrices with at most h rows to matrices of
 // one-layer 1-Y sequences, and the explicit descent used in case (C) of the
-// simulation lemma (PROOF.md, section 3).
+// simulation lemma (lower.md, section 3).
 const BMS = require('./bms.js');
 
 // Prefix column P_j (0 <= j <= h-1): P_j[r] = max(j - r, 0) for r < h.

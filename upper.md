@@ -1,6 +1,6 @@
 # 1-Y の上界: $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ (証明の概略)
 
-[PROOF.md](PROOF.md) の下界と合わせると次の不等式になる。
+[lower.md](lower.md) の下界と合わせると次の不等式になる。
 
 ```math
 |\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| < |\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
@@ -15,7 +15,7 @@ $`|\Pi^x_y\text{-}\mathsf{CA}_0|`$ の形の上界としては $`x = 2`$, $`y = 
 
 Phyrion は $`Z_3`$ での上界を未確定としている ([1y-well-ordering-proof.md](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-well-ordering-proof.md) 冒頭)。本稿の概略が正しければ、それより強い上界になる。
 
-記号は Phyrion のノートに従う。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ と $`|T|`$ の定義は [PROOF.md の 1.4 節](PROOF.md#14-理論と証明論的順序数) のとおりである。
+記号は Phyrion のノートに従う。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ と $`|T|`$ の定義は [lower.md の 1.4 節](lower.md#14-理論と証明論的順序数) のとおりである。
 
 ## 1. Phyrion の ZFC 証明の構成
 
@@ -101,7 +101,7 @@ $`T \supseteq \mathsf{ATR}_0`$ が $`\mathsf S`$ を証明すれば、$`T`$ は 
 
 ## 6. $`Z_2`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の間
 
-**$`k`$ の境界.** PROOF.md の下界とこの上界を合わせると
+**$`k`$ の境界.** lower.md の下界とこの上界を合わせると
 
 ```math
 |\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \le o((1,3)) < |\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| .

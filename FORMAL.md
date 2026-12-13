@@ -1,14 +1,14 @@
-# UPPER.md の形式化の計画
+# upper.md の形式化の計画
 
-**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述) まで済んだ。Lean のコードは [lean/](lean/) にある。M1 以降は計画である。[UPPER.md](UPPER.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
+**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述) まで済んだ。Lean のコードは [lean/](lean/) にある。M1 以降は計画である。[upper.md](upper.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
 
 ## 0. 要約
 
 - 目標は 1 節の命題 `UpperBound` を証明することである。$`|\Pi^2_k\text{-}\mathsf{CA}_0|`$ は、Goucher の $`|Z_2|`$ の定義を三階の言語に広げて定める。
 - 証明は Goucher と同じく完全性定理を通す。$`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルで、ある再帰的な順序 $`P`$ の最小元原理が成り立つことを示す。$`P`$ の順序型は $`|\text{1-Y}|+1`$ 以上にとる。
-- UPPER.md の概略を、形式化しやすい形に三か所組み替える。
+- upper.md の概略を、形式化しやすい形に三か所組み替える。
 
-| 部分 | UPPER.md | この計画 |
+| 部分 | upper.md | この計画 |
 |---|---|---|
 | 意味の層 | $`L_{\omega_1}`$ 上の真理の塔、Skolem 閉包、Mostowski 崩壊 | 順序数の上の関係 $`R`$ ([1y-wo-por](https://github.com/koteitan/1y-wo-por) の patterns of resemblance による意味の層) |
 | 補題 A | 組合せの層をモデルの内部で証明し直す | 証書 (Goucher の方法)。モデルの内部では検査器の健全性だけを示す |
@@ -23,7 +23,7 @@ Goucher の論理ライブラリ ([z2_eq_bm4](https://github.com/apgoucher/z2_eq
 | 名前 | 内容 |
 |---|---|
 | `sig₃` | ソートは数・集合・クラスの 3 つ。関数は $`0, S, +, \cdot`$。関係は「数 $`\in`$ 集合」と「集合 $`\in`$ クラス」の 2 つ |
-| `theory₃ k` | [PROOF.md の 1.4 節](PROOF.md#14-理論と証明論的順序数) の $`\Pi^2_k\text{-}\mathsf{CA}_0`$ の公理 |
+| `theory₃ k` | [lower.md の 1.4 節](lower.md#14-理論と証明論的順序数) の $`\Pi^2_k\text{-}\mathsf{CA}_0`$ の公理 |
 | `Presentation₃ k` | Goucher の `Presentation` の欄 (算術的な比較論理式、再帰性、推移性、比較可能性) と、`theory₃ k` での最小元原理の Hilbert 導出 |
 | `pto₃ k` | `Presentation₃ k` 全体にわたる順序型の上限。これが $`|\Pi^2_k\text{-}\mathsf{CA}_0|`$ である |
 | `oneYType wo` | 生成された 1-Y 数列全体 `GeneratedExpr` の辞書式順序 `GeneratedLt` の順序型。定義は 1y-wo-por の [OneY/Dynamics.lean](https://github.com/koteitan/1y-wo-por/blob/main/OneY/Dynamics.lean) (Phyrion の定義) |
@@ -106,8 +106,8 @@ $`\mathsf S`$ は次の主張である。
 1y-wo-por の意味の層 (Por/、約 800 行) をモデルの内部で行う。
 
 1. **R.** 可算順序数 (WO 符号) の上の $`R`$ を、$`(b,k,\eta)`$ についての再帰で定める ($`\mathsf{ATR}_0`$)。各段は可算構造の上の $`\Sigma_1`$ 真理なので算術的である。(S2) は 1y-wo-por の設計ノートの 4.3 節と 4.4 節、(S3) は 4.5 節の議論を、内部の論理式で行う。
-2. **上端.** 1y-wo-por は上端を $`\omega_1`$ とし、閉包点 $`\mathrm{next}(\gamma)`$ を作るところで可算個の証人を選ぶ (選択公理と $`\omega_1`$ の正則性)。$`\Pi^2_1\text{-}\mathsf{CA}_0`$ はこれを証明しない。Feferman–Lévy のモデルでは $`\omega_1`$ の共終数が $`\omega`$ だが、その $`(\mathbb N, \mathcal P(\mathbb N), \mathcal P(\mathcal P(\mathbb N)))`$ は内包公理をすべて満たすからである。そこで UPPER.md の 4 節と同じく、上端を $`\kappa = \omega_1^L`$ にとり、証人の符号を $`\lt_L`$-最小のものにする。
-3. **上端の述語.** $`\mathrm{Top}_j(\xi,x) :\iff R(j,\xi,x,\kappa)`$ を、$`(k,\eta) \in \omega \times \kappa`$ についての長さ $`\omega \cdot \kappa`$ の再帰で作る。各段はクラス構造の上の $`\Sigma_1`$ 真理なので、型 2 の量化子を含まない ($`\Pi^2_0`$ の作用素)。場合 $`\mathsf H`$ ($`\kappa = \omega_1`$) では第三階の超限再帰 (UPPER.md の補題 B) を使う。場合 $`\lnot\mathsf H`$ ($`\kappa`$ が可算) では $`\mathsf{ATR}_0`$ で足りる。
+2. **上端.** 1y-wo-por は上端を $`\omega_1`$ とし、閉包点 $`\mathrm{next}(\gamma)`$ を作るところで可算個の証人を選ぶ (選択公理と $`\omega_1`$ の正則性)。$`\Pi^2_1\text{-}\mathsf{CA}_0`$ はこれを証明しない。Feferman–Lévy のモデルでは $`\omega_1`$ の共終数が $`\omega`$ だが、その $`(\mathbb N, \mathcal P(\mathbb N), \mathcal P(\mathcal P(\mathbb N)))`$ は内包公理をすべて満たすからである。そこで upper.md の 4 節と同じく、上端を $`\kappa = \omega_1^L`$ にとり、証人の符号を $`\lt_L`$-最小のものにする。
+3. **上端の述語.** $`\mathrm{Top}_j(\xi,x) :\iff R(j,\xi,x,\kappa)`$ を、$`(k,\eta) \in \omega \times \kappa`$ についての長さ $`\omega \cdot \kappa`$ の再帰で作る。各段はクラス構造の上の $`\Sigma_1`$ 真理なので、型 2 の量化子を含まない ($`\Pi^2_0`$ の作用素)。場合 $`\mathsf H`$ ($`\kappa = \omega_1`$) では第三階の超限再帰 (upper.md の補題 B) を使う。場合 $`\lnot\mathsf H`$ ($`\kappa`$ が可算) では $`\mathsf{ATR}_0`$ で足りる。
 4. **鎖.** $`c_0 = \lambda(0)`$, $`c_{t+1} = \lambda(c_t)`$ とする (1y-wo-por の設計ノートの 3.6 節)。$`c_t \lt \kappa`$ は、場合 $`\mathsf H`$ では証人の符号の列が一つの実数になることから従う。場合 $`\lnot\mathsf H`$ では $`L`$ の中で $`\kappa`$ が正則であることから従う。
 5. **(S4).** 設計ノートの 4.8 節 (上端の述語の絶対性) と 4.9 節を内部で行う。$`\alpha`$ と $`\prec`$ は $`\rho = \sup_t c_t`$ の WO 符号からとる。
 
@@ -144,7 +144,7 @@ $`M`$ を `theory₃ 1` のモデルとする。
 
 | 点 | 内容 |
 |---|---|
-| 場合 $`\lnot\mathsf H`$ の紙の証明 | 鎖が $`\kappa`$ 未満に収まることを、$`L`$ の中の正則性から導く議論は、まだ紙で細部まで書いていない。最初に UPPER.md を書き直す |
+| 場合 $`\lnot\mathsf H`$ の紙の証明 | 鎖が $`\kappa`$ 未満に収まることを、$`L`$ の中の正則性から導く議論は、まだ紙で細部まで書いていない。最初に upper.md を書き直す |
 | 選択公理を使わない構成 | $`L`$ を使わずに $`\mathsf S`$ を示す方法があれば、M4 が要らなくなる。まだ検討していない |
 | 算術化 | $`P`$ を Goucher の算術的な論理式として書くには、検査器と 1-Y の展開の計算を論理式にする必要がある |
 | (E3) | Kleene–Brouwer 順序の順序型と木の階数の比較は標準的だが、Lean の証明はまだない |
@@ -152,7 +152,7 @@ $`M`$ を `theory₃ 1` のモデルとする。
 
 ## 6. 次の作業
 
-1. UPPER.md の書き直し: 意味の層を 1y-wo-por の $`R`$ に、補題 A を証書に替え、場合 $`\lnot\mathsf H`$ を細部まで書く。
+1. upper.md の書き直し: 意味の層を 1y-wo-por の $`R`$ に、補題 A を証書に替え、場合 $`\lnot\mathsf H`$ を細部まで書く。
 2. M1 の (E2) と (E3): 型理論だけで済み、依存も 1y-wo-por だけである。
 3. M1 の (E1): 自由な枠を定義し、1 段の補題 `expand_lastRepresentation_lower` を適用して証書の存在を示す。
 

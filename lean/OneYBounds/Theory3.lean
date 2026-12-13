@@ -6,7 +6,7 @@ import Z2BM4.Source.ComparisonEvidence
 # Third-order arithmetic: the language and the theories Π²ₖ-CA₀
 
 The language has three sorts: numbers, sets (type 1) and classes (type 2).
-The axioms of `theory₃ k` are those of PROOF.md §1.4:
+The axioms of `theory₃ k` are those of lower.md §1.4:
 
 * basic arithmetic,
 * extensionality for sets and for classes,
@@ -155,7 +155,7 @@ end L3
 
 open L3
 
-/-- The axioms of Π²ₖ-CA₀ (PROOF.md §1.4). Comprehension bodies are
+/-- The axioms of Π²ₖ-CA₀ (lower.md §1.4). Comprehension bodies are
 parameterized Π²ₖ formulas; the axiom is the universal closure over the
 parameters. -/
 inductive theory₃ (k : Nat) : Theory sig₃ where

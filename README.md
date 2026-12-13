@@ -23,7 +23,7 @@ $`k = 0`$ である。
 |\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
 ```
 
-よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [UPPER.md](UPPER.md) の 6 節にある。
+よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [upper.md](upper.md) の 6 節にある。
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、すべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
 
 ## 方法
@@ -39,7 +39,7 @@ $`k = 0`$ である。
 2. 本稿は、この列の存在を表す $`\Sigma^1_2`$ 文 $`\mathsf S`$ をとり、$`\mathsf{ATR}_0 + \mathsf S`$ が 1-Y の整礎性を証明することを概略で示す。
 3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の真理述語の超限反復) を証明し、$`\kappa = \omega_1^L`$ とおいて $`\lt_L`$ で選択公理を置き換えると $`\mathsf S`$ を証明する。
 
-下界の詳しい定義と証明は [PROOF.md](PROOF.md)、上界の概略は [UPPER.md](UPPER.md) にある。
+下界の詳しい定義と証明は [lower.md](lower.md)、上界の概略は [upper.md](upper.md) にある。
 
 ## 何が証明済みか
 
@@ -48,7 +48,7 @@ $`k = 0`$ である。
 | $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy と Goucher の Lean 証明 |
 | 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
 | one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 (UPPER.md)。どちらも未検査 |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 (upper.md)。どちらも未検査 |
 
 ## 計算機検査
 
@@ -69,14 +69,14 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 | `tools/check-stair-any.js` | 階段写像の補題 (任意の行列で) |
 | `tools/check-simulation.js` | 生成行列 $`X`$ ごとに、$`\mathrm{St}_h(X)`$ から $`\mathrm{St}_h(X[N])`$ への道と、その各段の 1-Y への移送 |
 
-結果は `results/` にある。すべて失敗 0 である。範囲は [PROOF.md の 6 節](PROOF.md#6-計算機検査) にある。
+結果は `results/` にある。すべて失敗 0 である。範囲は [lower.md の 6 節](lower.md#6-計算機検査) にある。
 
 ## ファイル
 
-- `PROOF.md`: 下界の定義、定理、証明、検査の範囲
-- `UPPER.md`: 上界の証明の概略
+- `lower.md`: 下界の定義、定理、証明、検査の範囲
+- `upper.md`: 上界の証明の概略
 - `FORMAL.md`: 上界を Lean で形式化する計画
-- `map.html`: PrSS から WBM までの定義日と強さの図 (ブラウザで開く)
+- `map.html`: PrSS から WBM までの定義日と強さの図。公開版は [koteitan.github.io/1y-bounds/map.html](https://koteitan.github.io/1y-bounds/map.html)
 - `tools/bms.js`: BM4 (Goucher の参照定義に合わせた実装)
 - `tools/oney.js`: 1-Y 数列 (Phyrion の定義の独立実装)
 - `tools/zeroy.js`: 0-Y の符号化 $`D`$ と復号 $`F`$

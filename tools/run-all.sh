@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs every check of PROOF.md section 6 with ranges that finish in a few minutes.
-# The ranges recorded in results/ are larger; see PROOF.md section 6.
+# Runs every check of lower.md section 6 with ranges that finish in a few minutes.
+# The ranges recorded in results/ are larger; see lower.md section 6.
 # Set ENGINE=PATH/TO/engine.js (y1/engine.js of Phyrion1343/1Y-Well-Ordering-Lean)
 # to include the cross-check against Phyrion's implementation.
 set -e
