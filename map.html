@@ -140,14 +140,14 @@
     <h2>読み方</h2>
     <ul>
       <li>縦軸は順序だけを表す。Π<sup>i</sup><sub>j</sub>-CA<sub>0</sub> を高さ (i−1) + 1 − 2<sup>−j</sup> に置いた。順序数の大きさには比例しない。</li>
-      <li>Π<sup>i</sup><sub>0</sub>-CA<sub>0</sub> は Z<sub>i</sub> と同じ順序数を持つ (i = 2 は <a href="PROOF.md">PROOF.md</a> の定理 B。i ≥ 3 も同じ議論)。Π<sup>1</sup><sub>0</sub>-CA<sub>0</sub> は ACA<sub>0</sub> である。</li>
+      <li>Π<sup>i</sup><sub>0</sub>-CA<sub>0</sub> は Z<sub>i</sub> と同じ順序数を持つ (i = 2 は <a href="https://github.com/koteitan/1y-bounds/blob/main/PROOF.md">PROOF.md</a> の定理 B。i ≥ 3 も同じ議論)。Π<sup>1</sup><sub>0</sub>-CA<sub>0</sub> は ACA<sub>0</sub> である。</li>
       <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値、帯は証明されている範囲である。帯の端の線は証明された境界で、線のない下端は下界の証明がないことを表す。帯の上端には、証明された上界のうち軸の上に置けるものを使った。</li>
       <li>Z<sub>ω</sub> より上に ZFC と Lean の理論の目盛りを置いた。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (<a href="https://github.com/digama0/lean-type-theory" target="_blank" rel="noopener">Carneiro</a>)。Lean で整礎性を証明した体系の順序数は、Lean の理論の順序数より小さい。</li>
       <li>横軸は定義の日付である。</li>
     </ul>
     <h2>範囲について</h2>
     <ul>
-      <li><b>1-Y</b>: 下界 |Z<sub>2</sub>| ≤ o((1,3)) &lt; |1-Y| は <a href="PROOF.md">PROOF.md</a> で証明した (o((1,3)) = |Z<sub>2</sub>| は既知)。上界 |1-Y| &lt; |ZFC| は Phyrion1343 の ZFC での証明 (紙の証明) による。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張している。これはより強い上界だが、軸の上の位置が分からないので図には描いていない。|1-Y| &lt; |Π<sup>2</sup><sub>1</sub>-CA<sub>0</sub>| は Claude が書いた未検証の概略 (<a href="UPPER.md">UPPER.md</a>) で、図には描いていない。</li>
+      <li><b>1-Y</b>: 下界 |Z<sub>2</sub>| ≤ o((1,3)) &lt; |1-Y| は <a href="https://github.com/koteitan/1y-bounds/blob/main/PROOF.md">PROOF.md</a> で証明した (o((1,3)) = |Z<sub>2</sub>| は既知)。上界 |1-Y| &lt; |ZFC| は Phyrion1343 の ZFC での証明 (紙の証明) による。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張している。これはより強い上界だが、軸の上の位置が分からないので図には描いていない。|1-Y| &lt; |Π<sup>2</sup><sub>1</sub>-CA<sub>0</sub>| は Claude が書いた未検証の概略 (<a href="https://github.com/koteitan/1y-bounds/blob/main/UPPER.md">UPPER.md</a>) で、図には描いていない。</li>
       <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
       <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>
     </ul>
@@ -222,8 +222,8 @@ const SRC = {
   dhPaper: WIKI + 'ユーザーブログ:DeltaEta22223/BM4の停止性証明',
   dhLean: 'https://github.com/koteitan/dh-bms-wf-formal',
   yBlog: WIKI + 'ユーザーブログ:ゆきと/Y数列',
-  proof: 'PROOF.md',
-  upper: 'UPPER.md',
+  proof: 'https://github.com/koteitan/1y-bounds/blob/main/PROOF.md',
+  upper: 'https://github.com/koteitan/1y-bounds/blob/main/UPPER.md',
   kp4: HZY + 'proofs/paper/well-ordering.md',
   phyrion1y: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean',
   phyrionZfc: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md',
