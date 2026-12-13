@@ -122,6 +122,34 @@
     - ✅️ 2-3-1 549건이 통과하는 26개의 분기에서 Lean과 YNySequence의 전개가 일치한다
     - ✅️ 2-3-2 ⛔️를 붙인 7개의 분기는 어떤 입력에서도 실행되지 않는다
     - 🚨 2-3-3 오름차순 판정에서 bad root 단의 해당 위치가 비게 되는 분기는 어떤 입력에서도 실행되지 않는다
+- ✅️ 3 $`|\text{1-Y}| \lt |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+  <details><summary>자식 3행, 모두 ✅️</summary>
+
+  - ✅️ 3-1 보조정리 C' $`T_{\mathrm{1Y}}`$의 모든 모델에서 $`\mathsf S`$
+  - ✅️ 3-2 $`T_{\mathrm{1Y}}`$의 공리는 $`\mathsf{ATR}^3_0`$의 공리이다
+  - ✅️ 3-3 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 모든 모델은 $`\mathsf{ATR}^3_0`$의 모델이다
+
+  </details>
+
+- ✅️ 4 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$
+  <details><summary>자식 4행, 모두 ✅️</summary>
+
+  - ✅️ 4-1 보조정리 A' $`Z_2 + \mathsf S_L`$의 모든 모델에서 $`\mathrm{WO}(P_L)`$
+  - ✅️ 4-2 보조정리 C' $`T_{\lt\omega}`$의 모든 모델에서 $`\mathsf S_L`$
+  - ✅️ 4-3 1-Y에서 씨앗 $`(1, m+1)`$의 순위는 $`\mathrm{otp}(P_{L(m)})`$보다 작다
+  - ✅️ 4-4 $`T_{\mathrm{1Y}}`$의 모든 모델은 $`T_{\lt\omega}`$의 모델이다
+
+  </details>
+
+- ✅️ 5 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$
+  <details><summary>자식 4행, 모두 ✅️</summary>
+
+  - ✅️ 5-1 $`\mathrm{VC}`$의 재귀는 길이 $`\omega`$의 순서 $`\lhd_{\mathrm{layer}}`$를 따른다
+  - ✅️ 5-2 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$의 모든 모델에서 $`\theta^{\le L}_{\mathrm{Top}}`$의 재귀
+  - ✅️ 5-3 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$의 모든 모델은 $`T_{\lt\omega}`$의 모델이다
+  - ✅️ 5-4 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$의 공리는 $`\mathsf{ATR}^3_0`$의 공리이다
+
+  </details>
 
 ## 규칙
 

@@ -122,6 +122,34 @@
     - ✅️ 2-3-1 在 549 例经过的 26 个分支上，Lean 与 YNySequence 的展开一致
     - ✅️ 2-3-2 标有 ⛔️ 的 7 个分支对任何输入都不会被执行
     - 🚨 2-3-3 升序判定时 bad root 所在段的对应位置为空的分支，对任何输入都不会被执行
+- ✅️ 3 $`|\text{1-Y}| \lt |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+  <details><summary>子项 3 行，全部 ✅️</summary>
+
+  - ✅️ 3-1 引理 C' 在 $`T_{\mathrm{1Y}}`$ 的所有模型中 $`\mathsf S`$ 成立
+  - ✅️ 3-2 $`T_{\mathrm{1Y}}`$ 的公理都是 $`\mathsf{ATR}^3_0`$ 的公理
+  - ✅️ 3-3 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的所有模型都是 $`\mathsf{ATR}^3_0`$ 的模型
+
+  </details>
+
+- ✅️ 4 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$
+  <details><summary>子项 4 行，全部 ✅️</summary>
+
+  - ✅️ 4-1 引理 A' 在 $`Z_2 + \mathsf S_L`$ 的所有模型中 $`\mathrm{WO}(P_L)`$
+  - ✅️ 4-2 引理 C' 在 $`T_{\lt\omega}`$ 的所有模型中 $`\mathsf S_L`$ 成立
+  - ✅️ 4-3 种子 $`(1, m+1)`$ 在 1-Y 中的秩小于 $`\mathrm{otp}(P_{L(m)})`$
+  - ✅️ 4-4 $`T_{\mathrm{1Y}}`$ 的所有模型都是 $`T_{\lt\omega}`$ 的模型
+
+  </details>
+
+- ✅️ 5 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$
+  <details><summary>子项 4 行，全部 ✅️</summary>
+
+  - ✅️ 5-1 $`\mathrm{VC}`$ 的递归沿着长度为 $`\omega`$ 的序 $`\lhd_{\mathrm{layer}}`$
+  - ✅️ 5-2 在 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 的所有模型中 $`\theta^{\le L}_{\mathrm{Top}}`$ 的递归成立
+  - ✅️ 5-3 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 的所有模型都是 $`T_{\lt\omega}`$ 的模型
+  - ✅️ 5-4 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 的公理是 $`\mathsf{ATR}^3_0`$ 的公理
+
+  </details>
 
 ## 规则
 

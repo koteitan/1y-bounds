@@ -185,6 +185,8 @@ const REPO_URL = (l) => 'https://github.com/koteitan/1y-bounds' + (l === 'en' ? 
 const PI = (i, j) => `Π<sup>${i}</sup><sub>${j}</sub>-CA<sub>0</sub>`;
 const AL = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const CARNEIRO = 'https://github.com/digama0/lean-type-theory';
+const WOPTO = 'https://github.com/Phyrion1343/WO-PTO-Lean';
+const GOUCHER = 'https://github.com/apgoucher/z2_eq_bm4';
 
 // static markup written here, not data
 const UI = localize({
@@ -242,19 +244,19 @@ const UI = localize({
       <li>가로축은 정의 날짜이다.</li>`),
   rangeH: T5('About the ranges', '範囲について', '关于范围', '關於範圍', '범위에 대하여'),
   range: T5(
-    `<li><b>1-Y</b>: The lower bound is not drawn. The upper bound |1-Y| &lt; |${PI(2, 1)}| is from koteitan's proof in Lean (${AL(REPO_URL('en'), '1y-bounds')}, no hypotheses). It is stronger than the upper bound |1-Y| &lt; |ZFC| from Phyrion1343's proof in ZFC (a paper proof). A paper in hzyhhzy's repository claims to prove the well-foundedness in KP<sub>ω</sub> + "an uncountable ordinal exists", but it is not drawn because its position on the axis is not known.</li>
+    `<li><b>1-Y</b>: The lower bound |Z<sub>2</sub>| &lt; |1-Y| combines two proofs in Lean. Phyrion1343's ${AL(WOPTO, 'WO-PTO-Lean')} proves otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y), and Goucher's ${AL(GOUCHER, 'z2_eq_bm4')} proves |Z<sub>2</sub>| = otp(BM4). Both use the BM4 order of BMS-Well-Ordering-Lean. The upper bound |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| is from koteitan's proof in Lean (${AL(REPO_URL('en'), '1y-bounds')}, no hypotheses). ${PI(2, 0)}<sup>+</sup> is the third-order analogue of ACA<sub>0</sub><sup>+</sup>. Its tick is placed below ${PI(2, 1)}: |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| is proved in Lean, but the strictness is not. This upper bound is stronger than the upper bound |1-Y| &lt; |ZFC| from Phyrion1343's proof in ZFC (a paper proof). A paper in hzyhhzy's repository claims to prove the well-foundedness in KP<sub>ω</sub> + "an uncountable ordinal exists", but it is not drawn because its position on the axis is not known.</li>
       <li><b>weak-magma ω-Y</b>: No proof of a lower bound was found in published sources. The upper bound comes from hzyhhzy's comparison wY ≤ RWD and from a paper's claim that RWD is well-founded in KP<sub>ω</sub> + an uncountable ordinal (both are paper proofs). Since a model of KP<sub>ω</sub> + an uncountable ordinal can be built in ZFC, the band is drawn up to ZFC.</li>
       <li><b>ω-Y (official)</b>: No proof of a lower bound was found in published sources. hzyhhzy also writes that the comparison with ω-Y is open. The only upper bound is |ω-Y| &lt; |Lean's theory|, from koteitan's proof of well-foundedness in Lean.</li>`,
-    `<li><b>1-Y</b>: 下界は描いていない。上界 |1-Y| &lt; |${PI(2, 1)}| は koteitan の Lean での証明 (${AL(REPO_URL('ja'), '1y-bounds')}、仮定なし) による。これは Phyrion1343 の ZFC での証明 (紙の証明) による上界 |1-Y| &lt; |ZFC| より強い。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張しているが、軸の上の位置が分からないので図には描いていない。</li>
+    `<li><b>1-Y</b>: 下界 |Z<sub>2</sub>| &lt; |1-Y| は Lean の二つの証明を合わせたものである。Phyrion1343 の ${AL(WOPTO, 'WO-PTO-Lean')} は otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y) を、Goucher の ${AL(GOUCHER, 'z2_eq_bm4')} は |Z<sub>2</sub>| = otp(BM4) を証明している。どちらも BMS-Well-Ordering-Lean の BM4 の順序を使う。上界 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| は koteitan の Lean での証明 (${AL(REPO_URL('ja'), '1y-bounds')}、仮定なし) による。${PI(2, 0)}<sup>+</sup> は ACA<sub>0</sub><sup>+</sup> の 3 階の類似である。その目盛りは ${PI(2, 1)} より下に置いた。|${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| は Lean で証明されているが、狭義かどうかは証明されていない。この上界は Phyrion1343 の ZFC での証明 (紙の証明) による上界 |1-Y| &lt; |ZFC| より強い。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張しているが、軸の上の位置が分からないので図には描いていない。</li>
       <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
       <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>`,
-    `<li><b>1-Y</b>：未画出下界。上界 |1-Y| &lt; |${PI(2, 1)}| 来自 koteitan 在 Lean 中的证明（${AL(REPO_URL('zh-hans'), '1y-bounds')}，无假设）。这比 Phyrion1343 在 ZFC 中的证明（纸面证明）给出的上界 |1-Y| &lt; |ZFC| 更强。hzyhhzy 仓库中的论文声称在 KP<sub>ω</sub> +「存在不可数序数」中证明了良基性，但由于不知道它在轴上的位置，图中没有画出。</li>
+    `<li><b>1-Y</b>：下界 |Z<sub>2</sub>| &lt; |1-Y| 由 Lean 中的两个证明合成。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 证明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)，Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 证明了 |Z<sub>2</sub>| = otp(BM4)。两者都使用 BMS-Well-Ordering-Lean 的 BM4 序。上界 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| 来自 koteitan 在 Lean 中的证明（${AL(REPO_URL('zh-hans'), '1y-bounds')}，无假设）。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三阶类比。它的刻度放在 ${PI(2, 1)} 之下：|${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中证明，但是否严格未被证明。这个上界比 Phyrion1343 在 ZFC 中的证明（纸面证明）给出的上界 |1-Y| &lt; |ZFC| 更强。hzyhhzy 仓库中的论文声称在 KP<sub>ω</sub> +「存在不可数序数」中证明了良基性，但由于不知道它在轴上的位置，图中没有画出。</li>
       <li><b>weak-magma ω-Y</b>：在公开资料中没有找到下界的证明。上界来自 hzyhhzy 的比较 wY ≤ RWD，以及论文中 RWD 在 KP<sub>ω</sub> + 不可数序数 中良基的主张（两者都是纸面证明）。由于在 ZFC 中可以构造 KP<sub>ω</sub> + 不可数序数 的模型，图中画到 ZFC 为止。</li>
       <li><b>ω-Y（官方）</b>：在公开资料中没有找到下界的证明。hzyhhzy 也写道与 ω-Y 的比较尚未解决。上界只有基于 koteitan 在 Lean 中的良基性证明的 |ω-Y| &lt; |Lean 的理论|。</li>`,
-    `<li><b>1-Y</b>：未畫出下界。上界 |1-Y| &lt; |${PI(2, 1)}| 來自 koteitan 在 Lean 中的證明（${AL(REPO_URL('zh-hant'), '1y-bounds')}，無假設）。這比 Phyrion1343 在 ZFC 中的證明（紙本證明）給出的上界 |1-Y| &lt; |ZFC| 更強。hzyhhzy 儲存庫中的論文聲稱在 KP<sub>ω</sub> +「存在不可數序數」中證明了良基性，但由於不知道它在軸上的位置，圖中沒有畫出。</li>
+    `<li><b>1-Y</b>：下界 |Z<sub>2</sub>| &lt; |1-Y| 由 Lean 中的兩個證明合成。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 證明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)，Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 證明了 |Z<sub>2</sub>| = otp(BM4)。兩者都使用 BMS-Well-Ordering-Lean 的 BM4 序。上界 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| 來自 koteitan 在 Lean 中的證明（${AL(REPO_URL('zh-hant'), '1y-bounds')}，無假設）。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三階類比。它的刻度放在 ${PI(2, 1)} 之下：|${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中證明，但是否嚴格未被證明。這個上界比 Phyrion1343 在 ZFC 中的證明（紙本證明）給出的上界 |1-Y| &lt; |ZFC| 更強。hzyhhzy 儲存庫中的論文聲稱在 KP<sub>ω</sub> +「存在不可數序數」中證明了良基性，但由於不知道它在軸上的位置，圖中沒有畫出。</li>
       <li><b>weak-magma ω-Y</b>：在公開資料中沒有找到下界的證明。上界來自 hzyhhzy 的比較 wY ≤ RWD，以及論文中 RWD 在 KP<sub>ω</sub> + 不可數序數 中良基的主張（兩者都是紙本證明）。由於在 ZFC 中可以構造 KP<sub>ω</sub> + 不可數序數 的模型，圖中畫到 ZFC 為止。</li>
       <li><b>ω-Y（官方）</b>：在公開資料中沒有找到下界的證明。hzyhhzy 也寫道與 ω-Y 的比較尚未解決。上界只有基於 koteitan 在 Lean 中的良基性證明的 |ω-Y| &lt; |Lean 的理論|。</li>`,
-    `<li><b>1-Y</b>: 하한은 그리지 않았다. 상한 |1-Y| &lt; |${PI(2, 1)}|는 koteitan의 Lean 증명 (${AL(REPO_URL('ko'), '1y-bounds')}, 가정 없음)에 의한다. 이는 Phyrion1343의 ZFC에서의 증명 (종이 위의 증명)에 의한 상한 |1-Y| &lt; |ZFC|보다 강하다. hzyhhzy 저장소의 논문은 KP<sub>ω</sub> + "비가산 순서수가 존재한다"로 정초성을 보인다고 주장하지만, 축 위의 위치를 알 수 없으므로 그림에는 그리지 않았다.</li>
+    `<li><b>1-Y</b>: 하한 |Z<sub>2</sub>| &lt; |1-Y|는 Lean의 두 증명을 합친 것이다. Phyrion1343의 ${AL(WOPTO, 'WO-PTO-Lean')}은 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)를, Goucher의 ${AL(GOUCHER, 'z2_eq_bm4')}는 |Z<sub>2</sub>| = otp(BM4)를 증명한다. 둘 다 BMS-Well-Ordering-Lean의 BM4 순서를 쓴다. 상한 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>|는 koteitan의 Lean 증명 (${AL(REPO_URL('ko'), '1y-bounds')}, 가정 없음)에 의한다. ${PI(2, 0)}<sup>+</sup>는 ACA<sub>0</sub><sup>+</sup>의 3계 유사물이다. 그 눈금은 ${PI(2, 1)}보다 아래에 두었다. |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|는 Lean으로 증명되었지만, 등호 없이 성립하는지는 증명되지 않았다. 이 상한은 Phyrion1343의 ZFC에서의 증명 (종이 위의 증명)에 의한 상한 |1-Y| &lt; |ZFC|보다 강하다. hzyhhzy 저장소의 논문은 KP<sub>ω</sub> + "비가산 순서수가 존재한다"로 정초성을 보인다고 주장하지만, 축 위의 위치를 알 수 없으므로 그림에는 그리지 않았다.</li>
       <li><b>weak-magma ω-Y</b>: 하한의 증명은 공개된 자료에서 찾지 못했다. 상한은 hzyhhzy의 비교 wY ≤ RWD와, RWD가 KP<sub>ω</sub> + 비가산 순서수에서 정초라는 논문의 주장에 의한다 (둘 다 종이 위의 증명). ZFC 안에서 KP<sub>ω</sub> + 비가산 순서수의 모델을 만들 수 있으므로, 그림에서는 ZFC까지 그렸다.</li>
       <li><b>ω-Y (공식)</b>: 하한의 증명은 공개된 자료에서 찾지 못했다. hzyhhzy도 ω-Y와의 비교는 미해결이라고 쓰고 있다. 상한은 koteitan의 Lean 정초성 증명에 의한 |ω-Y| &lt; |Lean의 이론|뿐이다.</li>`),
   axisX: T5('Date of definition', '定義の日付', '定义日期', '定義日期', '정의 날짜'),
@@ -328,6 +330,7 @@ const ZW = 3.1;                       // Z_omega, drawn above an axis break
 const BREAK = 2.85;
 const BREAK2 = 3.25;                  // second break, between Z_omega and set theories
 const ZFCV = 3.4;                     // |ZFC|
+const PLUSV = 1.25;                   // |Π²₀-CA₀⁺|, between Π²₀-CA₀ and Π²₁-CA₀ (the axis shows only the order)
 const LEANV = 3.55;                   // |Lean's type theory| (interpretable in ZFC + countably many inaccessibles)
 
 const TICKS = [
@@ -336,6 +339,7 @@ const TICKS = [
   { v: Y(1, 2), t: 'Π¹₂-CA₀' },
   { v: Y(1, 3), t: 'Π¹₃-CA₀' },
   { v: Y(2, 0), t: 'Π²₀-CA₀ (= Z₂)', row: '|Z₂| = |Π²₀-CA₀|', major: true },
+  { v: PLUSV, t: 'Π²₀-CA₀⁺' },
   { v: Y(2, 1), t: 'Π²₁-CA₀' },
   { v: Y(2, 2), t: 'Π²₂-CA₀' },
   { v: Y(3, 0), t: 'Π³₀-CA₀ (= Z₃)', row: '|Z₃| = |Π³₀-CA₀|', major: true },
@@ -350,7 +354,7 @@ const WIKI = 'https://googology.fandom.com/ja/wiki/';
 const HZY = 'https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/main/';
 const SRC = {
   hzyPto: 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results',
-  goucher: 'https://github.com/apgoucher/z2_eq_bm4',
+  goucher: GOUCHER,
   prssPost: 'http://web.archive.org/web/20190808120412/https://wc2014.5ch.net/test/read.cgi/math/1384444271/109',
   pbotPss: WIKI + 'ユーザーブログ:P進大好きbot/ペア数列の停止性',
   pssDef: 'https://googology.fandom.com/ja/f/p/2734658559148319937#19',
@@ -362,6 +366,7 @@ const SRC = {
   kp4: HZY + 'proofs/paper/well-ordering.md',
   phyrion1y: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean',
   phyrionZfc: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md',
+  phyrionPto: WOPTO,
   oneyBounds: REPO_URL(LANG),
   phyrionWY: 'https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean',
   oyDone: 'https://twitter.com/Y_Y_Googology/status/1433046241881911309',
@@ -456,11 +461,22 @@ const SYSTEMS = localize([
     id: 'oney', name: T5('1-Y (Y sequence)', '1-Y (Y数列)', '1-Y（Y sequence）', '1-Y（Y sequence）', '1-Y (Y sequence)'), short: '1-Y', date: '2020-07-22', dateText: '2020-07-22',
     def: { by: 'ゆきと', u: SRC.yBlog, note: T5('User blog "Y数列" on the Japanese Googology Wiki', '巨大数研究 Wiki のユーザーブログ「Y数列」', '日文巨大数研究 Wiki 的用户博客「Y数列」', '日文巨大數研究 Wiki 的使用者部落格「Y数列」', '일본어 거대수 연구 Wiki의 사용자 블로그 "Y数列"') },
     term: [{ by: 'Phyrion1343', date: '2026-09-10', u: SRC.phyrion1y, note: 'Lean' }],
-    kind: 'range', lo: null, hi: Y(2, 1), sortV: Y(2, 0), rank: 1, labelV: 1.25, labelSide: 'left',
-    sub: T5('lower bound not drawn, below |Π²₁-CA₀|', '下界は描いていない、|Π²₁-CA₀| より下', '未画出下界，低于 |Π²₁-CA₀|', '未畫出下界，低於 |Π²₁-CA₀|', '하한은 그리지 않음, |Π²₁-CA₀|보다 아래'),
-    value: T5('|1-Y| < |Π²₁-CA₀| (proven range; lower bound not drawn)', '|1-Y| < |Π²₁-CA₀| (証明されている範囲。下界は描いていない)', '|1-Y| < |Π²₁-CA₀|（已证明的范围。未画出下界）', '|1-Y| < |Π²₁-CA₀|（已證明的範圍。未畫出下界）', '|1-Y| < |Π²₁-CA₀| (증명된 범위. 하한은 그리지 않음)'),
-    lower: [{ v: UNKNOWN, b: T5(['not drawn'], ['描いていない'], ['未画出'], ['未畫出'], ['그리지 않음']) }],
+    kind: 'range', lo: Y(2, 0), hi: PLUSV, sortV: Y(2, 0), rank: 1, labelV: 1.25, labelSide: 'left',
+    sub: T5('above |Z₂|, at most |Π²₀-CA₀⁺|', '|Z₂| より上、|Π²₀-CA₀⁺| 以下', '高于 |Z₂|，不超过 |Π²₀-CA₀⁺|', '高於 |Z₂|，不超過 |Π²₀-CA₀⁺|', '|Z₂|보다 위, |Π²₀-CA₀⁺| 이하'),
+    value: T5('|Z₂| < |1-Y| ≤ |Π²₀-CA₀⁺| (proven range)', '|Z₂| < |1-Y| ≤ |Π²₀-CA₀⁺| (証明されている範囲)', '|Z₂| < |1-Y| ≤ |Π²₀-CA₀⁺|（已证明的范围）', '|Z₂| < |1-Y| ≤ |Π²₀-CA₀⁺|（已證明的範圍）', '|Z₂| < |1-Y| ≤ |Π²₀-CA₀⁺| (증명된 범위)'),
+    lower: [{ v: '> otp(TBMS) > otp(BM4) = |Z₂|', b: T5(
+      [L("Phyrion1343's WO-PTO-Lean", 'phyrionPto'), ' (Lean, otp(BM4) < otp(TBMS) < otp(1-Y)) and ', L('Goucher', 'goucher'), ' (Lean, |Z₂| = otp(BM4)). Both use the BM4 order of BMS-Well-Ordering-Lean'],
+      [L('Phyrion1343 の WO-PTO-Lean', 'phyrionPto'), ' (Lean、otp(BM4) < otp(TBMS) < otp(1-Y)) と ', L('Goucher', 'goucher'), ' (Lean、|Z₂| = otp(BM4))。どちらも BMS-Well-Ordering-Lean の BM4 の順序を使う'],
+      [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean，otp(BM4) < otp(TBMS) < otp(1-Y)）与 ', L('Goucher', 'goucher'), '（Lean，|Z₂| = otp(BM4)）。两者都使用 BMS-Well-Ordering-Lean 的 BM4 序'],
+      [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean，otp(BM4) < otp(TBMS) < otp(1-Y)）與 ', L('Goucher', 'goucher'), '（Lean，|Z₂| = otp(BM4)）。兩者都使用 BMS-Well-Ordering-Lean 的 BM4 序'],
+      [L('Phyrion1343의 WO-PTO-Lean', 'phyrionPto'), ' (Lean, otp(BM4) < otp(TBMS) < otp(1-Y))와 ', L('Goucher', 'goucher'), ' (Lean, |Z₂| = otp(BM4)). 둘 다 BMS-Well-Ordering-Lean의 BM4 순서를 쓴다']) }],
     upper: [
+      { v: '≤ |T_{<ω}| ≤ |Π²₀-CA₀⁺| ≤ |ATR³₀|', b: T5(
+        [L("koteitan's Lean proof", 'oneyBounds'), ' (no hypotheses). Π²₀-CA₀⁺ is the third-order analogue of ACA₀⁺'],
+        [L('koteitan の Lean 証明', 'oneyBounds'), ' (仮定なし)。Π²₀-CA₀⁺ は ACA₀⁺ の 3 階の類似'],
+        [L('koteitan 的 Lean 证明', 'oneyBounds'), '（无假设）。Π²₀-CA₀⁺ 是 ACA₀⁺ 的三阶类比'],
+        [L('koteitan 的 Lean 證明', 'oneyBounds'), '（無假設）。Π²₀-CA₀⁺ 是 ACA₀⁺ 的三階類比'],
+        [L('koteitan의 Lean 증명', 'oneyBounds'), ' (가정 없음). Π²₀-CA₀⁺는 ACA₀⁺의 3계 유사물']) },
       { v: '< |Π²₁-CA₀|', b: T5(
         [L("koteitan's Lean proof", 'oneyBounds'), ' (no hypotheses)'],
         [L('koteitan の Lean 証明', 'oneyBounds'), ' (仮定なし)'],

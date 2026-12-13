@@ -71,8 +71,9 @@ end Arith
 
 section Cases
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
-variable {T VC : Cls M} (hT : ∀ X, inCls X T ↔ StageTop T X)
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
+variable {T VC : Cls M} {bd : Num (Reduct.reduct M)}
+  (hT : ∀ X, inCls X T ↔ Above X bd ∨ StageTop T X)
   (hV : ∀ X, inCls X VC ↔ StageVal T VC X)
 
 include hM hV in
@@ -85,13 +86,13 @@ theorem exists_word {W : Code (Reduct.reduct M)} {F : Real (Reduct.reduct M)}
   have hM₂ := Reduct.reduct_models _ hM
   let R : Num (Reduct.reduct M) → Num (Reduct.reduct M) → Prop := fun i m => below i cut ∧
     ∃ v, Val F i v ∧ TopR VC m W v v ∧ ∀ m', below m' m → ¬ TopR VC m' W v v
-  obtain ⟨P, hP⟩ := Arith3.setOf hM
+  obtain ⟨P, hP⟩ := Arith3.setOfCF hM
     (.ex (.ex (.and (.base (.eq (.var 2) (pr (.var 1) (.var 0))))
       (.and (.base (.lt (.var 1) (.var 3))) (.ex (.and (.base (valF 0 (.var 2) (.var 0)))
         (.and (topRF 0 1 2 (.var 1) (.var 0) (.var 0))
           (.all (.imp (.base (.lt (.var 0) (.var 2)))
             (.not (topRF 0 1 2 (.var 0) (.var 1) (.var 1))))))))))))
-    (.matrix (by simp only [topRF, Fm3.CF, and_self]))
+    ((by simp only [topRF, Fm3.CF, and_self]))
     (fun _ => cut) (push F (push W.field (fun _ => W.order))) (fun _ => VC)
     (fun e => ∃ i m, e = pair i m ∧ R i m)
     (fun e => by
@@ -110,8 +111,8 @@ theorem exists_word {W : Code (Reduct.reduct M)} {F : Real (Reduct.reduct M)}
     intro i hi
     obtain ⟨v, hv, hvν⟩ := hF i hi
     obtain ⟨m₀, hm₀⟩ := named v hvν
-    obtain ⟨Nm, hNm⟩ := Arith3.setOf hM (topRF 0 0 1 (.var 0) (.var 1) (.var 1))
-      (.matrix (by simp only [topRF, Fm3.CF, and_self]))
+    obtain ⟨Nm, hNm⟩ := Arith3.setOfCF hM (topRF 0 0 1 (.var 0) (.var 1) (.var 1))
+      ((by simp only [topRF, Fm3.CF, and_self]))
       (fun _ => v) (push W.field (fun _ => W.order)) (fun _ => VC)
       (fun m => TopR VC m W v v) (fun m => holds_topRF 0 0 1 _ _ _)
     obtain ⟨m, hm, hmin⟩ := Z2BM4.FirstGap.leastNumber hM₂ Nm ⟨m₀, (hNm m₀).mpr hm₀⟩
@@ -147,16 +148,32 @@ theorem caseA {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduc
     (unnamed : ∀ m, ¬ TopR VC m W ν ν)
     (all : ∀ n (V : Code (Reduct.reduct M)) p, IsWellOrder V → member p V.field →
       TopR VC n V p p → ∃ r, W.lt r ν ∧ InitialIso V p W r) :
-    ∃ S : Supply.Data (Reduct.reduct M), Supply.Holds S := by
+    ∃ S : Supply.Data (Reduct.reduct M), Supply.Holds S bd := by
   have hM₂ := Reduct.reduct_models _ hM
   obtain ⟨S, hal, -, hlt, hR⟩ := Construct.exists_data hM₂ W wo W.field
   have hU : FixOn W S.rr := hR
   let z := Z2BM4.DiagramColumns.zero (Reduct.reduct M)
+  -- the layers up to `bd`
+  let Lay : Num (Reduct.reduct M) → Prop := fun l => below l (succ bd)
+  have hLay : ∀ l l', Lay l → below l' (succ l) → Lay l' := fun _ _ h h' =>
+    Sound.below_of_le_below hM₂ h' h
+  have no_above : ∀ {l}, Lay l → ¬ below bd l := by
+    intro l hl hb
+    rcases (Z2BM4.DiagramColumns.below_succ hM₂ l bd).mp hl with h | h
+    · exact Z2BM4.DiagramPairing.below_irrefl hM₂ _ (Z2BM4.DiagramPairing.below_trans hM₂ h hb)
+    · subst h
+      exact Z2BM4.DiagramPairing.below_irrefl hM₂ _ hb
+  have above_of : ∀ {l}, ¬ Lay l → below bd l := by
+    intro l hl
+    rcases Z2BM4.DiagramPairing.below_trichotomy hM₂ l bd with h | h | h
+    · exact (hl ((Z2BM4.DiagramColumns.below_succ hM₂ l bd).mpr (.inl h))).elim
+    · exact (hl ((Z2BM4.DiagramColumns.below_succ hM₂ l bd).mpr (.inr h))).elim
+    · exact h
   -- the keys that hold at the class top
-  obtain ⟨N, hN⟩ := Arith3.setOf hM
+  obtain ⟨N, hN⟩ := Arith3.setOfCF hM
     (.ex (.ex (.ex (.and (.base (.eq (.var 3) (keyT (.var 2) (.var 1) (.var 0) (.var 4))))
       (topRF 0 0 1 (.var 2) (.var 1) (.var 0))))))
-    (.matrix (by simp only [topRF, Fm3.CF, and_self]))
+    ((by simp only [topRF, Fm3.CF, and_self]))
     (fun _ => z) (push W.field (fun _ => W.order)) (fun _ => T)
     (fun e => ∃ l ζ x, e = key l ζ x z ∧ TopR T l W ζ x)
     (fun e => by
@@ -174,10 +191,10 @@ theorem caseA {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduc
       exact ht
     · exact fun h => ⟨l, ζ, x, rfl, h⟩
   -- a key holds at the class top exactly when the rule of `Top` holds
-  have top_iff : ∀ l ζ x, (ζ = x ∨ W.lt ζ x) → member x W.field → (TopR T l W ζ x ↔
+  have top_iff : ∀ l ζ x, Lay l → (ζ = x ∨ W.lt ζ x) → member x W.field → (TopR T l W ζ x ↔
       ∀ size al cut nl F, DiagOK size al cut l nl → Params W F ζ x cut l nl →
         SatK T W F size al cut nl → Sat W S.rr x size al cut nl F) := by
-    intro l ζ x hζx fx
+    intro l ζ x hl hζx fx
     have fζ : member ζ W.field := by
       rcases hζx with rfl | h
       · exact fx
@@ -185,19 +202,22 @@ theorem caseA {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduc
     obtain ⟨X, ex⟩ := exists_enc hM₂ l W ζ x
     constructor
     · intro h
-      obtain ⟨f, o, l', a, b, e, -, -, hall⟩ := (hT X).mp (TopIso.mem_of_topR hM hT ex wo fζ fx h)
+      rcases (hT X).mp (TopIso.mem_of_topR hM hT ex wo fζ fx h) with
+        ⟨f, o, l', a, b, e, hab⟩ | ⟨f, o, l', a, b, e, -, -, hall⟩
+      · obtain ⟨rfl, -⟩ := enc_eq hM ex e
+        exact (no_above hl hab).elim
       obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := enc_eq hM ex e
       exact fun size al cut nl F hok hpar hsat => hall size al cut nl F hok hpar hsat S.rr hU
     · intro h
-      have hX : inCls X T := (hT X).mpr ⟨W.field, W.order, l, ζ, x, ex, wo, ⟨fζ, fx, hζx⟩,
+      have hX : inCls X T := (hT X).mpr (.inr ⟨W.field, W.order, l, ζ, x, ex, wo, ⟨fζ, fx, hζx⟩,
         fun size al cut nl F hok hpar hsat U' hU' =>
-          sat_fix hM₂ wo hU hU' (h size al cut nl F hok hpar hsat)⟩
+          sat_fix hM₂ wo hU hU' (h size al cut nl F hok hpar hsat)⟩)
       exact ⟨X, W.field, W.order, ζ, x, ex, hX, wo, fζ, fx, InitialIso.refl hM₂ W ζ,
         InitialIso.refl hM₂ W x⟩
-  have hP : ∀ l ζ x, (ζ = x ∨ W.lt ζ x) → W.lt x ν → (RH N l ζ x z ↔
+  have hP : ∀ l ζ x, Lay l → (ζ = x ∨ W.lt ζ x) → W.lt x ν → (RH N l ζ x z ↔
       ∀ size al cut nl F, DiagOK size al cut l nl → Params W F ζ x cut l nl →
         SatK T W F size al cut nl → Sat W S.rr x size al cut nl F) :=
-    fun l ζ x hζx hxν => (hNkey l ζ x).trans (top_iff l ζ x hζx hxν.1)
+    fun l ζ x hl hζx hxν => (hNkey l ζ x).trans (top_iff l ζ x hl hζx hxν.1)
   -- a query that holds at the class top has a witness below `ν`
   have hstar : ∀ size al cut nl F K θ, DiagOK size al cut K nl → Params W F θ ν cut K nl →
       (SatK T W F size al cut nl ↔ SatMix W S.rr N ν z size al cut nl F) := by
@@ -259,15 +279,24 @@ theorem caseA {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduc
         exact ⟨v, hv, hlt.1⟩
       · obtain rfl := hf i v w (hag i hi v hv) hw
         exact InitialIso.refl hM₂ W v
-  have agree := Good.replace hM₂ wo hU fν (fun size al cut nl F => SatK T W F size al cut nl)
-    hP hstar
+  have hstar' : ∀ size al cut nl F K θ, Lay K → DiagOK size al cut K nl →
+      Params W F θ ν cut K nl →
+      (SatK T W F size al cut nl ↔ SatMix W S.rr N ν z size al cut nl F) :=
+    fun size al cut nl F K θ _ hok hpar => hstar size al cut nl F K θ hok hpar
+  have agree := Good.replace hM₂ wo hU fν Lay hLay
+    (fun size al cut nl F => SatK T W F size al cut nl) hP hstar'
   -- `ν` is a good point of the class top
-  have goodν : GoodK T W ν := fun K => (top_iff K ν ν (.inl rfl) fν).mpr
-    fun size al cut nl F hok hpar hsat => Good.sat_down hM₂ wo hU fν
-      (fun size al cut nl F => SatK T W F size al cut nl) hP hstar hok hpar hsat
-  have goodA : ∀ δ, W.lt δ ν → GoodK T W δ → Good W S.rr ν δ :=
-    fun δ hδ hg => ⟨hδ, fun K => (agree K δ δ (.inl rfl) hδ).mpr ((hNkey K δ δ).mpr (hg K))⟩
-  have unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ Good W S.rr ν δ := by
+  have goodν : GoodK T W ν := by
+    intro K
+    by_cases hK : Lay K
+    · exact (top_iff K ν ν hK (.inl rfl) fν).mpr fun size al cut nl F hok hpar hsat =>
+        Good.sat_down hM₂ wo hU fν Lay hLay (fun size al cut nl F => SatK T W F size al cut nl)
+          hP hstar' hK hok hpar hsat
+    · exact TopIso.topR_above hM hT wo fν fν (above_of hK)
+  have goodA : ∀ δ, W.lt δ ν → GoodK T W δ → GoodB W S.rr ν δ bd :=
+    fun δ hδ hg => ⟨hδ, fun K hK =>
+      (agree K δ δ hK (.inl rfl) hδ).mpr ((hNkey K δ δ).mpr (hg K))⟩
+  have unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ GoodB W S.rr ν δ bd := by
     intro g hg
     obtain ⟨t, ht⟩ := named g hg
     obtain ⟨p, hgp, hpν, hgood, hname⟩ := val_goodK hM hV wo ht hg goodν
@@ -276,7 +305,7 @@ theorem caseA {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduc
       · exact (unnamed _ hname).elim
       · exact h
     exact ⟨p, hgp, hpν', goodA p hpν' hgood⟩
-  have some : ∃ δ, W.lt δ ν ∧ Good W S.rr ν δ := by
+  have some : ∃ δ, W.lt δ ν ∧ GoodB W S.rr ν δ bd := by
     obtain ⟨E, hE⟩ := exists_empty hM₂
     have hwin : WinK VC T (pair (numV 1) (pair (query z (pair z z) z (pair z z)) z)) z z
         (pair z z) z (pair z z) W ν :=
@@ -304,7 +333,7 @@ theorem caseB {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν β s : Num (
     (unnamed : ∀ m, ¬ TopR VC m W ν ν)
     (hs : TopR VC s W β β)
     (gapb : ∀ m d, W.lt d β → TopR VC m W d d → W.lt d ν) :
-    ∃ S : Supply.Data (Reduct.reduct M), Supply.Holds S := by
+    ∃ S : Supply.Data (Reduct.reduct M), Supply.Holds S bd := by
   have hM₂ := Reduct.reduct_models _ hM
   obtain ⟨S, hal, -, hlt, hR⟩ := Construct.exists_data hM₂ W wo W.field
   have hU : FixOn W S.rr := hR
@@ -364,7 +393,7 @@ theorem caseB {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν β s : Num (
     obtain rfl := hfF i v v₁ hv hv₁
     exact hto i u v hic hu ((hcol u v).mpr ⟨hlt₁.1, hvν.1, topR_unique hM hV hr hn⟩)
   obtain ⟨goodν, -⟩ := Good.good_top hM₂ wo hU hνβ hwit
-  have unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ Good W S.rr β δ := by
+  have unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ GoodB W S.rr β δ bd := by
     intro g hg
     obtain ⟨t, ht⟩ := named g hg
     have hGS : GoodS VC (pair (numV 4) (pair s t)) s W ν :=
@@ -375,13 +404,13 @@ theorem caseB {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν β s : Num (
       rcases hpν with rfl | h
       · exact (unnamed _ hname).elim
       · exact h
-    refine ⟨p, hgp, hpν', wo.trans hpν' hνβ, fun K => ?_⟩
+    refine ⟨p, hgp, hpν', wo.trans hpν' hνβ, fun K _ => ?_⟩
     obtain ⟨f₃, o₃, b₃, x₃, w₃, ⟨fb₃, fx₃⟩, ⟨-, hs₃⟩, ix, U₃, hU₃, -, hgood₃⟩ := hgood
     obtain ⟨P, hP, hcol⟩ := exists_isoRel hM₂ w₃ wo
     have hxp : column P x₃ p := (hcol x₃ p).mpr ⟨fx₃, hpν'.1, ix.symm hM₂⟩
     exact (Transport.transport hM₂ w₃ hU₃ hU hP K x₃ x₃ b₃ p p β hxp hxp
       ((hcol b₃ β).mpr ⟨fb₃, fβ, topR_unique hM hV hs₃ hs⟩)).mp (hgood₃ K)
-  have some : ∃ δ, W.lt δ ν ∧ Good W S.rr β δ := by
+  have some : ∃ δ, W.lt δ ν ∧ GoodB W S.rr β δ bd := by
     obtain ⟨E, hE⟩ := exists_empty hM₂
     have hwin : WinS VC (pair (numV 2) (pair s (pair (query z (pair z z) z (pair z z)) z))) s z z
         (pair z z) z (pair z z) W ν :=
@@ -406,12 +435,15 @@ end Cases
 
 /-! ## Lemma C' -/
 
-/-- Lemma C': every model of `Π²₁-CA₀` has sets that satisfy the supply sentence. -/
-theorem lemmaC : Final.LemmaC := by
-  intro M hM
+/-- Lemma C' from the comprehension of Π²₀-CA₀ and the two recursions that
+build `Top` and `VC`. Lemma B (`ClassRec.exists_fix`) is used for nothing else. -/
+theorem lemmaC_rec (M : Structure.{0,0,0,0} sig₃) (hM : Theory.Models M (theory₃ 0))
+    (bd : Tm) (fixT : ClassRec.RecFix M (.base Top.ltFm) (Top.stageBF bd))
+    (fixV : ClassRec.RecFix M (.base Top.ltLayerFm) Val.stageValF) (ν : Nat → Num (Reduct.reduct M)) :
+    ∃ S : Supply.Data (Reduct.reduct M), Supply.Holds S (bd.val ν) := by
   have hM₂ := Reduct.reduct_models _ hM
-  obtain ⟨T, hT⟩ := exists_top hM
-  obtain ⟨VC, hV⟩ := exists_val hM T
+  obtain ⟨T, hT⟩ := exists_top hM bd fixT ν
+  obtain ⟨VC, hV⟩ := exists_val hM fixV T
   obtain ⟨a, hna, hbelow, hcase⟩ := gap hM hV
   obtain ⟨L₀, rfl⟩ := Quotient.exists_rep a
   have named : ∀ {W : Code (Reduct.reduct M)} (wo : IsWellOrder W) {ν : Num (Reduct.reduct M)}
@@ -440,6 +472,13 @@ theorem lemmaC : Final.LemmaC := by
       ⟨m, (raw_iff hM _).mpr h⟩
     rw [← he] at h1
     exact (Z2BM4.OrdinalTypes.points_compare _ _ L₁.wellOrder hd.1 hr.1).mpr h1
+
+/-- Lemma C' for Π²₁-CA₀: a model of Π²₁-CA₀ is a model of Π²₀-CA₀ in which
+every class-free recursion has a solution. -/
+theorem lemmaC : Final.LemmaC := fun M hM bd =>
+  lemmaC_rec M (fun _ h => hM _ (theory₃_step h)) (.var 0)
+    (ClassRec.recFix_of_one hM (lt := .base Top.ltFm) trivial (Top.stageBF_CF _))
+    (ClassRec.recFix_of_one hM (lt := .base Top.ltLayerFm) trivial Val.stageValF_CF) fun _ => bd
 
 open OneY.Numeric in
 /-- The upper bound `|1-Y| < |Π²₁-CA₀|`, from Lemma C' and the well-foundedness of

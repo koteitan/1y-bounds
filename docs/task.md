@@ -122,6 +122,34 @@
     - ✅️ 2-3-1 on the 26 branches passed by the 549 cases, the expansions of Lean and YNySequence agree
     - ✅️ 2-3-2 the 7 branches marked ⛔️ are executed on no input
     - 🚨 2-3-3 the branch in which, in the ascending test, the corresponding position in the bad root's level is empty is executed on no input
+- ✅️ 3 $`|\text{1-Y}| \lt |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+  <details><summary>3 child rows, all ✅️</summary>
+
+  - ✅️ 3-1 Lemma C' $`\mathsf S`$ in every model of $`T_{\mathrm{1Y}}`$
+  - ✅️ 3-2 the axioms of $`T_{\mathrm{1Y}}`$ are axioms of $`\mathsf{ATR}^3_0`$
+  - ✅️ 3-3 every model of $`\Pi^2_1\text{-}\mathsf{CA}_0`$ is a model of $`\mathsf{ATR}^3_0`$
+
+  </details>
+
+- ✅️ 4 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$
+  <details><summary>4 child rows, all ✅️</summary>
+
+  - ✅️ 4-1 Lemma A' $`\mathrm{WO}(P_L)`$ in every model of $`Z_2 + \mathsf S_L`$
+  - ✅️ 4-2 Lemma C' $`\mathsf S_L`$ in every model of $`T_{\lt\omega}`$
+  - ✅️ 4-3 the rank of the seed $`(1, m+1)`$ in 1-Y is less than $`\mathrm{otp}(P_{L(m)})`$
+  - ✅️ 4-4 every model of $`T_{\mathrm{1Y}}`$ is a model of $`T_{\lt\omega}`$
+
+  </details>
+
+- ✅️ 5 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$
+  <details><summary>4 child rows, all ✅️</summary>
+
+  - ✅️ 5-1 the recursion of $`\mathrm{VC}`$ runs along the order $`\lhd_{\mathrm{layer}}`$ of length $`\omega`$
+  - ✅️ 5-2 the recursion of $`\theta^{\le L}_{\mathrm{Top}}`$ in every model of $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$
+  - ✅️ 5-3 every model of $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ is a model of $`T_{\lt\omega}`$
+  - ✅️ 5-4 the axioms of $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ are axioms of $`\mathsf{ATR}^3_0`$
+
+  </details>
 
 ## Rules
 

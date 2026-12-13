@@ -39,7 +39,7 @@ def UpperBound : Prop :=
 
 `wo` is given by `generated_strictWellOrder expansion_wellFounded` of 1y-wo-por. This has the same form as Goucher's `bm4Type wo`.
 
-The Lean files are as follows (11,000 lines in total). None of them contains `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The Lean files are as follows (12,000 lines in total). None of them contains `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 | File | Content |
 |---|---|
@@ -85,6 +85,9 @@ The Lean files are as follows (11,000 lines in total). None of them contains `so
 | [Assemble.lean](../lean/OneYBounds/Assemble.lean) | transfer of witnesses along isomorphisms of initial segments `transfer`, changing the code of $`R^-`$ (`fix_agree`, `sat_fix`), the increasing sequence of good points `chain` |
 | [LemmaC.lean](../lean/OneYBounds/LemmaC.lean) | Lemma C' `lemmaC`: case (a) `caseA` (Lemma E), case (b) `caseB` (`good_top`). The target theorem `upperBound` assuming only the well-foundedness of expansion |
 | [Main.lean](../lean/OneYBounds/Main.lean) | the target theorem `upperBound` without assumptions, using `Por.expansion_wellFounded` of 1y-wo-por, and its order-type form `generated_lt_pto₃` |
+| [Weak.lean](../lean/OneYBounds/Weak.lean) | the recursion axiom `recSentence`, the theories `theoryATR` ($`\mathsf{ATR}^3_0`$), `theory1Y` ($`T_{\mathrm{1Y}}`$) and `theoryOmega` ($`T_{\lt\omega}`$), their ordinals `ptoIn`, and the bounds `oneY_lt_pto1Y`, `pto1Y_le_ptoATR`, `ptoATR_le_pto₃`, `oneY_le_ptoOmega`, `ptoOmega_le_pto1Y` |
+| [Layer.lean](../lean/OneYBounds/Layer.lean) | the order $`P_L`$ with the layers bounded by $`L`$ (`ordLFm`) and its presentation, Lemma A' for $`P_L`$ `minimumPrincipleL_true`, the rank of a seed is less than $`\mathrm{otp}(P_{L(m)})`$ `typein_seed_lt_type` |
+| [Plus.lean](../lean/OneYBounds/Plus.lean) | the block order $`\lhd^c_{\omega_1}`$ `LtBlock`, one layer of $`\mathrm{Top}`$ by a recursion of length $`\omega_1`$ `step`, $`\mathrm{Top}`$ up to the layer $`L`$ `exists_topL`, the theory `theoryPlus` ($`\Pi^2_0\text{-}\mathsf{CA}_0^+`$) and the bounds `ptoOmega_le_ptoPlus`, `ptoPlus_le_ptoATR`, `oneY_le_ptoPlus` |
 
 ## 2. Structure of the proof
 

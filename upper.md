@@ -202,7 +202,7 @@ Here $`\Phi`$ ranges over the queries of layer $`i`$, and $`f`$ ranges over the 
 
 **Remarks.**
 
-- $`\Pi^2_1`$ comprehension is used only in Lemma B (third-order ATR). So the upper bound is expected to hold also for the theory corresponding to third-order $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$ plus transfinite recursion of $`\Pi^2_0`$ operators).
+- $`\Pi^2_1`$ comprehension is used only in Lemma B (third-order ATR), and Lemma C' uses Lemma B only for two recursions. So the upper bound also holds for third-order $`\mathsf{ATR}_0`$ and for a weaker theory $`T_{\mathrm{1Y}}`$. See section 7 (checked in Lean).
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$ is not enough, because it is a conservative extension of $`Z_2`$ and $`|Z_2| \lt |\text{1-Y}|`$.
 
 ## 7. Between $`Z_2`$ and $`\Pi^2_1\text{-}\mathsf{CA}_0`$
@@ -234,22 +234,97 @@ In BMS, this interval corresponds to all matrices with 2 rows (from $`(0,0)(1,1)
 - The theory $`\Pi^2_0\text{-}\mathsf{CA}_0`$ plus "a satisfaction class for all the reals exists". It proves $`\mathrm{Con}(Z_2)`$.
 - Third-order $`\mathsf{ATR}_0`$ (the transfinite recursion of Lemma B).
 
-**The position of 1-Y.** Lemma C' uses Lemma B only for the recursion of the top predicate $`\mathrm{Top}`$ of length $`\omega \cdot \omega_1`$. The argument about names can be carried out by $`\Pi^2_0`$ comprehension with $`\mathrm{Top}`$ as a parameter. So we consider the following theory.
+**The position of 1-Y.** Lemma C' uses Lemma B for two recursions only. The first builds the top predicate $`\mathrm{Top}`$ along an order of length $`\omega_1 \cdot \omega`$ (the layers, and in each layer the countable ordinals). The second builds the class $`\mathrm{VC}`$ of the values of the names and takes $`\mathrm{Top}`$ as a parameter. The value of a name reads only the values of the names with smaller numbers, so the second recursion runs along the order of the numbers of the names, of length $`\omega`$ (`Val.stageVal_local`). The rest of the proof uses only $`\Pi^2_0`$ comprehension. So we use the following axiom.
+
+**Recursion axiom.** Let $`\lhd`$ and $`\theta`$ be $`\Pi^2_0`$ formulas, which may contain parameters. $`X \lhd Y`$ is a relation on sets, and $`\theta(H, X)`$ has a class variable $`H`$ and a set variable $`X`$. For all values of the parameters, $`\mathrm{Rec}(\lhd, \theta)`$ states the following. Suppose that
+
+1. $`\lhd`$ is transitive,
+2. every nonempty class has a $`\lhd`$-minimal element, and
+3. whether $`\theta(H, X)`$ holds depends only on which sets $`Y \lhd X`$ belong to $`H`$.
+
+Then there is a class $`H`$ such that $`X \in H \leftrightarrow \theta(H, X)`$ for every set $`X`$.
+
+We define two theories. $`\lhd_{\mathrm{Top}}`$ is the order of the recursion of $`\mathrm{Top}`$, and $`\lhd_{\mathrm{layer}}`$ is the order that compares only the layers (for $`\mathrm{VC}`$, the numbers of the names). $`\theta_{\mathrm{Top}}`$, $`\theta_{\mathrm{VC}}`$ are the stages of $`\mathrm{Top}`$ and $`\mathrm{VC}`$. The stage $`\theta^{\le b}_{\mathrm{Top}}(H, X)`$ has a number parameter $`b`$ and says that the layer of $`X`$ is above $`b`$ or $`\theta_{\mathrm{Top}}(H, X)`$. Its solution agrees with $`\mathrm{Top}`$ on the layers up to $`b`$ and contains every set of a higher layer.
 
 ```math
-T_{\mathrm{1Y}} = \Pi^2_0\text{-}\mathsf{CA}_0 + \text{“the top predicate } \mathrm{Top} \text{ exists”}.
+\begin{aligned}
+\mathsf{ATR}^3_0 &= \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd, \theta) : \lhd, \theta \text{ are } \Pi^2_0 \text{ formulas} \rbrace ,\cr
+T_{\mathrm{1Y}} &= \Pi^2_0\text{-}\mathsf{CA}_0 + \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le b}_{\mathrm{Top}}) + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+\end{aligned}
 ```
 
-The proof of Lemma C' can be carried out in $`T_{\mathrm{1Y}}`$. By Lemma B, $`\Pi^2_1\text{-}\mathsf{CA}_0 \vdash T_{\mathrm{1Y}}`$, so we obtain the following upper bound (sketch).
+$`\mathsf{ATR}^3_0`$ is third-order $`\mathsf{ATR}_0`$ in the form of Lemma B, restricted to $`\Pi^2_0`$ operators that take no satisfaction class. $`T_{\mathrm{1Y}}`$ is the subtheory with only the two recursions that Lemma C' uses.
+
+**Theorem (checked in Lean).**
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
 ```
 
-Moving one type lower, $`\omega_1`$ corresponds to $`\omega`$, and $`T_{\mathrm{1Y}}`$ corresponds to the theory that iterates the Turing jump along a length of $`\omega \cdot \omega = \omega^2`$. This is just above $`\mathsf{ACA}_0^+`$ and below $`\mathsf{ATR}_0`$. From this correspondence, 1-Y is expected to lie in the lower part of the interval $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$. This is an expectation, not a proof.
+Here $`|T|`$ is defined as in [section 1.4 of lower.md](lower.md#14-theories-and-proof-theoretic-ordinals). The three theories are true in the standard model of third-order arithmetic, so the orders in that definition are well-orders.
+
+*Proof.*
+
+1. Lemma C' holds in every model of $`T_{\mathrm{1Y}}`$ (`Supplied.lemmaC_rec`, `Weak.lemmaC_1Y`). As in section 6, $`T_{\mathrm{1Y}}`$ derives $`\mathrm{WO}(P)`$, and $`|\text{1-Y}| \lt \mathrm{otp}(P) \le |T_{\mathrm{1Y}}|`$ (`Weak.oneY_lt_pto1Y`).
+2. The axioms of $`T_{\mathrm{1Y}}`$ are axioms of $`\mathsf{ATR}^3_0`$ (`Weak.pto1Y_le_ptoATR`).
+3. By Lemma B, every model of $`\Pi^2_1\text{-}\mathsf{CA}_0`$ is a model of $`\mathsf{ATR}^3_0`$ (`ClassRec.recFix_of_one`, `Weak.models_of_one`). By the completeness theorem, every theorem of $`\mathsf{ATR}^3_0`$ is a theorem of $`\Pi^2_1\text{-}\mathsf{CA}_0`$ (`Weak.ptoATR_le_pto₃`). $`\square`$
+
+Whether the two $`\le`$ are strict is not checked.
+
+**Bounding the layers.** Lemma A' uses (S4) only in step 4 of its proof, to represent the first diagram of a child of the root. There only the layers of the atoms of that diagram matter. Let $`\mathsf S_L`$ be $`\mathsf S`$ with (S4) required only for the layers $`i \lt L`$. Let $`P_L`$ be the order $`P`$ in which a code counts as a node only if the first diagram of its path has all its atoms in layers below $`L`$. The other numbers come first, in the order of $`\mathbb N`$.
+
+- Lemma A' for $`P_L`$: $`\mathrm{WO}(P_L)`$ holds in every model of $`Z_2 + \mathsf S_L`$ (`Minimum.minimumL`). Lemma A' for $`P`$ needs only $`\mathsf S_L`$ for every $`L`$ (`Minimum.minimum_all`).
+- Lemma C' for $`\mathsf S_L`$ reads $`\mathrm{Top}`$ only on the layers up to $`L`$. So for $`\mathrm{Top}`$ the recursion $`\mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}})`$ suffices. On the layers up to $`L`$, this recursion has length $`\omega_1 \cdot (L+1)`$ (`Supplied.lemmaC_rec`). The recursion of $`\mathrm{VC}`$ is unchanged.
+- In $`P`$, the descendants of a node keep the first diagram of the node. Let $`L(m)`$ be a bound of the layers of the atoms of the diagram of the seed $`(1, m+1)`$. Then the rank of $`(1, m+1)`$ in 1-Y is less than $`\mathrm{otp}(P_{L(m)})`$ (`Layer.typein_seed_lt_type`).
+
+We define the following, where $`L`$ is a numeral.
+
+```math
+T_{\lt\omega} = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}}) : L \in \mathbb N \rbrace + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+```
+
+**Theorem (checked in Lean).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}| .
+```
+
+*Proof.*
+
+1. By the three points above, $`T_{\lt\omega}`$ derives $`\mathrm{WO}(P_L)`$ for every $`L`$. The seeds are cofinal in 1-Y, so $`|\text{1-Y}| = \sup_m (\mathrm{rank}((1,m+1)) + 1) \le \sup_L \mathrm{otp}(P_L) \le |T_{\lt\omega}|`$ (`Weak.oneY_le_ptoOmega`).
+2. In a model of $`T_{\mathrm{1Y}}`$, the recursion of $`\theta^{\le b}_{\mathrm{Top}}`$ with $`b = L`$ is the recursion of $`\theta^{\le L}_{\mathrm{Top}}`$. So every model of $`T_{\mathrm{1Y}}`$ is a model of $`T_{\lt\omega}`$ (`Weak.models_omega`, `Weak.ptoOmega_le_pto1Y`). $`\square`$
+
+Step 1 gives only $`\le`$: one $`L`$ does not suffice for $`P`$, and whether $`\mathrm{otp}(P_L)`$ exceeds $`|\text{1-Y}|`$ is not known. The recursion of $`\mathrm{VC}`$ has length $`\omega`$. So every recursion of $`T_{\lt\omega}`$ is shorter than $`\omega_1 \cdot \omega`$.
+
+Moving one type lower, $`\omega_1`$ corresponds to $`\omega`$. Then $`T_{\mathrm{1Y}}`$ corresponds to a theory that iterates the Turing jump along a length of $`\omega \cdot \omega = \omega^2`$ and then along a length of $`\omega`$ (the second iteration takes the first as a parameter). This is above $`\mathsf{ACA}_0^+`$ and below $`\mathsf{ATR}_0`$. From this correspondence, 1-Y is expected to lie in the lower part of the interval $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$. This is an expectation, not a proof.
+
+In the same correspondence, $`T_{\lt\omega}`$ corresponds to a theory that iterates the Turing jump along $`\omega \cdot (L+1)`$ for each $`L`$, and then along $`\omega`$ with the first iteration as a parameter. These iterations are available in $`\mathsf{ACA}_0^+`$. The following makes this precise in third order.
+
+**Recursion of length $`\omega_1`$.** For a number $`c`$, let $`\lhd^c_{\omega_1}`$ be the following order on the encoded tuples: $`Y \lhd^c_{\omega_1} X`$ if the layer of $`Y`$ is below $`c`$ and that of $`X`$ is not, or neither layer is below $`c`$ and the ordinal of $`Y`$ is below that of $`X`$. The tuples of the layers below $`c`$ form one block at the bottom. Above it the order follows the countable ordinals, so its length is $`1 + \omega_1 = \omega_1`$. We define
+
+```math
+\Pi^2_0\text{-}\mathsf{CA}_0^+ = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd^c_{\omega_1}, \theta), \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta) : \theta \text{ is a } \Pi^2_0 \text{ formula} \rbrace .
+```
+
+Here $`c`$ is a parameter of the recursion. Moving one type lower, $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ corresponds to $`\mathsf{ACA}_0`$ with the arithmetic recursions of length $`\omega`$, which is equivalent to $`\mathsf{ACA}_0^+`$.
+
+**Theorem (checked in Lean).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0| .
+```
+
+*Proof.*
+
+1. Let $`T'`$ be a class with $`X \in T' \leftrightarrow \theta_{\mathrm{Top}}(T', X)`$ for every $`X`$ of a layer below $`c`$. Let the stage $`\theta(H, X)`$ be $`X \in T'`$ if the layer of $`X`$ is below $`c`$, and $`\theta^{\le c}_{\mathrm{Top}}(H, X)`$ otherwise. On the layer $`c`$, $`\theta_{\mathrm{Top}}`$ reads only the lower layers and the smaller ordinals of the layer $`c`$, and all of these lie below in $`\lhd^c_{\omega_1}`$. So $`\mathrm{Rec}(\lhd^c_{\omega_1}, \theta)`$ applies, and its solution solves the recursion of $`\theta^{\le c}_{\mathrm{Top}}`$ (`Plus.step`).
+2. Start with $`c = 0`$, where no layer is below $`c`$, and apply step 1 $`L+1`$ times. This gives the recursion of $`\theta^{\le L}_{\mathrm{Top}}`$ for each numeral $`L`$ (`Plus.exists_topL`). The recursion of $`\mathrm{VC}`$ is an instance of $`\mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta)`$. So every model of $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ is a model of $`T_{\lt\omega}`$ (`Plus.models_omega`, `Plus.ptoOmega_le_ptoPlus`).
+3. The axioms of $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ are axioms of $`\mathsf{ATR}^3_0`$ (`Plus.ptoPlus_le_ptoATR`). $`\square`$
+
+So the upper bound reaches the third-order analogue of $`\mathsf{ACA}_0^+`$. Whether the first two $`\le`$ are strict, and the value of $`|\Pi^2_0\text{-}\mathsf{CA}_0^+|`$, are not known.
 
 ## 8. Points not checked
 
 | Point | Content |
 |---|---|
 | general form of Lemma B | The form that takes satisfaction classes is a sketch. The form used in section 5 (the case without satisfaction classes) was checked in Lean (`ClassRec.exists_fix`) |
+| section 7 | Whether $`\lvert T_{\mathrm{1Y}}\rvert \lt \lvert\mathsf{ATR}^3_0\rvert`$ and $`\lvert\mathsf{ATR}^3_0\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ hold is not checked. The values of $`\lvert T_{\mathrm{1Y}}\rvert`$ and $`\lvert\mathsf{ATR}^3_0\rvert`$ are not computed. Whether $`\lvert T_{\lt\omega}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ and $`\lvert T_{\lt\omega}\rvert \lt \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ hold, how $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ compares with $`\lvert T_{\mathrm{1Y}}\rvert`$, and the value of $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ are not checked |

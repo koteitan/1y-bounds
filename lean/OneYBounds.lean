@@ -40,6 +40,9 @@ import OneYBounds.Names
 import OneYBounds.Assemble
 import OneYBounds.LemmaC
 import OneYBounds.Main
+import OneYBounds.Layer
+import OneYBounds.Weak
+import OneYBounds.Plus
 
 /-! Milestone M0 of docs/plan.md: the language, the theories Π²ₖ-CA₀, the ordinal
 `pto₃ k`, and the statement `UpperBound` of |1-Y| < |Π²₁-CA₀|. -/
@@ -98,3 +101,13 @@ import OneYBounds.Main
 #print axioms OneYBounds.Supplied.upperBound
 #print axioms OneYBounds.upperBound
 #print axioms OneYBounds.generated_lt_pto₃
+#print axioms OneYBounds.Weak.oneY_lt_pto1Y
+#print axioms OneYBounds.Weak.generated_lt_pto1Y
+#print axioms OneYBounds.Weak.pto1Y_le_ptoATR
+#print axioms OneYBounds.Weak.ptoATR_le_pto₃
+#print axioms OneYBounds.Weak.oneY_le_ptoOmega
+#print axioms OneYBounds.Weak.ptoOmega_le_pto1Y
+#print axioms OneYBounds.Layer.typein_seed_lt_type
+#print axioms OneYBounds.Plus.ptoOmega_le_ptoPlus
+#print axioms OneYBounds.Plus.oneY_le_ptoPlus
+#print axioms OneYBounds.Plus.ptoPlus_le_ptoATR

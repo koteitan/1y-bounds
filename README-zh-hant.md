@@ -26,6 +26,16 @@ $`k = 0`$。
 因此，若此概要正確，則滿足 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ 的只有 $`k = 0`$，而 1-Y 的序數介於 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 與 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的證明論序數之間。這個區間很寬（在低一階的型中相當於 $`\mathsf{ACA}_0`$ 與 $`\Pi^1_1\text{-}\mathsf{CA}_0`$ 之間，在 BMS 中相當於全體 2 列矩陣）。詳見 [upper.md](upper-zh-hant.md) 第 7 節。
 若使用者原本想寫的是 $`\Pi^1_k`$，則對所有 $`k`$ 都有 $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$。
 
+上界在兩個更弱的理論中也成立（已用 Lean 檢驗；見 [upper-zh-hant.md](upper-zh-hant.md) 第 7 節）：
+
+```math
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+```
+
+這裡 $`\mathsf{ATR}^3_0`$ 是第三階 $`\mathsf{ATR}_0`$（在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入沿著對類良基的關係之 $`\Pi^2_0`$ 算子的超限遞迴），$`T_{\mathrm{1Y}}`$ 是在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上只加入上界證明所用的兩個遞迴的理論。
+
+用數詞限制上端謂詞的層，得到滿足 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$ 的理論 $`T_{\lt\omega}`$（已用 Lean 檢驗）。第一個 $`\le`$ 是否為嚴格不等號尚不清楚。$`T_{\lt\omega}`$ 包含於理論 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 中，後者只在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入長度至多為 $`\omega_1`$ 的遞迴，是 $`\mathsf{ACA}_0^+`$ 在第三階中的類似物。因此 $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$（已用 Lean 檢驗）。
+
 ## 方法
 
 1. hzyhhzy 用 Lean 證明了 $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$（高度不超過 $`n+1`$ 的 BMS 的序型）。Goucher 用 Lean 證明了 BMS 整體的序數等於 $`|Z_2|`$。hzyhhzy 將兩者結合，用 Lean 證明了 $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$。
@@ -49,6 +59,9 @@ $`k = 0`$。
 | 1-Y 的良序性、正準重構、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion 的 Lean 證明 |
 | one-layer 引理、階梯映射的引理、種子等式、組裝、$`\Pi^2_0`$ 的保守性 | 本文的紙本證明 + 電腦檢驗（未以 Lean 形式化） |
 | 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本文的概要（upper.md）。已用 Lean 檢驗 |
+| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
 
 ## 上界 Lean 證明的驗證
 

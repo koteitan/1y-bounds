@@ -28,6 +28,16 @@ $`k = 0`$이다.
 따라서 이 개략이 옳다면 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$를 만족하는 것은 $`k = 0`$뿐이며, 1-Y의 순서수는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$와 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 증명론적 순서수 사이에 있다. 이 사이는 넓다 (한 단계 아래의 유형에서는 $`\mathsf{ACA}_0`$와 $`\Pi^1_1\text{-}\mathsf{CA}_0`$의 사이, BMS에서는 2행 행렬 전체에 해당한다). 자세한 내용은 [upper.md](upper-ko.md)의 7절에 있다.
 사용자가 $`\Pi^1_k`$를 의도하고 쓴 경우에는, 모든 $`k`$에서 $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$가 성립한다.
 
+상계는 더 약한 두 이론에서도 성립한다 (Lean으로 검사 완료. [upper-ko.md](upper-ko.md)의 7절).
+
+```math
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+```
+
+여기서 $`\mathsf{ATR}^3_0`$은 3계 $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$에 클래스에 대해 정초인 관계를 따르는 $`\Pi^2_0`$ 작용소의 초한 재귀를 더한 것)이고, $`T_{\mathrm{1Y}}`$는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 상계의 증명이 쓰는 두 재귀만 더한 것이다.
+
+상단 술어의 층을 수사로 제한하면 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$인 이론 $`T_{\lt\omega}`$를 얻는다 (Lean으로 검사함). 첫 $`\le`$가 진부등호인지는 알려져 있지 않다. $`T_{\lt\omega}`$는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 길이 $`\omega_1`$ 이하의 재귀만 더한 이론 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ ($`\mathsf{ACA}_0^+`$의 3계 유사물)에 포함된다. 따라서 $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$이다 (Lean으로 검사함).
+
 ## 방법
 
 1. hzyhhzy는 Lean으로 $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$ (높이 $`n+1`$ 이하인 BMS의 순서형)을 증명했다. Goucher는 Lean으로 BMS 전체의 순서수가 $`|Z_2|`$와 같음을 증명했다. hzyhhzy는 이것과 합쳐 $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$를 Lean으로 보였다.
@@ -51,6 +61,9 @@ $`k = 0`$이다.
 | 1-Y의 정렬성, 정준 재구성, $`F(D(s)) = s`$, $`D(E^0_N(s)) = D(s)[N]`$ | Phyrion의 Lean 증명 |
 | one-layer 보조정리, 계단 사상의 보조정리, 씨앗 등식, 조립, $`\Pi^2_0`$의 보존성 | 본고의 종이 위의 증명 + 컴퓨터 검사 (Lean 미형식화) |
 | 상계 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 본고의 개략 (upper.md). Lean으로 검사 완료 |
+| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
 
 ## 상계의 Lean 증명의 검증
 

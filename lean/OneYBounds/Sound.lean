@@ -271,7 +271,7 @@ theorem side_need {size al cut K fl nl n idx l r p : Num M} (hs : Side size al c
 
 section Lines
 
-variable {S : Data M} (hS : Supply.Holds S)
+variable {S : Data M} {bd : Num M} (hS : Supply.Holds S bd)
 
 /-- A hypothesis of a represented diagram is true. -/
 theorem hyp_true {G E : Real M} {size al φ : Num M} (hRep : Rep S (pair size al) G)

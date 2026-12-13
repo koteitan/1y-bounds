@@ -202,7 +202,7 @@ R^-(i,\eta,x,y) :\iff \eta \le x \lt y \land \forall \Phi\, \forall f\, \bigl(\m
 
 **注。**
 
-- 使用 $`\Pi^2_1`$ 概括公理的只有引理 B（第三阶的 ATR）。因此可以推测，上界在相当于第三阶 $`\mathsf{ATR}_0`$ 的理论（在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加上 $`\Pi^2_0`$ 算子的超限递归）中也成立。
+- 使用 $`\Pi^2_1`$ 概括公理的只有引理 B（第三阶的 ATR），而引理 C' 只在两个递归中使用引理 B。因此上界在第三阶 $`\mathsf{ATR}_0`$ 以及更弱的理论 $`T_{\mathrm{1Y}}`$ 中也成立。见第 7 节（已用 Lean 检验）。
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 不够。因为它是 $`Z_2`$ 的保守扩张，而 $`|Z_2| \lt |\text{1-Y}|`$。
 
 ## 7. $`Z_2`$ 与 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 之间
@@ -234,22 +234,97 @@ $`\Pi^2_k\text{-}\mathsf{CA}_0`$ 的序列在 $`k = 0`$ 与 $`k = 1`$ 之间没�
 - 在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加上“全体实数的满足类存在”的理论。它证明 $`\mathrm{Con}(Z_2)`$。
 - 第三阶的 $`\mathsf{ATR}_0`$（引理 B 的超限递归）。
 
-**1-Y 的位置。** 引理 C' 使用引理 B 的地方，只有长度为 $`\omega \cdot \omega_1`$ 的上端谓词 $`\mathrm{Top}`$ 的递归。名称的论证可以用以 $`\mathrm{Top}`$ 为参数的 $`\Pi^2_0`$ 概括公理进行。于是考虑以下理论。
+**1-Y 的位置。** 引理 C' 只在两个递归中使用引理 B。第一个沿着长度为 $`\omega_1 \cdot \omega`$ 的序（层，以及每层内的可数序数）构造上端谓词 $`\mathrm{Top}`$。第二个构造名称的值的类 $`\mathrm{VC}`$，并以 $`\mathrm{Top}`$ 为参数。名称的值只读取编号更小的名称的值，因此第二个递归沿着名称编号的序，其长度为 $`\omega`$（`Val.stageVal_local`）。证明的其余部分只使用 $`\Pi^2_0`$ 概括公理。于是使用以下公理。
+
+**递归公理。** 设 $`\lhd`$ 与 $`\theta`$ 为 $`\Pi^2_0`$ 公式，可以含有参数。$`X \lhd Y`$ 是集合上的关系，$`\theta(H, X)`$ 含有类变量 $`H`$ 与集合变量 $`X`$。$`\mathrm{Rec}(\lhd, \theta)`$ 对参数的所有值陈述以下内容。假设
+
+1. $`\lhd`$ 是传递的；
+2. 每个非空类都有 $`\lhd`$ 极小元；
+3. $`\theta(H, X)`$ 是否成立，只取决于满足 $`Y \lhd X`$ 的集合 $`Y`$ 中哪些属于 $`H`$。
+
+则存在类 $`H`$，使得对所有集合 $`X`$ 有 $`X \in H \leftrightarrow \theta(H, X)`$。
+
+定义以下两个理论。$`\lhd_{\mathrm{Top}}`$ 是 $`\mathrm{Top}`$ 的递归的序，$`\lhd_{\mathrm{layer}}`$ 是只比较层的序（对 $`\mathrm{VC}`$ 而言比较名称的编号）。$`\theta_{\mathrm{Top}}`$、$`\theta_{\mathrm{VC}}`$ 是 $`\mathrm{Top}`$ 与 $`\mathrm{VC}`$ 的阶段。$`\mathrm{Top}`$ 的阶段 $`\theta^{\le b}_{\mathrm{Top}}(H, X)`$ 带有数参数 $`b`$，表示“$`X`$ 的层高于 $`b`$，或 $`\theta_{\mathrm{Top}}(H, X)`$”。它的解在 $`b`$ 及以下的层上与 $`\mathrm{Top}`$ 一致，并包含更高层的所有集合。
 
 ```math
-T_{\mathrm{1Y}} = \Pi^2_0\text{-}\mathsf{CA}_0 + \text{“上端谓词 } \mathrm{Top} \text{ 存在”}.
+\begin{aligned}
+\mathsf{ATR}^3_0 &= \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd, \theta) : \lhd, \theta \text{ 是 } \Pi^2_0 \text{ 公式} \rbrace ,\cr
+T_{\mathrm{1Y}} &= \Pi^2_0\text{-}\mathsf{CA}_0 + \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le b}_{\mathrm{Top}}) + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+\end{aligned}
 ```
 
-引理 C' 的证明可以在 $`T_{\mathrm{1Y}}`$ 中进行。由引理 B，$`\Pi^2_1\text{-}\mathsf{CA}_0 \vdash T_{\mathrm{1Y}}`$，所以得到以下上界（概要）。
+$`\mathsf{ATR}^3_0`$ 是把引理 B 形式的第三阶 $`\mathsf{ATR}_0`$ 限制于不取满足类的 $`\Pi^2_0`$ 算子的理论。$`T_{\mathrm{1Y}}`$ 是只含引理 C' 所用的两个递归的子理论。
+
+**定理（已用 Lean 检验）。**
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
 ```
 
-移到低一层的类型时，$`\omega_1`$ 对应于 $`\omega`$，$`T_{\mathrm{1Y}}`$ 对应于把图灵跃迁迭代长度 $`\omega \cdot \omega = \omega^2`$ 的理论。它紧接在 $`\mathsf{ACA}_0^+`$ 之上，低于 $`\mathsf{ATR}_0`$。由这一对应，可以推测 1-Y 位于区间 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$ 的较低处。这是推测，不是证明。
+这里 $`|T|`$ 按 [lower.md 第 1.4 节](lower-zh-hans.md#14-理论与证明论序数) 定义。三个理论在第三阶算术的标准模型中为真，所以该定义中的序是良序。
+
+*证明。*
+
+1. 在 $`T_{\mathrm{1Y}}`$ 的所有模型中引理 C' 成立（`Supplied.lemmaC_rec`、`Weak.lemmaC_1Y`）。与第 6 节相同，$`T_{\mathrm{1Y}}`$ 推导出 $`\mathrm{WO}(P)`$，且 $`|\text{1-Y}| \lt \mathrm{otp}(P) \le |T_{\mathrm{1Y}}|`$（`Weak.oneY_lt_pto1Y`）。
+2. $`T_{\mathrm{1Y}}`$ 的公理都是 $`\mathsf{ATR}^3_0`$ 的公理（`Weak.pto1Y_le_ptoATR`）。
+3. 由引理 B，$`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的所有模型都是 $`\mathsf{ATR}^3_0`$ 的模型（`ClassRec.recFix_of_one`、`Weak.models_of_one`）。由完备性定理，$`\mathsf{ATR}^3_0`$ 的定理都是 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的定理（`Weak.ptoATR_le_pto₃`）。 $`\square`$
+
+两个 $`\le`$ 是否为严格不等号，未经检验。
+
+**层的限制。** 引理 A' 只在其证明的第 4 步使用 (S4)，用来表示根的子节点的第一个图式。那里起作用的只有该图式的原子的层。令 $`\mathsf S_L`$ 为把 (S4) 限制于层 $`i \lt L`$ 的 $`\mathsf S`$。令 $`P_L`$ 为这样的 $`P`$：只有当路径的第一个图式的原子全都位于低于 $`L`$ 的层时，才把编码视为节点。其余的数按 $`\mathbb N`$ 的顺序排在最前面。
+
+- $`P_L`$ 的引理 A'：在 $`Z_2 + \mathsf S_L`$ 的所有模型中 $`\mathrm{WO}(P_L)`$ 成立（`Minimum.minimumL`）。$`P`$ 的引理 A' 只需对所有 $`L`$ 的 $`\mathsf S_L`$（`Minimum.minimum_all`）。
+- $`\mathsf S_L`$ 的引理 C' 只在 $`L`$ 及以下的层读取 $`\mathrm{Top}`$。因此对 $`\mathrm{Top}`$ 只需递归 $`\mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}})`$。在 $`L`$ 及以下的层上，此递归的长度为 $`\omega_1 \cdot (L+1)`$（`Supplied.lemmaC_rec`）。$`\mathrm{VC}`$ 的递归不变。
+- 在 $`P`$ 中，节点的后代保持该节点的第一个图式。令 $`L(m)`$ 为种子 $`(1, m+1)`$ 的图式的原子的层的上界。则 $`(1, m+1)`$ 在 1-Y 中的秩小于 $`\mathrm{otp}(P_{L(m)})`$（`Layer.typein_seed_lt_type`）。
+
+定义如下，其中 $`L`$ 是数词。
+
+```math
+T_{\lt\omega} = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}}) : L \in \mathbb N \rbrace + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+```
+
+**定理（已用 Lean 检验）。**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}| .
+```
+
+*证明。*
+
+1. 由以上三点，$`T_{\lt\omega}`$ 对每个 $`L`$ 导出 $`\mathrm{WO}(P_L)`$。种子在 1-Y 中共尾，所以 $`|\text{1-Y}| = \sup_m (\mathrm{rank}((1,m+1)) + 1) \le \sup_L \mathrm{otp}(P_L) \le |T_{\lt\omega}|`$（`Weak.oneY_le_ptoOmega`）。
+2. 在 $`T_{\mathrm{1Y}}`$ 的模型中，取 $`b = L`$ 的 $`\theta^{\le b}_{\mathrm{Top}}`$ 的递归就是 $`\theta^{\le L}_{\mathrm{Top}}`$ 的递归。因此 $`T_{\mathrm{1Y}}`$ 的所有模型都是 $`T_{\lt\omega}`$ 的模型（`Weak.models_omega`、`Weak.ptoOmega_le_pto1Y`）。$`\square`$
+
+第 1 步只得到 $`\le`$：单个 $`L`$ 对 $`P`$ 不够，且 $`\mathrm{otp}(P_L)`$ 是否超过 $`|\text{1-Y}|`$ 尚不清楚。$`\mathrm{VC}`$ 的递归长度为 $`\omega`$。因此 $`T_{\lt\omega}`$ 的每个递归都短于 $`\omega_1 \cdot \omega`$。
+
+移到低一层的类型时，$`\omega_1`$ 对应于 $`\omega`$。于是 $`T_{\mathrm{1Y}}`$ 对应于把图灵跃迁迭代长度 $`\omega \cdot \omega = \omega^2`$、再迭代长度 $`\omega`$ 的理论（第二次以第一次为参数）。它高于 $`\mathsf{ACA}_0^+`$，低于 $`\mathsf{ATR}_0`$。由这一对应，可以推测 1-Y 位于区间 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$ 的较低处。这是推测，不是证明。
+
+在同一对应下，$`T_{\lt\omega}`$ 对应于这样的理论：对每个 $`L`$ 把图灵跃迁迭代长度 $`\omega \cdot (L+1)`$，再以它为参数进行长度 $`\omega`$ 的迭代。这些迭代在 $`\mathsf{ACA}_0^+`$ 中可以进行。下面在三阶中精确地叙述这一点。
+
+**长度为 $`\omega_1`$ 的递归。** 对数 $`c`$，在编码的组上定义序 $`\lhd^c_{\omega_1}`$：若 $`Y`$ 的层低于 $`c`$ 而 $`X`$ 的层不低于 $`c`$，或两者的层都不低于 $`c`$ 且 $`Y`$ 的序数小于 $`X`$ 的序数，则 $`Y \lhd^c_{\omega_1} X`$。低于 $`c`$ 的层的组在最底部构成一块。在其上，序依照可数序数，因此长度为 $`1 + \omega_1 = \omega_1`$。定义
+
+```math
+\Pi^2_0\text{-}\mathsf{CA}_0^+ = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd^c_{\omega_1}, \theta), \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta) : \theta \text{ 是 } \Pi^2_0 \text{ 公式} \rbrace .
+```
+
+这里 $`c`$ 是递归的参数。移到低一层的类型时，$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 对应于在 $`\mathsf{ACA}_0`$ 上加入长度为 $`\omega`$ 的算术递归的理论，它与 $`\mathsf{ACA}_0^+`$ 等价。
+
+**定理（已用 Lean 检验）。**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0| .
+```
+
+*证明。*
+
+1. 设 $`T'`$ 是对层低于 $`c`$ 的所有 $`X`$ 满足 $`X \in T' \leftrightarrow \theta_{\mathrm{Top}}(T', X)`$ 的类。令阶段 $`\theta(H, X)`$ 在 $`X`$ 的层低于 $`c`$ 时为 $`X \in T'`$，否则为 $`\theta^{\le c}_{\mathrm{Top}}(H, X)`$。在层 $`c`$ 上，$`\theta_{\mathrm{Top}}`$ 只读取更低的层和层 $`c`$ 中更小的序数，它们在 $`\lhd^c_{\omega_1}`$ 中都在下方。因此 $`\mathrm{Rec}(\lhd^c_{\omega_1}, \theta)`$ 适用，其解就是 $`\theta^{\le c}_{\mathrm{Top}}`$ 的递归的解（`Plus.step`）。
+2. 从没有低于 $`c`$ 的层的 $`c = 0`$ 开始，使用第 1 步 $`L+1`$ 次。由此对每个数词 $`L`$ 得到 $`\theta^{\le L}_{\mathrm{Top}}`$ 的递归（`Plus.exists_topL`）。$`\mathrm{VC}`$ 的递归是 $`\mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta)`$ 的一个实例。因此 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 的每个模型都是 $`T_{\lt\omega}`$ 的模型（`Plus.models_omega`、`Plus.ptoOmega_le_ptoPlus`）。
+3. $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 的公理是 $`\mathsf{ATR}^3_0`$ 的公理（`Plus.ptoPlus_le_ptoATR`）。$`\square`$
+
+因此上界达到了 $`\mathsf{ACA}_0^+`$ 在三阶中的类似物。前两个 $`\le`$ 是否严格，以及 $`|\Pi^2_0\text{-}\mathsf{CA}_0^+|`$ 的值，尚不清楚。
 
 ## 8. 未检验之处
 
 | 项目 | 内容 |
 |---|---|
 | 引理 B 的一般形式 | 取满足类的形式只是概要。第 5 节中使用的形式（不取满足类的情形）已用 Lean 检验（`ClassRec.exists_fix`） |
+| 第 7 节 | 未检验 $`\lvert T_{\mathrm{1Y}}\rvert \lt \lvert\mathsf{ATR}^3_0\rvert`$ 与 $`\lvert\mathsf{ATR}^3_0\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ 是否成立。未计算 $`\lvert T_{\mathrm{1Y}}\rvert`$ 与 $`\lvert\mathsf{ATR}^3_0\rvert`$ 的值。也未检验 $`\lvert T_{\lt\omega}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ 与 $`\lvert T_{\lt\omega}\rvert \lt \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ 是否成立、$`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ 与 $`\lvert T_{\mathrm{1Y}}\rvert`$ 的大小关系，以及 $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ 的值 |

@@ -162,10 +162,10 @@ theorem transfer {V W : Code M} {P G : Real M} {size al cut K nl γ : Num M}
 /-- If the good points of the top `β` are unbounded below `ν`, there is an
 increasing sequence of good points: `c(0)` is the least good point and `c(n+1)` the
 least good point above `c(n)`. -/
-theorem chain {W : Code M} (wo : IsWellOrder W) {U : Real M} {β ν : Num M}
-    (some : ∃ δ, W.lt δ ν ∧ Good W U β δ)
-    (unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ Good W U β δ) :
-    ∃ c : Real M, Supply.Func c ∧ (∀ n, ∃ a, Val c n a) ∧ (∀ n a, Val c n a → Good W U β a) ∧
+theorem chain {W : Code M} (wo : IsWellOrder W) {U : Real M} {β ν bd : Num M}
+    (some : ∃ δ, W.lt δ ν ∧ GoodB W U β δ bd)
+    (unb : ∀ g, W.lt g ν → ∃ δ, W.lt g δ ∧ W.lt δ ν ∧ GoodB W U β δ bd) :
+    ∃ c : Real M, Supply.Func c ∧ (∀ n, ∃ a, Val c n a) ∧ (∀ n a, Val c n a → GoodB W U β a bd) ∧
       ∀ j i a b, below i j → Val c i a → Val c j b → W.lt a b := by
   have inj := fun {a b c d : Num M} (h : pair a b = pair c d) => Z2BM4.DiagramPairing.injective hM h
   let z := Z2BM4.DiagramColumns.zero M
@@ -215,24 +215,24 @@ theorem chain {W : Code M} (wo : IsWellOrder W) {U : Real M} {β ν : Num M}
     obtain ⟨rfl, rfl⟩ := inj h
     exact Z2BM4.DiagramPairing.below_irrefl hM n hn
   -- the rule of the chain
-  let Q : Num M → Real M → Prop := fun t H => ∃ n δ, t = pair n δ ∧ W.lt δ ν ∧ Good W U β δ ∧
-    ((n = z ∧ ∀ d, W.lt d δ → ¬ Good W U β d) ∨
+  let Q : Num M → Real M → Prop := fun t H => ∃ n δ, t = pair n δ ∧ W.lt δ ν ∧ GoodB W U β δ bd ∧
+    ((n = z ∧ ∀ d, W.lt d δ → ¬ GoodB W U β d bd) ∨
      (∃ m δ', n = succ m ∧ member (pair m δ') H ∧ W.lt δ' δ ∧
-       ∀ d, W.lt δ' d → W.lt d δ → ¬ Good W U β d))
+       ∀ d, W.lt δ' d → W.lt d δ → ¬ GoodB W U β d bd))
   obtain ⟨C, hC⟩ := Arith.recursion hM
     (.ex (.ex (.and (.eq (.var 2) (pr (.var 1) (.var 0)))
       (.and (wltF 1 2 (.var 0) (.var 4))
-      (.and (goodF 3 1 2 (.var 3) (.var 0))
+      (.and (goodBF 3 1 2 (.var 5) (.var 3) (.var 0))
       (.or (.and (.eq (.var 1) .zero)
-              (.all (.imp (wltF 1 2 (.var 0) (.var 1)) (.not (goodF 3 1 2 (.var 4) (.var 0))))))
+              (.all (.imp (wltF 1 2 (.var 0) (.var 1)) (.not (goodBF 3 1 2 (.var 6) (.var 4) (.var 0))))))
            (.ex (.ex (.and (.eq (.var 3) (.succ (.var 1)))
              (.and (.mem (pr (.var 1) (.var 0)) 0)
              (.and (wltF 1 2 (.var 0) (.var 2))
                (.all (.imp (wltF 1 2 (.var 1) (.var 0)) (.imp (wltF 1 2 (.var 0) (.var 3))
-                 (.not (goodF 3 1 2 (.var 6) (.var 0)))))))))))))))))
-    (push β (fun _ => ν)) (push W.field (push W.order (fun _ => U))) A minA transA irr Q
+                 (.not (goodBF 3 1 2 (.var 8) (.var 6) (.var 0)))))))))))))))))
+    (push β (push ν (fun _ => bd))) (push W.field (push W.order (fun _ => U))) A minA transA irr Q
     (fun x H => by
-      simp only [Fm.holds, holds_wltF, holds_goodF, Arith.Tm.val, push_zero, push_succ]
+      simp only [Fm.holds, holds_wltF, holds_goodBF, Arith.Tm.val, push_zero, push_succ]
       rfl)
     (by
       intro t _ H K hHK
@@ -249,24 +249,24 @@ theorem chain {W : Code M} (wo : IsWellOrder W) {U : Real M} {β ν : Num M}
       · rintro ⟨n, δ, ht, h1, h2, h3 | ⟨m, δ', hn, hm, h4, h5⟩⟩
         · exact ⟨n, δ, ht, h1, h2, .inl h3⟩
         · exact ⟨n, δ, ht, h1, h2, .inr ⟨m, δ', hn, (key m δ' n δ ht hn).mpr hm, h4, h5⟩⟩)
-  have hQ : ∀ n δ, Val C n δ ↔ W.lt δ ν ∧ Good W U β δ ∧
-      ((n = z ∧ ∀ d, W.lt d δ → ¬ Good W U β d) ∨
+  have hQ : ∀ n δ, Val C n δ ↔ W.lt δ ν ∧ GoodB W U β δ bd ∧
+      ((n = z ∧ ∀ d, W.lt d δ → ¬ GoodB W U β d bd) ∨
        (∃ m δ', n = succ m ∧ Val C m δ' ∧ W.lt δ' δ ∧
-         ∀ d, W.lt δ' d → W.lt d δ → ¬ Good W U β d)) := by
+         ∀ d, W.lt δ' d → W.lt d δ → ¬ GoodB W U β d bd)) := by
     intro n δ
     refine (hC _ (fA _)).trans ⟨?_, fun h => ⟨n, δ, rfl, h⟩⟩
     rintro ⟨n', δ', h, rest⟩
     obtain ⟨rfl, rfl⟩ := inj h
     exact rest
   -- the least point of a set of good points
-  have least : ∀ g : Num M, (∃ d, W.lt g d ∧ W.lt d ν ∧ Good W U β d) →
-      ∃ d, W.lt g d ∧ W.lt d ν ∧ Good W U β d ∧ ∀ e, W.lt g e → W.lt e d → ¬ Good W U β e := by
+  have least : ∀ g : Num M, (∃ d, W.lt g d ∧ W.lt d ν ∧ GoodB W U β d bd) →
+      ∃ d, W.lt g d ∧ W.lt d ν ∧ GoodB W U β d bd ∧ ∀ e, W.lt g e → W.lt e d → ¬ GoodB W U β e bd := by
     intro g ⟨p, hgp, hpν, hp⟩
-    obtain ⟨D, hD⟩ := Arith.setOf hM (.and (wltF 1 2 (.var 1) (.var 0)) (goodF 0 1 2 (.var 2) (.var 0)))
-      (push g (fun _ => β)) (push U (push W.field (fun _ => W.order)))
-      (fun d => W.lt g d ∧ Good W U β d)
+    obtain ⟨D, hD⟩ := Arith.setOf hM (.and (wltF 1 2 (.var 1) (.var 0)) (goodBF 0 1 2 (.var 3) (.var 2) (.var 0)))
+      (push g (push β (fun _ => bd))) (push U (push W.field (fun _ => W.order)))
+      (fun d => W.lt g d ∧ GoodB W U β d bd)
       (fun d => by
-        simp only [Fm.holds, holds_wltF, holds_goodF, Arith.Tm.val, push_zero, push_succ])
+        simp only [Fm.holds, holds_wltF, holds_goodBF, Arith.Tm.val, push_zero, push_succ])
     obtain ⟨d, fd, hdD, hmin⟩ := wo.minimum D ⟨p, hpν.1, (hD p).mpr ⟨hgp, hp⟩⟩
     obtain ⟨hgd, hd⟩ := (hD d).mp hdD
     have hdν : W.lt d ν := by
@@ -304,9 +304,9 @@ theorem chain {W : Code M} (wo : IsWellOrder W) {U : Real M} {β ν : Num M}
     refine Arith.induction hM (.ex (.mem (pr (.var 1) (.var 0)) 0)) (fun _ => z) (fun _ => C) _
       (fun _ => Iff.rfl) ?_ ?_
     · obtain ⟨p, hpν, hp⟩ := some
-      obtain ⟨D, hD⟩ := Arith.setOf hM (goodF 0 1 2 (.var 1) (.var 0))
-        (fun _ => β) (push U (push W.field (fun _ => W.order))) (fun d => Good W U β d)
-        (fun d => by simp only [holds_goodF, Arith.Tm.val, push_zero, push_succ])
+      obtain ⟨D, hD⟩ := Arith.setOf hM (goodBF 0 1 2 (.var 2) (.var 1) (.var 0))
+        (push β (fun _ => bd)) (push U (push W.field (fun _ => W.order))) (fun d => GoodB W U β d bd)
+        (fun d => by simp only [holds_goodBF, Arith.Tm.val, push_zero, push_succ])
       obtain ⟨d, fd, hdD, hmin⟩ := wo.minimum D ⟨p, hpν.1, (hD p).mpr hp⟩
       have hdν : W.lt d ν := by
         rcases wo.compare d p fd hpν.1 with rfl | h | h

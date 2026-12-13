@@ -18,8 +18,8 @@ that encode `(n, V, p, p)` (`CodeForm.Enc`) where `p` is the value of the term
 * `pair 4 (pair s t)`: the least `Good_{val s}` point above `val t` (`GoodS`).
 
 Every read of the value of a term `m` is guarded by `m < n` (`ValRg`), so the
-stage formula reads the class only at earlier stages, and `ClassRec` gives
-`ValC` with the stage order `Top.LtTop`.
+stage formula reads the class only at earlier layers (`stageVal_local`), and
+`ClassRec` gives `ValC` with the layer order `Top.LtLayer`, of length `ω`.
 -/
 
 namespace OneYBounds.Val
@@ -170,6 +170,11 @@ def goodKF (t Vf Vo : Nat) (x : Tm) : Fm3 :=
 def goodF (U Wf Wo : Nat) (β δ : Tm) : Fm :=
   .and (wltF Wf Wo δ β) (.all (.mem (keyT (.var 0) (Tm.liftN 1 δ) (Tm.liftN 1 δ) (Tm.liftN 1 β)) U))
 
+/-- `GoodB` with the fixed point `U`. -/
+def goodBF (U Wf Wo : Nat) (bd β δ : Tm) : Fm :=
+  .and (wltF Wf Wo δ β) (.all (.imp (.lt (.var 0) (.succ (Tm.liftN 1 bd)))
+    (.mem (keyT (.var 0) (Tm.liftN 1 δ) (Tm.liftN 1 δ) (Tm.liftN 1 β)) U)))
+
 /-- `GoodS`. -/
 def goodSF (h Vf Vo : Nat) (n s x : Tm) : Fm3 :=
   .exS (.exS (.ex (.ex (
@@ -257,11 +262,17 @@ theorem holds_goodF (U Wf Wo : Nat) (β δ : Tm) :
   simp only [goodF, Fm.holds, holds_wltF, Tm.val_liftN_succ, Tm.liftN_zero, Arith.Tm.val,
     push_zero, Good, RH, key]
 
+theorem holds_goodBF (U Wf Wo : Nat) (bd β δ : Tm) :
+    (goodBF U Wf Wo bd β δ).holds ν μ ↔
+      GoodB ⟨μ Wf, μ Wo⟩ (μ U) (β.val ν) (δ.val ν) (bd.val ν) := by
+  simp only [goodBF, Fm.holds, holds_wltF, Tm.val_liftN_succ, Tm.liftN_zero, Arith.Tm.val,
+    push_zero, GoodB, RH, key]
+
 end GenericMeaning
 
 section Meaning
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 
 variable {ν : Nat → Num (Reduct.reduct M)} {μ : Nat → Real (Reduct.reduct M)} {ρ : Nat → Cls M}
@@ -336,23 +347,23 @@ end Meaning
 
 section Class
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 
 theorem stageValF_CF : stageValF.CF := by
   simp only [stageValF, clauseF, winKF, winSF, goodKF, goodSF, parOKF, valRgF, needsTopF, topRF,
     Fm3.CF, and_self]
 
-/-- Reads below the number of a valid tuple only see earlier stages. -/
+/-- Reads below the number of a valid tuple only see earlier layers. -/
 theorem valRg_congr {H H' : Cls M} {X : Real M₂} {n p : Num M₂} {f o : Real M₂}
-    (hHH : ∀ Y, LtTop Y X → (inCls Y H ↔ inCls Y H')) (ex : Enc X n ⟨f, o⟩ p p)
+    (hHH : ∀ Y, LtLayer Y X → (inCls Y H ↔ inCls Y H')) (ex : Enc X n ⟨f, o⟩ p p)
     (wx : IsWellOrder (Code.mk f o)) (fp : member p f) :
     ∀ m V v, ValRg H n m V v ↔ ValRg H' n m V v := by
-  have key : ∀ {H H' : Cls M}, (∀ Y, LtTop Y X → (inCls Y H ↔ inCls Y H')) →
+  have key : ∀ {H H' : Cls M}, (∀ Y, LtLayer Y X → (inCls Y H ↔ inCls Y H')) →
       ∀ m V v, ValRg H n m V v → ValRg H' n m V v := by
     rintro H H' hHH m V v ⟨hm, X'', f'', o'', x', y', e'', hX'', w'', fx', fy', i1, i2⟩
     exact ⟨hm, X'', f'', o'', x', y', e'',
-      (hHH X'' ⟨f'', o'', m, x', y', e'', w'', fx', f, o, n, p, p, ex, wx, fp, .inl hm⟩).mp hX'',
+      (hHH X'' ⟨f'', o'', m, x', y', e'', w'', fx', f, o, n, p, p, ex, wx, fp, hm⟩).mp hX'',
       w'', fx', fy', i1, i2⟩
   intro m V v
   exact ⟨key hHH m V v, key (fun Y hY => (hHH Y hY).symm) m V v⟩
@@ -362,9 +373,10 @@ theorem clause_congr {H H' T : Cls M} {n : Num M₂}
     Clause H T n V p ↔ Clause H' T n V p := by
   simp only [Clause, WinK, WinS, ParOK, GoodS, h]
 
-/-- The stage formula of the values reads the class only at earlier stages. -/
+/-- The stage formula of the values reads the class only at earlier layers: the
+value of a term reads only the values of terms with smaller numbers. -/
 theorem stageVal_local (T H H' : Cls M) (X : Real M₂)
-    (hHH : ∀ Y, LtTop Y X → (inCls Y H ↔ inCls Y H')) : StageVal T H X ↔ StageVal T H' X := by
+    (hHH : ∀ Y, LtLayer Y X → (inCls Y H ↔ inCls Y H')) : StageVal T H X ↔ StageVal T H' X := by
   constructor
   · rintro ⟨f, o, n, p, ex, wx, fp, hc⟩
     exact ⟨f, o, n, p, ex, wx, fp, (clause_congr (valRg_congr hHH ex wx fp) _ _).mp hc⟩
@@ -373,32 +385,33 @@ theorem stageVal_local (T H H' : Cls M) (X : Real M₂)
 
 include hM in
 /-- The class of values exists. -/
-theorem exists_val (T : Cls M) : ∃ VC : Cls M, ∀ X, inCls X VC ↔ StageVal T VC X := by
+theorem exists_val (fix : ClassRec.RecFix M (.base ltLayerFm) stageValF) (T : Cls M) :
+    ∃ VC : Cls M, ∀ X, inCls X VC ↔ StageVal T VC X := by
   let ν : Nat → Num M₂ := fun _ => Z2BM4.DiagramColumns.zero M₂
   let μ : Nat → Real M₂ := fun _ => Classical.choice (M.nonempty _)
   let ρ : Nat → Cls M := push T (fun _ => T)
-  have hlt : ∀ Y X, ClassRec.Lt (.base ltFm) ν μ ρ Y X ↔ LtTop Y X := by
+  have hlt : ∀ Y X, ClassRec.Lt (.base ltLayerFm) ν μ ρ Y X ↔ LtLayer Y X := by
     intro Y X
     unfold ClassRec.Lt
-    exact holds_ltFm Y X
+    exact holds_ltLayerFm Y X
   have hst : ∀ H Y, ClassRec.Stage stageValF ν μ ρ H Y ↔ StageVal T H Y := by
     intro H Y
     unfold ClassRec.Stage
     exact holds_stageValF hM Y H T
-  have trans : ∀ X Y Z, ClassRec.Lt (.base ltFm) ν μ ρ Z Y → ClassRec.Lt (.base ltFm) ν μ ρ Y X →
-      ClassRec.Lt (.base ltFm) ν μ ρ Z X := fun X Y Z h1 h2 =>
-    (hlt Z X).mpr (Top.lt_trans hM ((hlt Z Y).mp h1) ((hlt Y X).mp h2))
+  have trans : ∀ X Y Z, ClassRec.Lt (.base ltLayerFm) ν μ ρ Z Y → ClassRec.Lt (.base ltLayerFm) ν μ ρ Y X →
+      ClassRec.Lt (.base ltLayerFm) ν μ ρ Z X := fun X Y Z h1 h2 =>
+    (hlt Z X).mpr (Top.layer_trans hM ((hlt Z Y).mp h1) ((hlt Y X).mp h2))
   have wf : ∀ D : Cls M, (∃ Y, inCls Y D) →
-      ∃ Y, inCls Y D ∧ ∀ Z, ClassRec.Lt (.base ltFm) ν μ ρ Z Y → ¬ inCls Z D := by
+      ∃ Y, inCls Y D ∧ ∀ Z, ClassRec.Lt (.base ltLayerFm) ν μ ρ Z Y → ¬ inCls Z D := by
     intro D hD
-    obtain ⟨Y, hY, hmin⟩ := Top.lt_wf hM D hD
+    obtain ⟨Y, hY, hmin⟩ := Top.layer_wf hM D hD
     exact ⟨Y, hY, fun Z hZ => hmin Z ((hlt Z Y).mp hZ)⟩
-  have loc : ∀ H H' X, (∀ Y, ClassRec.Lt (.base ltFm) ν μ ρ Y X → (inCls Y H ↔ inCls Y H')) →
+  have loc : ∀ H H' X, (∀ Y, ClassRec.Lt (.base ltLayerFm) ν μ ρ Y X → (inCls Y H ↔ inCls Y H')) →
       (ClassRec.Stage stageValF ν μ ρ H X ↔ ClassRec.Stage stageValF ν μ ρ H' X) := by
     intro H H' X hHH
     rw [hst, hst]
     exact stageVal_local T H H' X fun Y hY => hHH Y ((hlt Y X).mpr hY)
-  obtain ⟨VC, hVC⟩ := ClassRec.exists_fix hM (lt := .base ltFm) trivial stageValF_CF trans wf loc
+  obtain ⟨VC, hVC⟩ := fix trans wf loc
   exact ⟨VC, fun X => (hVC X).trans (hst VC X)⟩
 
 end Class
@@ -428,7 +441,7 @@ end Transfer
 
 section Transfer3
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 include hM
 
@@ -476,7 +489,7 @@ end Transfer3
 
 section Unique
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 variable {T VC : Cls M} (hV : ∀ X, inCls X VC ↔ StageVal T VC X)
 include hM hV
@@ -569,7 +582,7 @@ theorem val_unique : ∀ (n : Num M₂) (X X' f o f' o' : Real M₂) (p p' : Num
       .and (.base (encF 2 1 0 (.var 2) (.var 0) (.var 0)))
         (.base (.not (initIsoF 4 3 1 0 (.var 1) (.var 0))))
     )))))))))))
-  obtain ⟨D, hD⟩ := Arith3.setOf hM qF (.matrix (by simp only [qF, Fm3.CF, and_self]))
+  obtain ⟨D, hD⟩ := Arith3.setOfCF hM qF ((by simp only [qF, Fm3.CF, and_self]))
     (fun _ => Z2BM4.DiagramColumns.zero M₂) (fun _ => Classical.choice (M.nonempty _))
     (fun _ => VC) Q
     (fun n => by

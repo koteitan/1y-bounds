@@ -126,7 +126,7 @@ end Arith
 
 section Names
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 
 /-- The term `n` has a value of type `t`. -/
@@ -181,23 +181,23 @@ theorem exists_names : ∃ A : Z2BM4.FirstGap.Names M₂ (OrdType (Reduct.reduct
   let μ : Nat → Real M₂ := fun _ => Classical.choice (M.nonempty _)
   let ρ : Nat → Cls M := fun _ => VC
   -- the pairs of terms with the same type
-  obtain ⟨same, hsame⟩ := Arith3.setOf hM
+  obtain ⟨same, hsame⟩ := Arith3.setOfCF hM
     (.ex (.ex (.and (.base (.eq (.var 2) (pr (.var 1) (.var 0)))) (.exS (.exS (.ex (
       .and (.base (woF 1 0)) (.and (.base (.mem (.var 0) 1))
         (.and (topRF 0 1 0 (.var 2) (.var 0) (.var 0)) (topRF 0 1 0 (.var 1) (.var 0) (.var 0)))))))))))
-    (.matrix (by simp only [topRF, Fm3.CF, and_self])) ν μ ρ
+    ((by simp only [topRF, Fm3.CF, and_self])) ν μ ρ
     (fun e => ∃ i j, e = pair i j ∧ ∃ (f o : Real M₂) (p : Num M₂), IsWellOrder (Code.mk f o) ∧
       member p f ∧ TopR VC i ⟨f, o⟩ p p ∧ TopR VC j ⟨f, o⟩ p p)
     (fun e => by
       simp only [Fm3.holds, Fm.holds, holds_woF, holds_topRF, Arith.Tm.val, push_zero, push_succ]
       rfl)
   -- the pairs of terms whose types are in order
-  obtain ⟨less, hless⟩ := Arith3.setOf hM
+  obtain ⟨less, hless⟩ := Arith3.setOfCF hM
     (.ex (.ex (.and (.base (.eq (.var 2) (pr (.var 1) (.var 0)))) (.exS (.exS (.ex (.ex (
       .and (.base (woF 1 0)) (.and (.base (wltF 1 0 (.var 1) (.var 0)))
         (.and (topRF 0 1 0 (.var 3) (.var 1) (.var 1))
           (topRF 0 1 0 (.var 2) (.var 0) (.var 0))))))))))))
-    (.matrix (by simp only [topRF, Fm3.CF, and_self])) ν μ ρ
+    ((by simp only [topRF, Fm3.CF, and_self])) ν μ ρ
     (fun e => ∃ i j, e = pair i j ∧ ∃ (f o : Real M₂) (p q : Num M₂), IsWellOrder (Code.mk f o) ∧
       (Code.mk f o).lt p q ∧ TopR VC i ⟨f, o⟩ p p ∧ TopR VC j ⟨f, o⟩ q q)
     (fun e => by
@@ -246,10 +246,10 @@ theorem exists_names : ∃ A : Z2BM4.FirstGap.Names M₂ (OrdType (Reduct.reduct
     (fun hs ht => raw_unique hM hV hs ht) same less same_iff less_iff
   refine ⟨A, hnamed, fun i j t hi hj h1 h2 => hsep i j t hi hj (hden ▸ h1) (hden ▸ h2),
     fun W wo => ?_⟩
-  obtain ⟨G, hG⟩ := Arith3.setOf hM
+  obtain ⟨G, hG⟩ := Arith3.setOfCF hM
     (.ex (.ex (.and (.base (.eq (.var 2) (pr (.var 1) (.var 0))))
       (.and (.base (.mem (.var 0) 2)) (topRF 0 0 1 (.var 0) (.var 1) (.var 1))))))
-    (.matrix (by simp only [topRF, Fm3.CF, and_self])) ν
+    ((by simp only [topRF, Fm3.CF, and_self])) ν
     (push W.field (push W.order (fun _ => A.order.field))) ρ
     (fun e => ∃ i n, e = pair i n ∧ (member n A.order.field ∧ TopR VC n W i i))
     (fun e => by
@@ -280,7 +280,7 @@ end Names
 
 section Exist
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 variable {T VC : Cls M} (hV : ∀ X, inCls X VC ↔ StageVal T VC X)
 include hM hV
@@ -301,10 +301,10 @@ theorem val_winK {size al cut nl w x : Num M₂} {V : Code M₂} (wV : IsWellOrd
     ∃ p, (p = x ∨ V.lt p x) ∧ member p V.field ∧
       TopR VC (pair (numV 1) (pair (query size al cut nl) w)) V p p ∧
       WinK VC T (pair (numV 1) (pair (query size al cut nl) w)) w size al cut nl V p := by
-  obtain ⟨P, hP⟩ := Arith3.setOf hM
+  obtain ⟨P, hP⟩ := Arith3.setOfCF hM
     (.and (.base (.mem (.var 0) 0))
       (winKF 0 1 0 1 (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 0)))
-    (.matrix (by simp only [winKF, parOKF, valRgF, needsTopF, topRF, Fm3.CF, and_self]))
+    ((by simp only [winKF, parOKF, valRgF, needsTopF, topRF, Fm3.CF, and_self]))
     (push (pair (numV 1) (pair (query size al cut nl) w)) (push w (push size (push al
       (push cut (fun _ => nl))))))
     (push V.field (fun _ => V.order)) (push VC (fun _ => T))
@@ -329,10 +329,10 @@ theorem val_winS {s size al cut nl w x : Num M₂} {V : Code M₂} (wV : IsWellO
     ∃ p, (p = x ∨ V.lt p x) ∧ member p V.field ∧
       TopR VC (pair (numV 2) (pair s (pair (query size al cut nl) w))) V p p ∧
       WinS VC (pair (numV 2) (pair s (pair (query size al cut nl) w))) s w size al cut nl V p := by
-  obtain ⟨P, hP⟩ := Arith3.setOf hM
+  obtain ⟨P, hP⟩ := Arith3.setOfCF hM
     (.and (.base (.mem (.var 0) 0))
       (winSF 0 0 1 (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 0)))
-    (.matrix (by simp only [winSF, parOKF, valRgF, topRF, Fm3.CF, and_self]))
+    ((by simp only [winSF, parOKF, valRgF, topRF, Fm3.CF, and_self]))
     (push (pair (numV 2) (pair s (pair (query size al cut nl) w))) (push s (push w (push size
       (push al (push cut (fun _ => nl)))))))
     (push V.field (fun _ => V.order)) (push VC (fun _ => T))
@@ -355,9 +355,9 @@ theorem val_goodK {t g x : Num M₂} {V : Code M₂} (wV : IsWellOrder V)
     (hg : TopR VC t V g g) (hgx : V.lt g x) (hx : GoodK T V x) :
     ∃ p, V.lt g p ∧ (p = x ∨ V.lt p x) ∧ GoodK T V p ∧ TopR VC (pair (numV 3) t) V p p := by
   have hM₂ := Reduct.reduct_models _ hM
-  obtain ⟨P, hP⟩ := Arith3.setOf hM
+  obtain ⟨P, hP⟩ := Arith3.setOfCF hM
     (.and (.base (wltF 0 1 (.var 1) (.var 0))) (goodKF 1 0 1 (.var 0)))
-    (.matrix (by simp only [goodKF, topRF, Fm3.CF, and_self]))
+    ((by simp only [goodKF, topRF, Fm3.CF, and_self]))
     (push g (fun _ => g)) (push V.field (fun _ => V.order)) (push VC (fun _ => T))
     (fun d => V.lt g d ∧ GoodK T V d)
     (fun d => by
@@ -379,9 +379,9 @@ theorem val_goodS {s t g x : Num M₂} {V : Code M₂} (wV : IsWellOrder V)
     ∃ p, V.lt g p ∧ (p = x ∨ V.lt p x) ∧ GoodS VC (pair (numV 4) (pair s t)) s V p ∧
       TopR VC (pair (numV 4) (pair s t)) V p p := by
   have hM₂ := Reduct.reduct_models _ hM
-  obtain ⟨P, hP⟩ := Arith3.setOf hM
+  obtain ⟨P, hP⟩ := Arith3.setOfCF hM
     (.and (.base (wltF 0 1 (.var 3) (.var 0))) (goodSF 0 0 1 (.var 1) (.var 2) (.var 0)))
-    (.matrix (by simp only [goodSF, valRgF, topRF, Fm3.CF, and_self]))
+    ((by simp only [goodSF, valRgF, topRF, Fm3.CF, and_self]))
     (push (pair (numV 4) (pair s t)) (push s (fun _ => g))) (push V.field (fun _ => V.order))
     (push VC (fun _ => T))
     (fun d => V.lt g d ∧ GoodS VC (pair (numV 4) (pair s t)) s V d)

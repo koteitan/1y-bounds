@@ -202,7 +202,7 @@ R^-(i,\eta,x,y) :\iff \eta \le x \lt y \land \forall \Phi\, \forall f\, \bigl(\m
 
 **주의.**
 
-- $`\Pi^2_1`$ 내포 공리를 쓰는 것은 보조정리 B (3계 ATR)뿐이다. 따라서 상계는 3계 $`\mathsf{ATR}_0`$에 해당하는 이론 ($`\Pi^2_0\text{-}\mathsf{CA}_0`$에 $`\Pi^2_0`$ 작용소의 초한 재귀를 더한 것)에서도 성립한다고 예상된다.
+- $`\Pi^2_1`$ 내포 공리를 쓰는 것은 보조정리 B (3계 ATR)뿐이고, 보조정리 C'가 보조정리 B를 쓰는 것은 두 재귀뿐이다. 따라서 상계는 3계 $`\mathsf{ATR}_0`$와 그보다 약한 이론 $`T_{\mathrm{1Y}}`$에서도 성립한다. 7절을 보라 (Lean으로 검사했다).
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$로는 부족하다. 이것은 $`Z_2`$의 보존적 확대이며, $`|Z_2| \lt |\text{1-Y}|`$이기 때문이다.
 
 ## 7. $`Z_2`$와 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 사이
@@ -234,22 +234,97 @@ BMS에서는 이 구간이 2행 행렬 전체 ($`(0,0)(1,1)`$에서 $`(0,0,0)(1,
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 “실수 전체의 충족 클래스가 존재한다”를 더한 이론. 이것은 $`\mathrm{Con}(Z_2)`$를 증명한다.
 - 3계 $`\mathsf{ATR}_0`$ (보조정리 B의 초한 재귀).
 
-**1-Y의 위치.** 보조정리 C'가 보조정리 B를 쓰는 것은 길이 $`\omega \cdot \omega_1`$의 상단 술어 $`\mathrm{Top}`$의 재귀뿐이다. 이름의 논의는 $`\mathrm{Top}`$을 매개변수로 하는 $`\Pi^2_0`$ 내포 공리로 할 수 있다. 그래서 다음 이론을 생각한다.
+**1-Y의 위치.** 보조정리 C'가 보조정리 B를 쓰는 것은 두 재귀뿐이다. 첫째는 상단 술어 $`\mathrm{Top}`$을 길이 $`\omega_1 \cdot \omega`$의 순서(층, 그리고 각 층 안에서는 가산 순서수)를 따라 만든다. 둘째는 이름의 값의 클래스 $`\mathrm{VC}`$를 만들며, $`\mathrm{Top}`$을 매개변수로 받는다. 이름의 값은 번호가 더 작은 이름의 값만 읽는다. 따라서 둘째 재귀는 이름의 번호의 순서를 따르며, 그 길이는 $`\omega`$이다 (`Val.stageVal_local`). 증명의 나머지는 $`\Pi^2_0`$ 내포 공리만 쓴다. 그래서 다음 공리를 쓴다.
+
+**재귀 공리.** $`\lhd`$와 $`\theta`$를 $`\Pi^2_0`$ 논리식이라 하자. 매개변수를 포함해도 된다. $`X \lhd Y`$는 집합 위의 관계이고, $`\theta(H, X)`$는 클래스 변수 $`H`$와 집합 변수 $`X`$를 가진다. $`\mathrm{Rec}(\lhd, \theta)`$는 매개변수의 모든 값에 대해 다음을 말한다. 다음 1–3을 가정하자.
+
+1. $`\lhd`$는 추이적이다.
+2. 비어 있지 않은 모든 클래스는 $`\lhd`$ 극소원을 가진다.
+3. $`\theta(H, X)`$가 성립하는지는 $`Y \lhd X`$인 집합 $`Y`$ 중 어느 것이 $`H`$에 속하는지에만 의존한다.
+
+그러면 모든 집합 $`X`$에 대해 $`X \in H \leftrightarrow \theta(H, X)`$인 클래스 $`H`$가 있다.
+
+다음 두 이론을 정의한다. $`\lhd_{\mathrm{Top}}`$은 $`\mathrm{Top}`$의 재귀의 순서이고, $`\lhd_{\mathrm{layer}}`$는 층만 비교하는 순서이다 ($`\mathrm{VC}`$에서는 이름의 번호를 비교한다). $`\theta_{\mathrm{Top}}`$, $`\theta_{\mathrm{VC}}`$는 $`\mathrm{Top}`$과 $`\mathrm{VC}`$의 단계이다. $`\mathrm{Top}`$의 단계 $`\theta^{\le b}_{\mathrm{Top}}(H, X)`$는 수 매개변수 $`b`$를 가지며, "$`X`$의 층이 $`b`$보다 위이거나 $`\theta_{\mathrm{Top}}(H, X)`$"를 나타낸다. 그 해는 $`b`$ 이하의 층에서 $`\mathrm{Top}`$과 일치하고, 그보다 위의 층의 집합을 모두 포함한다.
 
 ```math
-T_{\mathrm{1Y}} = \Pi^2_0\text{-}\mathsf{CA}_0 + \text{“상단 술어 } \mathrm{Top} \text{이 존재한다”}.
+\begin{aligned}
+\mathsf{ATR}^3_0 &= \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd, \theta) : \lhd, \theta \text{ 는 } \Pi^2_0 \text{ 논리식} \rbrace ,\cr
+T_{\mathrm{1Y}} &= \Pi^2_0\text{-}\mathsf{CA}_0 + \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le b}_{\mathrm{Top}}) + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+\end{aligned}
 ```
 
-보조정리 C'의 증명은 $`T_{\mathrm{1Y}}`$ 안에서 할 수 있다. 보조정리 B에 의해 $`\Pi^2_1\text{-}\mathsf{CA}_0 \vdash T_{\mathrm{1Y}}`$이므로, 다음 상계가 얻어진다 (개략).
+$`\mathsf{ATR}^3_0`$은 보조정리 B 형태의 3계 $`\mathsf{ATR}_0`$를 충족 클래스를 잡지 않는 $`\Pi^2_0`$ 작용소로 제한한 것이다. $`T_{\mathrm{1Y}}`$는 보조정리 C'가 쓰는 두 재귀만 가진 부분 이론이다.
+
+**정리 (Lean으로 검사했다).**
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
 ```
 
-한 단계 아래 유형으로 옮기면, $`\omega_1`$은 $`\omega`$에 해당하고, $`T_{\mathrm{1Y}}`$는 튜링 점프를 길이 $`\omega \cdot \omega = \omega^2`$만큼 반복하는 이론에 해당한다. 이것은 $`\mathsf{ACA}_0^+`$의 바로 위이며, $`\mathsf{ATR}_0`$보다 아래이다. 이 대응으로부터, 1-Y는 구간 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$의 아래쪽에 있다고 예상된다. 이것은 예상이며 증명이 아니다.
+여기서 $`|T|`$는 [lower.md의 1.4절](lower-ko.md#14-이론과-증명론적-순서수)대로 정의한다. 세 이론은 3계 산술의 표준 모델에서 참이므로, 그 정의의 순서는 정렬 순서이다.
+
+*증명.*
+
+1. $`T_{\mathrm{1Y}}`$의 모든 모델에서 보조정리 C'가 성립한다 (`Supplied.lemmaC_rec`, `Weak.lemmaC_1Y`). 6절과 마찬가지로 $`T_{\mathrm{1Y}}`$는 $`\mathrm{WO}(P)`$를 도출하며, $`|\text{1-Y}| \lt \mathrm{otp}(P) \le |T_{\mathrm{1Y}}|`$이다 (`Weak.oneY_lt_pto1Y`).
+2. $`T_{\mathrm{1Y}}`$의 공리는 $`\mathsf{ATR}^3_0`$의 공리이다 (`Weak.pto1Y_le_ptoATR`).
+3. 보조정리 B에 의해 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 모든 모델은 $`\mathsf{ATR}^3_0`$의 모델이다 (`ClassRec.recFix_of_one`, `Weak.models_of_one`). 완전성 정리에 의해 $`\mathsf{ATR}^3_0`$의 정리는 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 정리이다 (`Weak.ptoATR_le_pto₃`). $`\square`$
+
+두 $`\le`$가 진부등호인지는 검사하지 않았다.
+
+**층의 제한.** 보조정리 A'가 (S4)를 쓰는 것은 증명의 단계 4에서 뿌리의 자식의 첫 도식을 표현할 때뿐이다. 거기서 중요한 것은 그 도식의 원자의 층뿐이다. $`\mathsf S_L`$을 (S4)를 층 $`i \lt L`$로 제한한 $`\mathsf S`$라 하자. $`P_L`$을, 경로의 첫 도식의 원자가 모두 $`L`$ 미만의 층에 있을 때만 부호를 노드로 보는 $`P`$라 하자. 나머지 수는 맨 앞에 $`\mathbb N`$의 순서로 놓인다.
+
+- $`P_L`$의 보조정리 A': $`Z_2 + \mathsf S_L`$의 모든 모델에서 $`\mathrm{WO}(P_L)`$가 성립한다 (`Minimum.minimumL`). $`P`$의 보조정리 A'에는 모든 $`L`$에 대한 $`\mathsf S_L`$로 충분하다 (`Minimum.minimum_all`).
+- $`\mathsf S_L`$의 보조정리 C'는 $`\mathrm{Top}`$을 $`L`$ 이하의 층에서만 읽는다. 따라서 $`\mathrm{Top}`$에는 재귀 $`\mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}})`$로 충분하다. $`L`$ 이하의 층 위에서 이 재귀의 길이는 $`\omega_1 \cdot (L+1)`$이다 (`Supplied.lemmaC_rec`). $`\mathrm{VC}`$의 재귀는 바뀌지 않는다.
+- $`P`$에서 노드의 자손은 그 노드의 첫 도식을 유지한다. $`L(m)`$을 씨앗 $`(1, m+1)`$의 도식의 원자의 층의 상한이라 하자. 그러면 1-Y에서 $`(1, m+1)`$의 순위는 $`\mathrm{otp}(P_{L(m)})`$보다 작다 (`Layer.typein_seed_lt_type`).
+
+다음과 같이 정의한다. $`L`$은 수사이다.
+
+```math
+T_{\lt\omega} = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}}) : L \in \mathbb N \rbrace + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+```
+
+**정리 (Lean으로 검사함).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}| .
+```
+
+*증명.*
+
+1. 위의 세 가지로부터 $`T_{\lt\omega}`$는 모든 $`L`$에 대해 $`\mathrm{WO}(P_L)`$를 도출한다. 씨앗은 1-Y에서 공종적이므로 $`|\text{1-Y}| = \sup_m (\mathrm{rank}((1,m+1)) + 1) \le \sup_L \mathrm{otp}(P_L) \le |T_{\lt\omega}|`$이다 (`Weak.oneY_le_ptoOmega`).
+2. $`T_{\mathrm{1Y}}`$의 모델에서 $`b = L`$로 둔 $`\theta^{\le b}_{\mathrm{Top}}`$의 재귀는 $`\theta^{\le L}_{\mathrm{Top}}`$의 재귀이다. 따라서 $`T_{\mathrm{1Y}}`$의 모든 모델은 $`T_{\lt\omega}`$의 모델이다 (`Weak.models_omega`, `Weak.ptoOmega_le_pto1Y`). $`\square`$
+
+단계 1에서 얻는 것은 $`\le`$뿐이다. 하나의 $`L`$로는 $`P`$에 부족하며, $`\mathrm{otp}(P_L)`$가 $`|\text{1-Y}|`$를 넘는지는 알려져 있지 않다. $`\mathrm{VC}`$의 재귀의 길이는 $`\omega`$이다. 따라서 $`T_{\lt\omega}`$의 모든 재귀는 $`\omega_1 \cdot \omega`$보다 짧다.
+
+한 단계 아래 유형으로 옮기면 $`\omega_1`$은 $`\omega`$에 해당한다. 그러면 $`T_{\mathrm{1Y}}`$는 튜링 점프를 길이 $`\omega \cdot \omega = \omega^2`$만큼 반복한 뒤 길이 $`\omega`$만큼 반복하는 이론에 해당한다 (두 번째는 첫 번째를 매개변수로 받는다). 이것은 $`\mathsf{ACA}_0^+`$보다 위이며, $`\mathsf{ATR}_0`$보다 아래이다. 이 대응으로부터, 1-Y는 구간 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$의 아래쪽에 있다고 예상된다. 이것은 예상이며 증명이 아니다.
+
+같은 대응에서 $`T_{\lt\omega}`$는 각 $`L`$에 대해 튜링 점프를 길이 $`\omega \cdot (L+1)`$만큼 반복하고, 그것을 매개변수로 받아 길이 $`\omega`$의 반복을 하는 이론에 해당한다. 이 반복들은 $`\mathsf{ACA}_0^+`$에서 할 수 있다. 다음에서 이것을 3계에서 정확히 서술한다.
+
+**길이 $`\omega_1`$의 재귀.** 수 $`c`$에 대해, 부호화된 조 위의 순서 $`\lhd^c_{\omega_1}`$를 다음과 같이 정한다. $`Y`$의 층이 $`c`$보다 아래이고 $`X`$의 층은 그렇지 않을 때, 또는 두 층이 모두 $`c`$보다 아래가 아니고 $`Y`$의 순서수가 $`X`$의 순서수보다 작을 때, $`Y \lhd^c_{\omega_1} X`$이다. $`c`$보다 아래인 층의 조는 맨 아래에서 하나의 덩어리를 이룬다. 그 위에서 순서는 가산 순서수를 따르므로, 길이는 $`1 + \omega_1 = \omega_1`$이다. 다음과 같이 정의한다.
+
+```math
+\Pi^2_0\text{-}\mathsf{CA}_0^+ = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd^c_{\omega_1}, \theta), \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta) : \theta \text{ 는 } \Pi^2_0 \text{ 논리식} \rbrace .
+```
+
+여기서 $`c`$는 재귀의 매개변수이다. 한 단계 아래 유형으로 옮기면 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$는 $`\mathsf{ACA}_0`$에 길이 $`\omega`$의 산술적 재귀를 더한 이론에 해당하며, 이것은 $`\mathsf{ACA}_0^+`$와 동치이다.
+
+**정리 (Lean으로 검사함).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0| .
+```
+
+*증명.*
+
+1. $`T'`$을, 층이 $`c`$보다 아래인 모든 $`X`$에서 $`X \in T' \leftrightarrow \theta_{\mathrm{Top}}(T', X)`$를 만족하는 클래스라 하자. 단계 $`\theta(H, X)`$를, $`X`$의 층이 $`c`$보다 아래이면 $`X \in T'`$, 그렇지 않으면 $`\theta^{\le c}_{\mathrm{Top}}(H, X)`$로 둔다. 층 $`c`$에서 $`\theta_{\mathrm{Top}}`$가 읽는 것은 더 아래의 층과 층 $`c`$의 더 작은 순서수뿐이며, 이들은 모두 $`\lhd^c_{\omega_1}`$에서 아래에 있다. 따라서 $`\mathrm{Rec}(\lhd^c_{\omega_1}, \theta)`$를 쓸 수 있고, 그 해는 $`\theta^{\le c}_{\mathrm{Top}}`$의 재귀의 해가 된다 (`Plus.step`).
+2. $`c`$보다 아래인 층이 없는 $`c = 0`$에서 시작하여 단계 1을 $`L+1`$번 쓴다. 이로써 각 수사 $`L`$에 대해 $`\theta^{\le L}_{\mathrm{Top}}`$의 재귀를 얻는다 (`Plus.exists_topL`). $`\mathrm{VC}`$의 재귀는 $`\mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta)`$의 한 경우이다. 따라서 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$의 모든 모델은 $`T_{\lt\omega}`$의 모델이다 (`Plus.models_omega`, `Plus.ptoOmega_le_ptoPlus`).
+3. $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$의 공리는 $`\mathsf{ATR}^3_0`$의 공리이다 (`Plus.ptoPlus_le_ptoATR`). $`\square`$
+
+따라서 상계는 $`\mathsf{ACA}_0^+`$의 3계 유사물에 이른다. 앞의 두 $`\le`$가 진부등호인지, 그리고 $`|\Pi^2_0\text{-}\mathsf{CA}_0^+|`$의 값은 알려져 있지 않다.
 
 ## 8. 검사하지 않은 점
 
 | 점 | 내용 |
 |---|---|
 | 보조정리 B의 일반적인 형태 | 충족 클래스를 잡는 형태는 개략이다. 5절에서 쓰는 형태 (충족 클래스를 잡지 않는 경우)는 Lean으로 검사했다 (`ClassRec.exists_fix`) |
+| 7절 | $`\lvert T_{\mathrm{1Y}}\rvert \lt \lvert\mathsf{ATR}^3_0\rvert`$와 $`\lvert\mathsf{ATR}^3_0\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$가 성립하는지는 검사하지 않았다. $`\lvert T_{\mathrm{1Y}}\rvert`$와 $`\lvert\mathsf{ATR}^3_0\rvert`$의 값은 계산하지 않았다. $`\lvert T_{\lt\omega}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$와 $`\lvert T_{\lt\omega}\rvert \lt \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$가 성립하는지, $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$와 $`\lvert T_{\mathrm{1Y}}\rvert`$의 대소, $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$의 값도 검사하지 않았다 |

@@ -214,20 +214,37 @@ section Reps
 
 variable {S : Data M}
 
-omit hM in
-/-- The chain of (S4) represents every valid diagram. -/
-theorem rep_chain (hc : Chain S) {d : Num M} (hd : Diag d) : Rep S d S.ch := by
+/-- The chain of (S4) for the layers below `bd` represents every valid diagram
+whose atoms have layers below `bd`. -/
+theorem rep_chain {bd : Num M} (hc : Chain S bd) {d : Num M} (hd : Diag d) (hl : LayDiag d bd) :
+    Rep S d S.ch := by
   obtain ⟨size, al, rfl, -, n, hn, hav⟩ := hd
+  obtain ⟨size', al', h, n', hn', hlay⟩ := hl
+  obtain ⟨rfl, rfl⟩ := Z2BM4.DiagramPairing.injective hM h
+  obtain rfl := len_unique hM hn hn'
   obtain ⟨hf, htot, hlt, hR⟩ := hc
   refine ⟨size, al, rfl, hf, fun i _ => htot i, fun j _ i hij => ?_, n, hn, fun idx hidx => ?_⟩
   · obtain ⟨a, ha, -⟩ := htot i
     obtain ⟨b, hb, -⟩ := htot j
     exact ⟨a, b, ha, hb, hlt j i a b hij ha hb⟩
   · obtain ⟨e, he, l, r, p, c, rfl, hrp, hpc, -⟩ := hav idx hidx
+    obtain ⟨e', he', l', r', p', c', h', hl'⟩ := hlay idx hidx
+    obtain rfl := at_unique hM he he'
+    obtain ⟨rfl, -⟩ := Z2BM4.DiagramPairing.injective hM h'
     obtain ⟨a, ha, -⟩ := htot r
     obtain ⟨b, hb, -⟩ := htot p
     obtain ⟨cc, hcc, -⟩ := htot c
-    exact ⟨_, he, l, r, p, c, rfl, a, b, cc, ha, hb, hcc, hR l r p c a b cc hrp hpc ha hb hcc⟩
+    exact ⟨_, he, l, r, p, c, rfl, a, b, cc, ha, hb, hcc,
+      hR l r p c a b cc hl' hrp hpc ha hb hcc⟩
+
+/-- The atoms of a valid diagram `d` have layers below `d + 1`. -/
+theorem layDiag_succ {d : Num M} (hd : Diag d) : LayDiag d (succ d) := by
+  obtain ⟨size, al, rfl, -, n, hn, hav⟩ := hd
+  refine ⟨size, al, rfl, n, hn, fun i hi => ?_⟩
+  obtain ⟨e, he, l, r, p, c, rfl, -⟩ := hav i hi
+  refine ⟨_, he, l, r, p, c, rfl, (Model.le_iff_below_succ hM).mp ?_⟩
+  exact Model.le_trans hM (Model.le_pair_left hM l _) (Model.le_trans hM (le_of_at hM he)
+    (Model.le_pair_right hM size al))
 
 theorem last_exists {d : Num M} {G : Real M} (hd : Diag d) (hG : Rep S d G) :
     ∃ a, Last d G a := by
@@ -261,9 +278,56 @@ end Reps
 
 /-! ## The set `Y` -/
 
+section Root
+
+variable {X : Real M} (hnodes : ∀ x, member x X → Node x)
+  (noMin : ∀ x, member x X → ∃ y, Ord y x ∧ member y X)
+include hnodes noMin
+
+/-- The child of the root on the leftmost path. -/
+theorem root_child (hX : ∃ x, member x X) :
+    ∃ τ, PathNode X τ ∧ Len τ (succ (zero M)) := by
+  have hroot : PathNode X (zero M) := by
+    obtain ⟨x, hx⟩ := hX
+    refine ⟨node_zero hM, ⟨x, hx, ?_⟩, fun y _ hl => ?_⟩
+    · obtain ⟨n, hn, -⟩ := hnodes x hx
+      rcases Model.zero_or_succ hM n with rfl | ⟨k, rfl⟩
+      · exact .inl ⟨zero M, hn, len_zero hM,
+          fun i hi => absurd hi (Z2BM4.DiagramColumns.below_zero hM i)⟩
+      · exact .inr ⟨succ k, zero M, hn, len_zero hM, zero_below_succ hM k,
+          fun i hi => absurd hi (Z2BM4.DiagramColumns.below_zero hM i)⟩
+    · obtain ⟨n, k, -, hk, i, -, hik, -⟩ := hl
+      obtain rfl := len_unique hM (len_zero hM) hk
+      exact Z2BM4.DiagramColumns.below_zero hM i hik
+  obtain ⟨τ, hτ, hτ1, -⟩ := path_child hM hnodes noMin hroot (len_zero hM)
+  exact ⟨τ, hτ, hτ1⟩
+
+end Root
+
+/-- `Y` is nonempty when the chain represents the diagram of the child `τ` of
+the root. -/
+theorem y_nonempty {S : Data M} {X : Real M} {τ e d c : Num M} (hτ : PathNode X τ)
+    (hτ1 : Len τ (succ (zero M))) (he : At τ (zero M) e) (hed : e = pair d c) (hd : Diag d)
+    (hG : Rep S d S.ch) : ∃ a, YSet S X a := by
+  obtain ⟨a, ha⟩ := last_exists hM hd hG
+  exact ⟨a, τ, hτ, zero M, hτ1, e, he, d, c, hed, S.ch, hG, ha⟩
+
+/-- An element that extends a list of length `1` has its entry. -/
+theorem at_of_ext {x τ e : Num M} (hτ1 : Len τ (succ (zero M))) (he : At τ (zero M) e)
+    (h : Same x τ ∨ PExt x τ) : At x (zero M) e := by
+  have ag : ∀ m, Len τ m → Agree x τ m → At x (zero M) e := by
+    intro m hm hag
+    obtain rfl := len_unique hM hτ1 hm
+    obtain ⟨v, hxv, hτv⟩ := hag (zero M) (zero_below_succ hM _)
+    obtain rfl := at_unique hM he hτv
+    exact hxv
+  rcases h with ⟨n, -, hn, hag⟩ | ⟨n, m, -, hm, -, hag⟩
+  · exact ag n hn hag
+  · exact ag m hm hag
+
 section Y
 
-variable {S : Data M} (hS : Supply.Holds S) {X : Real M}
+variable {S : Data M} {bd : Num M} (hS : Supply.Holds S bd) {X : Real M}
   (hnodes : ∀ x, member x X → Node x) (noMin : ∀ x, member x X → ∃ y, Ord y x ∧ member y X)
 include hS hnodes noMin
 
@@ -283,33 +347,14 @@ theorem y_step {a : Num M} (ha : YSet S X a) : ∃ a', YSet S X a' ∧ S.Lt a' a
     rw [last_unique hM hG hl₀ hlast] at hlt
     exact ⟨a', ⟨τ, hτ, succ m, hτm, _, he', d', c', rfl, G', hG', hl'⟩, hlt⟩
 
-/-- `Y` is nonempty: the chain represents the diagram of the child of the root. -/
-theorem y_nonempty (hX : ∃ x, member x X) : ∃ a, YSet S X a := by
-  have hroot : PathNode X (zero M) := by
-    obtain ⟨x, hx⟩ := hX
-    refine ⟨node_zero hM, ⟨x, hx, ?_⟩, fun y _ hl => ?_⟩
-    · obtain ⟨n, hn, -⟩ := hnodes x hx
-      rcases Model.zero_or_succ hM n with rfl | ⟨k, rfl⟩
-      · exact .inl ⟨zero M, hn, len_zero hM,
-          fun i hi => absurd hi (Z2BM4.DiagramColumns.below_zero hM i)⟩
-      · exact .inr ⟨succ k, zero M, hn, len_zero hM, zero_below_succ hM k,
-          fun i hi => absurd hi (Z2BM4.DiagramColumns.below_zero hM i)⟩
-    · obtain ⟨n, k, -, hk, i, -, hik, -⟩ := hl
-      obtain rfl := len_unique hM (len_zero hM) hk
-      exact Z2BM4.DiagramColumns.below_zero hM i hik
-  obtain ⟨τ, hτ, hτ1, -⟩ := path_child hM hnodes noMin hroot (len_zero hM)
-  obtain ⟨n, hn, hlinks, -⟩ := hτ.1
-  obtain rfl := len_unique hM hτ1 hn
-  obtain ⟨e, he, d, c, rfl, hd, -⟩ := hlinks (zero M) (zero_below_succ hM _)
-  have hG := rep_chain hS.chain hd
-  obtain ⟨a, ha⟩ := last_exists hM hd hG
-  exact ⟨a, τ, hτ, zero M, hτ1, _, he, d, c, rfl, S.ch, hG, ha⟩
-
 end Y
 
 /-- Lemma A' in a model (docs/task.md 1-3-4-3): every nonempty set of numbers has a
-minimal element for the order `P`. -/
-theorem minimum {S : Data M} (hS : Supply.Holds S) (X : Real M) (hX : ∃ x, member x X) :
+minimal element for the order `P`, when the first diagram of each node of the set
+has a chain of (S4) for its layers. -/
+theorem minimum (X : Real M) (hX : ∃ x, member x X)
+    (hsup : ∀ x, member x X → Node x → ∀ e d c, At x (zero M) e → e = pair d c → Diag d →
+      ∃ (S : Data M) (bd : Num M), Supply.Holds S bd ∧ LayDiag d bd) :
     ∃ x, member x X ∧ ∀ y, Ord y x → ¬ member y X := by
   refine Classical.byContradiction fun hcon => ?_
   have noMin : ∀ x, member x X → ∃ y, Ord y x ∧ member y X := fun x hx =>
@@ -324,12 +369,57 @@ theorem minimum {S : Data M} (hS : Supply.Holds S) (X : Real M) (hX : ∃ x, mem
     · exact hmin y hlt ⟨hyX, hny⟩
     · exact hn₀ h
     · exact hn₀ h
+  -- the first diagram of the leftmost path, and the supply for its layers
+  obtain ⟨τ, hτ, hτ1⟩ := root_child hM hnodes noMin hX
+  obtain ⟨n, hn, hlinks, -⟩ := hτ.1
+  obtain rfl := len_unique hM hτ1 hn
+  obtain ⟨e, he, d, c, rfl, hd, -⟩ := hlinks (zero M) (zero_below_succ hM _)
+  obtain ⟨x, hx, hext⟩ := hτ.2.1
+  obtain ⟨S, bd, hS, hlay⟩ :=
+    hsup x hx (hnodes x hx) _ d c (at_of_ext hM hτ1 he hext) rfl hd
   obtain ⟨Y, hY⟩ := Arith.setOf hM (yF 0 1 2 3) (fun _ => zero M)
     (push X (push S.al (push S.pr (push S.rr (fun _ => X))))) (fun a => YSet S X a)
     (fun _ => holds_yF hM 0 1 2 3 rfl rfl rfl)
-  obtain ⟨a₀, ha₀⟩ := y_nonempty hM hS hnodes noMin hX
+  obtain ⟨a₀, ha₀⟩ := y_nonempty hM hτ hτ1 he rfl hd (rep_chain hM hS.chain hd hlay)
   obtain ⟨a, -, haY, hmin⟩ := hS.wf Y ⟨a₀, yset_inA hM ha₀, (hY a₀).mpr ha₀⟩
   obtain ⟨a', ha', hlt⟩ := y_step hM hS hnodes noMin ((hY a).mp haY)
   exact hmin a' (yset_inA hM ha') ((hY a').mpr ha') hlt
+
+/-- Lemma A' for the full order `P`: the chains for all bounds give the minimum. -/
+theorem minimum_all (hS : ∀ bd : Num M, ∃ S : Data M, Supply.Holds S bd) (X : Real M)
+    (hX : ∃ x, member x X) : ∃ x, member x X ∧ ∀ y, Ord y x → ¬ member y X :=
+  minimum hM X hX fun _ _ _ _ d _ _ _ hd =>
+    let ⟨S, hS⟩ := hS (succ d)
+    ⟨S, succ d, hS, layDiag_succ hM hd⟩
+
+/-- Lemma A' for the order `P_bd`. -/
+theorem minimumL {bd : Num M} {S : Data M} (hS : Supply.Holds S bd) (X : Real M)
+    (hX : ∃ x, member x X) : ∃ x, member x X ∧ ∀ y, OrdL bd y x → ¬ member y X := by
+  refine Classical.byContradiction fun hcon => ?_
+  have noMin : ∀ x, member x X → ∃ y, OrdL bd y x ∧ member y X := fun x hx =>
+    Classical.byContradiction fun h => hcon ⟨x, hx, fun y hy hyX => h ⟨y, hy, hyX⟩⟩
+  have hnodes : ∀ x, member x X → NodeL bd x := by
+    intro x hx
+    refine Classical.byContradiction fun hn => ?_
+    obtain ⟨x₀, ⟨hx₀, hn₀⟩, hmin⟩ := Arith.least hM
+      (.and (.mem (.var 0) 0) (.not (nodeL (.var 1) (.var 0)))) (fun _ => bd) (fun _ => X)
+      (fun x => member x X ∧ ¬ NodeL bd x)
+      (fun _ => by simp only [Fm.holds, holds_nodeL hM, Arith.Tm.val, Arith.push_zero,
+        Arith.push_succ]) ⟨x, hx, hn⟩
+    obtain ⟨y, hy, hyX⟩ := noMin x₀ hx₀
+    rcases hy with ⟨hny, -, hlt⟩ | ⟨-, h⟩ | ⟨-, h, -⟩
+    · exact hmin y hlt ⟨hyX, hny⟩
+    · exact hn₀ h
+    · exact hn₀ h
+  obtain ⟨x, hx, hmin⟩ := minimum hM X hX fun x hx _ e d c he hed _ => by
+    obtain ⟨-, e', he', d', c', rfl, hl⟩ := hnodes x hx
+    obtain rfl := at_unique hM he he'
+    obtain ⟨rfl, rfl⟩ := Z2BM4.DiagramPairing.injective hM hed
+    exact ⟨S, bd, hS, hl⟩
+  obtain ⟨y, hy, hyX⟩ := noMin x hx
+  rcases hy with ⟨-, hn, -⟩ | ⟨hn, -⟩ | ⟨hy', hx', hkb⟩
+  · exact hn (hnodes x hx)
+  · exact hn (hnodes y hyX)
+  · exact hmin y (.inr (.inr ⟨hy'.1, hx'.1, hkb⟩)) hyX
 
 end OneYBounds.Minimum

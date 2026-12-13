@@ -28,6 +28,16 @@ The upper bound is $`x = 2`$, $`y = 1`$ (checked in Lean).
 So, if this sketch is correct, only $`k = 0`$ satisfies $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$, and the ordinal of 1-Y lies between the proof-theoretic ordinals of $`\Pi^2_0\text{-}\mathsf{CA}_0`$ and $`\Pi^2_1\text{-}\mathsf{CA}_0`$. This interval is wide (one type lower, it corresponds to the interval between $`\mathsf{ACA}_0`$ and $`\Pi^1_1\text{-}\mathsf{CA}_0`$; in BMS, to all matrices with 2 rows). Details are in section 7 of [upper.md](upper.md).
 If the user meant $`\Pi^1_k`$, then $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ holds for every $`k`$.
 
+The upper bound also holds for two weaker theories (checked in Lean; section 7 of [upper.md](upper.md)):
+
+```math
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+```
+
+Here $`\mathsf{ATR}^3_0`$ is third-order $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$ plus transfinite recursion of $`\Pi^2_0`$ operators along class-well-founded relations), and $`T_{\mathrm{1Y}}`$ is $`\Pi^2_0\text{-}\mathsf{CA}_0`$ plus only the two recursions that the proof of the upper bound uses.
+
+Bounding the layers of the top predicate by numerals gives a theory $`T_{\lt\omega}`$ with $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$ (checked in Lean). Whether the first $`\le`$ is strict is not known. $`T_{\lt\omega}`$ is contained in a theory $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ that adds to $`\Pi^2_0\text{-}\mathsf{CA}_0`$ only recursions of length at most $`\omega_1`$, the third-order analogue of $`\mathsf{ACA}_0^+`$. So $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$ (checked in Lean).
+
 ## Method
 
 1. hzyhhzy proved in Lean that $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$ (the order type of BMS of height at most $`n+1`$). Goucher proved in Lean that the ordinal of the whole BMS equals $`|Z_2|`$. Combining the two, hzyhhzy shows $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$ in Lean.
@@ -51,6 +61,9 @@ The detailed definitions and proofs for the lower bound are in [lower.md](lower.
 | well-ordering of 1-Y, canonical reconstruction, $`F(D(s)) = s`$, $`D(E^0_N(s)) = D(s)[N]`$ | Lean proofs by Phyrion |
 | one-layer lemma, staircase-map lemmas, seed identities, assembly, conservativity of $`\Pi^2_0`$ | paper proofs in this work + computer checks (not formalized in Lean) |
 | upper bound $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | sketch in this work (upper.md); checked in Lean |
+| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | sketch in this work (upper.md, section 7); checked in Lean |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | sketch in this work (upper.md, section 7); checked in Lean |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | sketch in this work (upper.md, section 7); checked in Lean |
 
 ## Verification of the Lean proof of the upper bound
 

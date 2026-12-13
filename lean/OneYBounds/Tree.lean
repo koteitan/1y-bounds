@@ -72,6 +72,20 @@ def ord (x y : Tm) : Fm :=
   .or (.and (.not (node x)) (.and (.not (node y)) (.lt x y)))
     (.or (.and (.not (node x)) (node y)) (.and (node x) (.and (node y) (kb x y))))
 
+/-- The atoms of the diagram `d = (size, al)` have layers below `bd`. -/
+def layDiag (d bd : Tm) : Fm :=
+  dec2 d (allAt (.var 0) (dec4 (.var 0) (.lt (.var 3) (Tm.liftN 9 bd))))
+
+/-- `x` is a node whose first diagram has atoms of layers below `bd`. -/
+def nodeL (bd x : Tm) : Fm :=
+  .and (node x) (exAt x .zero (dec2 (.var 0) (layDiag (.var 1) (Tm.liftN 3 bd))))
+
+/-- The order `P_bd`: the numbers that are not nodes of `nodeL bd` first, in the
+order of the numbers, then the nodes of `nodeL bd` in the Kleene–Brouwer order. -/
+def ordL (bd x y : Tm) : Fm :=
+  .or (.and (.not (nodeL bd x)) (.and (.not (nodeL bd y)) (.lt x y)))
+    (.or (.and (.not (nodeL bd x)) (nodeL bd y)) (.and (nodeL bd x) (.and (nodeL bd y) (kb x y))))
+
 section Meaning
 
 variable {M : Structure.{0,0,0,0} sig}
@@ -112,6 +126,20 @@ def KB (x y : Num M) : Prop := PExt x y ∨ Left x y
 /-- The meaning of `ord`. -/
 def Ord (x y : Num M) : Prop :=
   (¬ Node x ∧ ¬ Node y ∧ below x y) ∨ (¬ Node x ∧ Node y) ∨ (Node x ∧ Node y ∧ KB x y)
+
+/-- The meaning of `layDiag`. -/
+def LayDiag (d bd : Num M) : Prop :=
+  ∃ size al, d = pair size al ∧ ∃ n, Len al n ∧ ∀ i, below i n → ∃ e, At al i e ∧
+    ∃ l r p c, e = pair l (pair r (pair p c)) ∧ below l bd
+
+/-- The meaning of `nodeL`. -/
+def NodeL (bd x : Num M) : Prop :=
+  Node x ∧ ∃ e, At x (Z2BM4.DiagramColumns.zero M) e ∧ ∃ d c, e = pair d c ∧ LayDiag d bd
+
+/-- The meaning of `ordL`. -/
+def OrdL (bd x y : Num M) : Prop :=
+  (¬ NodeL bd x ∧ ¬ NodeL bd y ∧ below x y) ∨ (¬ NodeL bd x ∧ NodeL bd y) ∨
+    (NodeL bd x ∧ NodeL bd y ∧ KB x y)
 
 variable (hM : Theory.Models M Z2)
 include hM
@@ -172,6 +200,20 @@ theorem holds_kb (x y : Tm) (ν : Nat → Num M) (μ : Nat → Real M) :
 theorem holds_ord (x y : Tm) (ν : Nat → Num M) (μ : Nat → Real M) :
     (ord x y).holds ν μ ↔ Ord (x.val ν) (y.val ν) := by
   simp only [ord, Fm.holds, holds_node hM, holds_kb hM, Ord]
+
+theorem holds_layDiag (d bd : Tm) (ν : Nat → Num M) (μ : Nat → Real M) :
+    (layDiag d bd).holds ν μ ↔ LayDiag (d.val ν) (bd.val ν) := by
+  simp only [layDiag, Fm.holds, holds_dec2 hM, holds_allAt hM, holds_dec4 hM, Arith.Tm.val,
+    Tm.val_liftN_succ, Tm.liftN_zero, Arith.push_zero, Arith.push_succ, LayDiag]
+
+theorem holds_nodeL (bd x : Tm) (ν : Nat → Num M) (μ : Nat → Real M) :
+    (nodeL bd x).holds ν μ ↔ NodeL (bd.val ν) (x.val ν) := by
+  simp only [nodeL, Fm.holds, holds_node hM, holds_exAt hM, holds_dec2 hM, holds_layDiag hM,
+    Arith.Tm.val, Tm.val_liftN_succ, Tm.liftN_zero, Arith.push_zero, Arith.push_succ, NodeL]
+
+theorem holds_ordL (bd x y : Tm) (ν : Nat → Num M) (μ : Nat → Real M) :
+    (ordL bd x y).holds ν μ ↔ OrdL (bd.val ν) (x.val ν) (y.val ν) := by
+  simp only [ordL, Fm.holds, holds_nodeL hM, holds_kb hM, OrdL]
 
 end Meaning
 

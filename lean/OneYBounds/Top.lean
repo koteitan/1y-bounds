@@ -74,12 +74,24 @@ def StageTop (H : Cls M) (X : Real M₂) : Prop :=
     ∀ size al cut nl, ∀ F, DiagOK size al cut l nl → Params ⟨f, o⟩ F a b cut l nl →
       SatK H ⟨f, o⟩ F size al cut nl → ∀ U, FixOn ⟨f, o⟩ U → Sat ⟨f, o⟩ U b size al cut nl F
 
+/-- `X` encodes a tuple whose layer is above `bd`. -/
+def Above (X : Real M₂) (bd : Num M₂) : Prop :=
+  ∃ (f o : Real M₂) (l a b : Num M₂), Enc X l ⟨f, o⟩ a b ∧ below bd l
+
 /-- The stage of `Y` is before that of `X`. -/
 def LtTop (Y X : Real M₂) : Prop :=
   ∃ (f' o' : Real M₂) (l' a' b' : Num M₂), Enc Y l' ⟨f', o'⟩ a' b' ∧
     IsWellOrder (Code.mk f' o') ∧ member a' f' ∧
     ∃ (f o : Real M₂) (l a b : Num M₂), Enc X l ⟨f, o⟩ a b ∧ IsWellOrder (Code.mk f o) ∧
       member a f ∧ (below l' l ∨ (l' = l ∧ Z2BM4.OrdinalChart.Below ⟨f', o'⟩ a' ⟨f, o⟩ a))
+
+/-- The layer of `Y` is below that of `X`: the part of `LtTop` that ignores the
+ordinals. Its rank is `ω`. -/
+def LtLayer (Y X : Real M₂) : Prop :=
+  ∃ (f' o' : Real M₂) (l' a' b' : Num M₂), Enc Y l' ⟨f', o'⟩ a' b' ∧
+    IsWellOrder (Code.mk f' o') ∧ member a' f' ∧
+    ∃ (f o : Real M₂) (l a b : Num M₂), Enc X l ⟨f, o⟩ a b ∧ IsWellOrder (Code.mk f o) ∧
+      member a f ∧ below l' l
 
 end Defs
 
@@ -148,6 +160,15 @@ def stageF : Fm3 :=
    )))
   ))
 
+/-- `Above` with `X` the set variable `0`. -/
+def aboveF (bd : Tm) : Fm3 :=
+  .exS (.exS (.ex (.ex (.ex (.base (.and (encF 2 1 0 (.var 2) (.var 1) (.var 0))
+    (.lt (Tm.liftN 3 bd) (.var 2))))))))
+
+/-- `Top` for the layers up to `bd`: the stage formula, and every tuple of a
+layer above `bd`. -/
+def stageBF (bd : Tm) : Fm3 := .or (aboveF bd) stageF
+
 /-- `LtTop` with `Y`, `X` the set variables `0`, `1`. -/
 def ltFm : Fm :=
   .exS (.exS (
@@ -168,11 +189,30 @@ def ltFm : Fm :=
    )))
   ))
 
+/-- `LtLayer` with `Y`, `X` the set variables `0`, `1`. -/
+def ltLayerFm : Fm :=
+  .exS (.exS (
+   .ex (.ex (.ex (
+    .and (encF 2 1 0 (.var 2) (.var 1) (.var 0)) (
+    .and (woF 1 0) (
+    .and (.mem (.var 1) 1) (
+     .exS (.exS (
+      .ex (.ex (.ex (
+       .and (encF 5 1 0 (.var 2) (.var 1) (.var 0)) (
+       .and (woF 1 0) (
+       .and (.mem (.var 1) 1) (.lt (.var 5) (.var 2))
+       ))
+      )))
+     ))
+    )))
+   )))
+  ))
+
 /-! ## Meaning -/
 
 section Meaning
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 
 variable {ν : Nat → Num (Reduct.reduct M)} {μ : Nat → Real (Reduct.reduct M)} {ρ : Nat → Cls M}
@@ -220,10 +260,27 @@ theorem holds_stageF (X : Real M₂) (H : Cls M) :
   rfl
 
 omit hM in
+theorem holds_aboveF (bd : Tm) (X : Real M₂) (ρ' : Nat → Cls M) :
+    (aboveF bd).holds ν (push X μ) ρ' ↔ Above X (bd.val ν) := by
+  simp only [aboveF, Fm3.holds, Fm.holds, holds_encF, Tm.val_liftN_succ, Tm.liftN_zero,
+    Arith.Tm.val, push_zero, push_succ]
+  rfl
+
+theorem holds_stageBF (bd : Tm) (X : Real M₂) (H : Cls M) :
+    (stageBF bd).holds ν (push X μ) (push H ρ) ↔ Above X (bd.val ν) ∨ StageTop H X := by
+  simp only [stageBF, Fm3.holds, holds_aboveF, holds_stageF hM]
+
+omit hM in
 theorem holds_ltFm (Y X : Real M₂) :
     ltFm.holds (M := M₂) ν (push Y (push X μ)) ↔ LtTop Y X := by
   simp only [ltFm, Fm.holds, holds_encF, holds_woF, holds_belowOF, Arith.Tm.val, push_zero,
     push_succ]
+  rfl
+
+omit hM in
+theorem holds_ltLayerFm (Y X : Real M₂) :
+    ltLayerFm.holds (M := M₂) ν (push Y (push X μ)) ↔ LtLayer Y X := by
+  simp only [ltLayerFm, Fm.holds, holds_encF, holds_woF, Arith.Tm.val, push_zero, push_succ]
   rfl
 
 end Meaning
@@ -232,7 +289,7 @@ end Meaning
 
 section Order
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 include hM
 
@@ -277,7 +334,7 @@ theorem lt_wf (D : Cls M) (hD : ∃ Y, inCls Y D) :
   -- the layers of the valid members
   let layerF : Fm3 := .exS (.and (.memC 0 0) (.base (.exS (.exS (.ex (.ex
     (.and (encF 2 1 0 (.var 2) (.var 1) (.var 0)) (.and (woF 1 0) (.mem (.var 1) 1)))))))))
-  obtain ⟨L, hL⟩ := Arith3.setOf hM layerF (.matrix ⟨trivial, trivial⟩)
+  obtain ⟨L, hL⟩ := Arith3.setOfCF hM layerF (⟨trivial, trivial⟩)
     (fun _ => Z2BM4.DiagramColumns.zero M₂) (fun _ => Classical.choice (M.nonempty _))
     (push D (fun _ => D))
     (fun l => ∃ Y, inCls Y D ∧ ∃ (f o : Real M₂) (a b : Num M₂), Enc Y l ⟨f, o⟩ a b ∧
@@ -292,7 +349,7 @@ theorem lt_wf (D : Cls M) (hD : ∃ Y, inCls Y D) :
     let qF : Fm3 := .and (.base (.or (.eq (.var 0) (.var 2)) (wltF 0 1 (.var 0) (.var 2))))
       (.exS (.and (.memC 0 0) (.base (.exS (.exS (.ex (.ex (.and (encF 2 1 0 (.var 3) (.var 1) (.var 0))
         (.and (woF 1 0) (.and (.mem (.var 1) 1) (initIsoF 1 0 3 4 (.var 1) (.var 2))))))))))))
-    obtain ⟨Q, hQ⟩ := Arith3.setOf hM qF (.matrix ⟨trivial, trivial, trivial⟩)
+    obtain ⟨Q, hQ⟩ := Arith3.setOfCF hM qF (⟨trivial, trivial, trivial⟩)
       (push l₀ (push a₀ (fun _ => a₀))) (push f₀ (push o₀ (fun _ => o₀))) (push D (fun _ => D))
       (fun d => (d = a₀ ∨ (Code.mk f₀ o₀).lt d a₀) ∧ ∃ Y, inCls Y D ∧
         ∃ (f o : Real M₂) (a b : Num M₂), Enc Y l₀ ⟨f, o⟩ a b ∧ IsWellOrder (Code.mk f o) ∧
@@ -313,6 +370,48 @@ theorem lt_wf (D : Cls M) (hD : ∃ Y, inCls Y D) :
       rcases hd₀ with rfl | h
       · exact rd
       · exact w₀.trans rd h
+  · obtain ⟨Y, hY⟩ := hD
+    refine ⟨Y, hY, fun Z hZ _ => hval ?_⟩
+    obtain ⟨-, -, -, -, -, -, -, -, f, o, l, a, b, ey, wy, ay, -⟩ := hZ
+    exact ⟨l, (hL l).mpr ⟨Y, hY, f, o, a, b, ey, wy, ay⟩⟩
+
+omit hM in
+/-- A layer below is a stage before. -/
+theorem ltTop_of_ltLayer {Y X : Real M₂} (h : LtLayer Y X) : LtTop Y X := by
+  obtain ⟨f', o', l', a', b', ey, wy, ay, f, o, l, a, b, ex, wx, ax, hl⟩ := h
+  exact ⟨f', o', l', a', b', ey, wy, ay, f, o, l, a, b, ex, wx, ax, .inl hl⟩
+
+/-- The layer order is transitive. -/
+theorem layer_trans {X Y Z : Real M₂} (h1 : LtLayer Z Y) (h2 : LtLayer Y X) : LtLayer Z X := by
+  have hM₂ := Reduct.reduct_models _ hM
+  obtain ⟨f'', o'', l'', a'', b'', ez, wz, az, f', o', l', a', b', ey, wy, ay, hzy⟩ := h1
+  obtain ⟨f₁, o₁, l₁, a₁, b₁, ey₁, -, -, f, o, l, a, b, ex, wx, ax, hyx⟩ := h2
+  obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := enc_eq hM ey₁ ey
+  exact ⟨f'', o'', l'', a'', b'', ez, wz, az, f, o, l, a, b, ex, wx, ax,
+    Z2BM4.DiagramPairing.below_trans hM₂ hzy hyx⟩
+
+/-- Every nonempty class has a minimal member for the layer order. -/
+theorem layer_wf (D : Cls M) (hD : ∃ Y, inCls Y D) :
+    ∃ Y, inCls Y D ∧ ∀ Z, LtLayer Z Y → ¬ inCls Z D := by
+  have hM₂ := Reduct.reduct_models _ hM
+  -- the layers of the valid members
+  let layerF : Fm3 := .exS (.and (.memC 0 0) (.base (.exS (.exS (.ex (.ex
+    (.and (encF 2 1 0 (.var 2) (.var 1) (.var 0)) (.and (woF 1 0) (.mem (.var 1) 1)))))))))
+  obtain ⟨L, hL⟩ := Arith3.setOfCF hM layerF (⟨trivial, trivial⟩)
+    (fun _ => Z2BM4.DiagramColumns.zero M₂) (fun _ => Classical.choice (M.nonempty _))
+    (push D (fun _ => D))
+    (fun l => ∃ Y, inCls Y D ∧ ∃ (f o : Real M₂) (a b : Num M₂), Enc Y l ⟨f, o⟩ a b ∧
+      IsWellOrder (Code.mk f o) ∧ member a f)
+    (fun l => by
+      simp only [layerF, Fm3.holds, Fm.holds, holds_encF, holds_woF, Arith.Tm.val, push_zero,
+        push_succ])
+  by_cases hval : ∃ l, member (M := M₂) l L
+  · obtain ⟨l₀, hl₀, hleast⟩ := Z2BM4.FirstGap.leastNumber hM₂ L hval
+    obtain ⟨Y₀, hY₀, f₀, o₀, a₀, b₀, e₀, -, -⟩ := (hL l₀).mp hl₀
+    refine ⟨Y₀, hY₀, fun Z hZ hZD => ?_⟩
+    obtain ⟨f', o', l', a', b', ez, wz, az, f, o, l, a, b, ey, -, -, hl⟩ := hZ
+    obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := enc_eq hM ey e₀
+    exact hleast l' hl ((hL l').mpr ⟨Z, hZD, f', o', a', b', ez, wz, az⟩)
   · obtain ⟨Y, hY⟩ := hD
     refine ⟨Y, hY, fun Z hZ _ => hval ?_⟩
     obtain ⟨-, -, -, -, -, -, -, -, f, o, l, a, b, ey, wy, ay, -⟩ := hZ
@@ -388,19 +487,23 @@ omit hM in
 theorem stageF_CF : stageF.CF := by
   simp only [stageF, satKF, needsTopF, topRF, Fm3.CF, and_self]
 
-/-- The class `Top` exists. -/
-theorem exists_top : ∃ T : Cls M, ∀ X, inCls X T ↔ StageTop T X := by
-  let ν : Nat → Num M₂ := fun _ => Z2BM4.DiagramColumns.zero M₂
+omit hM in
+theorem stageBF_CF (bd : Tm) : (stageBF bd).CF := by
+  simp only [stageBF, aboveF, stageF, satKF, needsTopF, topRF, Fm3.CF, and_self]
+
+/-- The class `Top` for the layers up to `bd` exists. -/
+theorem exists_top (bd : Tm) (fix : ClassRec.RecFix M (.base ltFm) (stageBF bd))
+    (ν : Nat → Num M₂) : ∃ T : Cls M, ∀ X, inCls X T ↔ Above X (bd.val ν) ∨ StageTop T X := by
   let μ : Nat → Real M₂ := fun _ => Classical.choice (M.nonempty _)
   let ρ : Nat → Cls M := fun _ => Classical.choice (M.nonempty _)
   have hlt : ∀ Y X, ClassRec.Lt (.base ltFm) ν μ ρ Y X ↔ LtTop Y X := by
     intro Y X
     unfold ClassRec.Lt
     exact holds_ltFm Y X
-  have hst : ∀ H Y, ClassRec.Stage stageF ν μ ρ H Y ↔ StageTop H Y := by
+  have hst : ∀ H Y, ClassRec.Stage (stageBF bd) ν μ ρ H Y ↔ Above Y (bd.val ν) ∨ StageTop H Y := by
     intro H Y
     unfold ClassRec.Stage
-    exact holds_stageF hM Y H
+    exact holds_stageBF hM bd Y H
   have trans : ∀ X Y Z, ClassRec.Lt (.base ltFm) ν μ ρ Z Y → ClassRec.Lt (.base ltFm) ν μ ρ Y X →
       ClassRec.Lt (.base ltFm) ν μ ρ Z X := fun X Y Z h1 h2 =>
     (hlt Z X).mpr (lt_trans hM ((hlt Z Y).mp h1) ((hlt Y X).mp h2))
@@ -410,11 +513,10 @@ theorem exists_top : ∃ T : Cls M, ∀ X, inCls X T ↔ StageTop T X := by
     obtain ⟨Y, hY, hmin⟩ := lt_wf hM D hD
     exact ⟨Y, hY, fun Z hZ => hmin Z ((hlt Z Y).mp hZ)⟩
   have loc : ∀ H H' X, (∀ Y, ClassRec.Lt (.base ltFm) ν μ ρ Y X → (inCls Y H ↔ inCls Y H')) →
-      (ClassRec.Stage stageF ν μ ρ H X ↔ ClassRec.Stage stageF ν μ ρ H' X) := by
+      (ClassRec.Stage (stageBF bd) ν μ ρ H X ↔ ClassRec.Stage (stageBF bd) ν μ ρ H' X) := by
     intro H H' X hHH
-    rw [hst, hst]
-    exact stage_local hM H H' X fun Y hY => hHH Y ((hlt Y X).mpr hY)
-  obtain ⟨T, hT⟩ := ClassRec.exists_fix hM (lt := .base ltFm) trivial stageF_CF trans wf loc
+    rw [hst, hst, stage_local hM H H' X fun Y hY => hHH Y ((hlt Y X).mpr hY)]
+  obtain ⟨T, hT⟩ := fix trans wf loc
   exact ⟨T, fun X => (hT X).trans (hst T X)⟩
 
 end Order

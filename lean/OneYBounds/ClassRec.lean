@@ -213,4 +213,26 @@ theorem exists_fix : ∃ T : Cls M, ∀ X, inCls X T ↔ Stage st ν μ ρ T X :
 
 end Recursion
 
+/-! ## The recursion of one pair of formulas as a hypothesis
+
+`RecFix M lt st` says that in `M` the recursion of `st` along `lt` has a
+solution for all parameters for which `lt` is transitive and well-founded on
+classes and `st` is local. Lemma C' uses it for two pairs only (`Top`, `Val`).
+In a model of Π²₁-CA₀ it holds for every class-free pair (`recFix_of_one`);
+the theories of `Weak` assume it as an axiom schema. -/
+
+/-- The recursion of `st` along `lt` has a solution in `M`. -/
+def RecFix (M : Structure.{0,0,0,0} sig₃) (lt st : Fm3) : Prop :=
+  ∀ {ν : Nat → Num M} {μ : Nat → Real M} {ρ : Nat → Cls M},
+    (∀ X Y Z, Lt lt ν μ ρ Z Y → Lt lt ν μ ρ Y X → Lt lt ν μ ρ Z X) →
+    (∀ D : Cls M, (∃ Y, inCls Y D) → ∃ Y, inCls Y D ∧ ∀ Z, Lt lt ν μ ρ Z Y → ¬ inCls Z D) →
+    (∀ H H' X, (∀ Y, Lt lt ν μ ρ Y X → (inCls Y H ↔ inCls Y H')) →
+      (Stage st ν μ ρ H X ↔ Stage st ν μ ρ H' X)) →
+    ∃ T : Cls M, ∀ X, inCls X T ↔ Stage st ν μ ρ T X
+
+/-- In a model of Π²₁-CA₀ every class-free recursion has a solution. -/
+theorem recFix_of_one (hM : Theory.Models M (theory₃ 1)) {lt st : Fm3} (hlt : lt.CF)
+    (hst : st.CF) : RecFix M lt st :=
+  fun trans wf loc => exists_fix hM hlt hst trans wf loc
+
 end OneYBounds.ClassRec

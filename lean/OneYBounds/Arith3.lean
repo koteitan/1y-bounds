@@ -778,4 +778,41 @@ theorem classOf (p : Fm3) (hp : p.Pi1) (ν : Nat → Num M) (μ : Nat → Real M
 
 end Models
 
+/-! ## Comprehension for class-free formulas in models of `theory₃ k`
+
+These need only the comprehension of Π²₀-CA₀, so they hold in models of
+`theory₃ 0` and of the theories of `Weak` that extend it. -/
+
+section ModelsCF
+
+variable {M : Structure.{0,0,0,0} sig₃} {k : Nat} (hM : Theory.Models M (theory₃ k))
+include hM
+
+/-- Every class-free formula defines a set of values of its number variable `0`. -/
+theorem comprehensionCF (p : Fm3) (hp : p.CF) (ν : Nat → Num M) (μ : Nat → Real M)
+    (ρ : Nat → Cls M) :
+    ∃ X : Real M, ∀ x, M.relInterp Rel3.memNS (.cons x (.cons X .nil)) ↔
+      p.holds (push x ν) μ ρ := by
+  have h := hM _ (theory₃.setComprehension (openN p) (.matrix (Fm3.write_classFree p hp _ _ _)))
+  obtain ⟨X, hX⟩ := Reduct.of_forall_close _ h (quoteEnv p.nv p.sv p.cv ν μ ρ)
+  refine ⟨X, fun x => ?_⟩
+  have hx := hX x
+  simp only [Formula.satisfies] at hx
+  rw [Formula.satisfies_substitute] at hx
+  refine hx.trans (Iff.trans ?_ (openN_read p ν μ ρ x))
+  apply Iff.of_eq
+  apply congrArg (fun e : Env M [] (N :: ctx p.nv p.sv p.cv) => (openN p).satisfies e)
+  apply Env.ext
+  · intro _ v; cases v
+  · intro _ v; cases v <;> rfl
+
+/-- Comprehension for a predicate given by a class-free formula. -/
+theorem setOfCF (p : Fm3) (hp : p.CF) (ν : Nat → Num M) (μ : Nat → Real M) (ρ : Nat → Cls M)
+    (Q : Num M → Prop) (spec : ∀ x, p.holds (push x ν) μ ρ ↔ Q x) :
+    ∃ X : Real M, ∀ x, Z2BM4.DiagramColumns.member (M := Reduct.reduct M) x X ↔ Q x := by
+  obtain ⟨X, hX⟩ := comprehensionCF hM p hp ν μ ρ
+  exact ⟨X, fun x => (hX x).trans (spec x)⟩
+
+end ModelsCF
+
 end OneYBounds.Arith3

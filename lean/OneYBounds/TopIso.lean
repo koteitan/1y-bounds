@@ -87,7 +87,7 @@ end Piso
 
 section Stage
 
-variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 1))
+variable {M : Structure.{0,0,0,0} sig₃} (hM : Theory.Models M (theory₃ 0))
 local notation "M₂" => Reduct.reduct M
 include hM
 
@@ -148,7 +148,8 @@ theorem stage_iso {H : Cls M} {X X' : Real M₂} {l a b a' b' : Num M₂} {f o f
   · exact (Transport.transport hM₂ w hU hU' hP l x y z x' y' z' hx hy hz).mp h
   · exact (Transport.transport hM₂ w hU hU' hP l x y b x' y' b' hx hy hPb).mp h
 
-variable {T : Cls M} (hT : ∀ X, inCls X T ↔ StageTop T X)
+variable {T : Cls M} {bd : Num (Reduct.reduct M)}
+  (hT : ∀ X, inCls X T ↔ Above X bd ∨ StageTop T X)
 include hT
 
 /-- `Top` holds a tuple exactly when it holds every re-coding of it. -/
@@ -156,8 +157,19 @@ theorem mem_iso {X X' : Real M₂} {l a b a' b' : Num M₂} {f o f' o' : Real M�
     (ex : Enc X l ⟨f, o⟩ a b) (ex' : Enc X' l ⟨f', o'⟩ a' b')
     (w' : IsWellOrder (Code.mk f' o')) (fa' : member a' f') (fb' : member b' f')
     (ia : InitialIso ⟨f, o⟩ a ⟨f', o'⟩ a') (ib : InitialIso ⟨f, o⟩ b ⟨f', o'⟩ b')
-    (h : inCls X T) : inCls X' T :=
-  (hT X').mpr (stage_iso hM ex ex' w' fa' fb' ia ib ((hT X).mp h))
+    (h : inCls X T) : inCls X' T := by
+  rcases (hT X).mp h with ⟨f₁, o₁, l₁, a₁, b₁, e₁, hl⟩ | hs
+  · obtain ⟨rfl, -⟩ := enc_eq hM ex e₁
+    exact (hT X').mpr (.inl ⟨f', o', l, a', b', ex', hl⟩)
+  · exact (hT X').mpr (.inr (stage_iso hM ex ex' w' fa' fb' ia ib hs))
+
+/-- Above `bd`, `Top` holds every tuple. -/
+theorem topR_above {l : Num M₂} {V : Code M₂} {x y : Num M₂} (w : IsWellOrder V)
+    (fx : member x V.field) (fy : member y V.field) (hl : below bd l) : TopR T l V x y := by
+  have hM₂ := Reduct.reduct_models _ hM
+  obtain ⟨X, ex⟩ := exists_enc hM₂ l V x y
+  exact ⟨X, V.field, V.order, x, y, ex, (hT X).mpr (.inl ⟨V.field, V.order, l, x, y, ex, hl⟩),
+    w, fx, fy, InitialIso.refl hM₂ V x, InitialIso.refl hM₂ V y⟩
 
 /-- A stage of `Top` read up to isomorphism is a stage of `Top`. -/
 theorem mem_of_topR {X : Real M₂} {l x y : Num M₂} {f o : Real M₂}

@@ -122,6 +122,34 @@
     - ✅️ 2-3-1 549 件が通る 26 個の分岐で、Lean と YNySequence の展開が一致する
     - ✅️ 2-3-2 ⛔️ を付けた 7 個の分岐は、どの入力でも実行されない
     - 🚨 2-3-3 昇順の判定で bad root の段の該当位置が空になる分岐は、どの入力でも実行されない
+- ✅️ 3 $`|\text{1-Y}| \lt |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+  <details><summary>子 3 行、すべて ✅️</summary>
+
+  - ✅️ 3-1 補題 C' $`T_{\mathrm{1Y}}`$ のすべてのモデルで $`\mathsf S`$
+  - ✅️ 3-2 $`T_{\mathrm{1Y}}`$ の公理は $`\mathsf{ATR}^3_0`$ の公理である
+  - ✅️ 3-3 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルは $`\mathsf{ATR}^3_0`$ のモデルである
+
+  </details>
+
+- ✅️ 4 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$
+  <details><summary>子 4 行、すべて ✅️</summary>
+
+  - ✅️ 4-1 補題 A' $`Z_2 + \mathsf S_L`$ のすべてのモデルで $`\mathrm{WO}(P_L)`$
+  - ✅️ 4-2 補題 C' $`T_{\lt\omega}`$ のすべてのモデルで $`\mathsf S_L`$
+  - ✅️ 4-3 1-Y における種 $`(1, m+1)`$ の順位は $`\mathrm{otp}(P_{L(m)})`$ より小さい
+  - ✅️ 4-4 $`T_{\mathrm{1Y}}`$ のすべてのモデルは $`T_{\lt\omega}`$ のモデルである
+
+  </details>
+
+- ✅️ 5 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$
+  <details><summary>子 4 行、すべて ✅️</summary>
+
+  - ✅️ 5-1 $`\mathrm{VC}`$ の再帰は長さ $`\omega`$ の順序 $`\lhd_{\mathrm{layer}}`$ に沿う
+  - ✅️ 5-2 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ のすべてのモデルで $`\theta^{\le L}_{\mathrm{Top}}`$ の再帰
+  - ✅️ 5-3 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ のすべてのモデルは $`T_{\lt\omega}`$ のモデルである
+  - ✅️ 5-4 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ の公理は $`\mathsf{ATR}^3_0`$ の公理である
+
+  </details>
 
 ## ルール
 

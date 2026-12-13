@@ -50,12 +50,14 @@ theorem start (m : Nat) : ∃ b, SeqNode b (Gen.seed m) ∧ Ord (M := Std) b (0 
   exact ⟨b, .inl ⟨hs, hn, [], 0, hb⟩, hlt⟩
 
 /-- Below a node of a nonempty `s` there is, for each `N`, a number standing for
-`s[N]`. -/
+`s[N]`. If it is a node, its first entry is the first entry of `b`. -/
 theorem child (b : Nat) (s : GeneratedExpr) (hb : SeqNode b s) (hs : s.val.values ≠ [])
-    (N : Nat) : ∃ c, SeqNode c (Gen.expand s N) ∧ Ord (M := Std) c b := by
+    (N : Nat) : ∃ c, SeqNode c (Gen.expand s N) ∧ Ord (M := Std) c b ∧
+      (Node (M := Std) c → ∀ v, At (M := Std) b (0 : Nat) v → At (M := Std) c (0 : Nat) v) := by
   rcases hb with ⟨-, hn, l, c₀, hb⟩ | ⟨he, -⟩
   · by_cases hN : (Gen.expand s N).val.values = []
-    · exact ⟨(3 : Nat), .inr ⟨hN, not_node_three⟩, .inr (.inl ⟨not_node_three, hn⟩)⟩
+    · exact ⟨(3 : Nat), .inr ⟨hN, not_node_three⟩, .inr (.inl ⟨not_node_three, hn⟩),
+        fun h => absurd h not_node_three⟩
     · obtain ⟨c, hc⟩ := Cert.exists_accept s.val hs N hN
       let d := diagram (exprDiagram s.val)
       let e := pr (diagram (exprDiagram (Gen.expand s N).val)) (step c)
@@ -65,7 +67,10 @@ theorem child (b : Nat) (s : GeneratedExpr) (hb : SeqNode b s) (hs : s.val.value
             accept_code hc⟩⟩
         exact (at_iff (isCode_lst _) (by simp)).mpr (by simp)
       obtain ⟨y, hy, hyn, hlt⟩ := exists_child hb hn e hlast
-      exact ⟨y, .inl ⟨hN, hyn, l ++ [pr d c₀], step c, hy⟩, hlt⟩
+      refine ⟨y, .inl ⟨hN, hyn, l ++ [pr d c₀], step c, hy⟩, hlt, fun _ v hv => ?_⟩
+      have h0 : 0 < (l ++ [pr d c₀]).length := by simp
+      refine (at_iff hy (by simp)).mpr ?_
+      rw [(at_iff hb h0).mp hv, List.getElem_append_left h0]
   · exact absurd he hs
 
 /-- A presentation whose formula is the formula of `P` has order type greater
@@ -80,7 +85,7 @@ theorem lt_type {k : Nat} (p : Presentation₃ k) (hp : p.formula = Order.formul
   refine oneYType_lt_type p.lt wo hWF SeqNode 0 (fun m => ?_) (fun b s hb hs N => ?_)
   · obtain ⟨b, hb, hlt'⟩ := start m
     exact ⟨b, hb, (hlt b 0).mpr hlt'⟩
-  · obtain ⟨c, hc, hlt'⟩ := child b s hb hs N
+  · obtain ⟨c, hc, hlt', -⟩ := child b s hb hs N
     exact ⟨c, hc, (hlt c b).mpr hlt'⟩
 
 end OneYBounds.Child

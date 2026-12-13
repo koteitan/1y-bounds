@@ -202,7 +202,7 @@ R^-(i,\eta,x,y) :\iff \eta \le x \lt y \land \forall \Phi\, \forall f\, \bigl(\m
 
 **注.**
 
-- $`\Pi^2_1`$ 内包公理を使うのは補題 B (第三階の ATR) だけである。よって上界は、第三階の $`\mathsf{ATR}_0`$ にあたる理論 ($`\Pi^2_0\text{-}\mathsf{CA}_0`$ に $`\Pi^2_0`$ 作用素の超限再帰を加えたもの) でも成り立つと見込まれる。
+- $`\Pi^2_1`$ 内包公理を使うのは補題 B (第三階の ATR) だけであり、補題 C' が補題 B を使うのは 2 つの再帰だけである。よって上界は、第三階の $`\mathsf{ATR}_0`$ と、それより弱い理論 $`T_{\mathrm{1Y}}`$ でも成り立つ。7 節を見よ (Lean で検査した)。
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$ では足りない。これは $`Z_2`$ の保存拡大であり、$`|Z_2| \lt |\text{1-Y}|`$ だからである。
 
 ## 7. $`Z_2`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の間
@@ -234,22 +234,97 @@ BMS では、この区間は 2 行の行列全体 ($`(0,0)(1,1)`$ から $`(0,0,
 - $`\Pi^2_0\text{-}\mathsf{CA}_0`$ に「実数全体の充足クラスが存在する」を加えた理論。これは $`\mathrm{Con}(Z_2)`$ を証明する。
 - 第三階の $`\mathsf{ATR}_0`$ (補題 B の超限再帰)。
 
-**1-Y の位置.** 補題 C' が補題 B を使うのは、長さ $`\omega \cdot \omega_1`$ の上端の述語 $`\mathrm{Top}`$ の再帰だけである。名前の議論は、$`\mathrm{Top}`$ をパラメータとする $`\Pi^2_0`$ 内包公理で行える。そこで次の理論を考える。
+**1-Y の位置.** 補題 C' が補題 B を使うのは 2 つの再帰だけである。1 つ目は上端の述語 $`\mathrm{Top}`$ を、長さ $`\omega_1 \cdot \omega`$ の順序 (層、および各層の中では可算順序数) に沿って作る。2 つ目は名前の値のクラス $`\mathrm{VC}`$ を作り、$`\mathrm{Top}`$ をパラメータにとる。名前の値は、番号がより小さい名前の値だけを読む。よって 2 つ目の再帰は名前の番号の順序に沿い、その長さは $`\omega`$ である (`Val.stageVal_local`)。証明の残りは $`\Pi^2_0`$ 内包公理だけを使う。そこで次の公理を使う。
+
+**再帰公理.** $`\lhd`$ と $`\theta`$ を $`\Pi^2_0`$ 論理式とする。パラメータを含んでよい。$`X \lhd Y`$ は集合の上の関係であり、$`\theta(H, X)`$ はクラス変数 $`H`$ と集合変数 $`X`$ をもつ。$`\mathrm{Rec}(\lhd, \theta)`$ は、パラメータのすべての値について次を述べる。次の 1–3 を仮定する。
+
+1. $`\lhd`$ は推移的である。
+2. 空でないすべてのクラスは $`\lhd`$ 極小元をもつ。
+3. $`\theta(H, X)`$ が成り立つかどうかは、$`Y \lhd X`$ である集合 $`Y`$ のうちどれが $`H`$ に属するかだけで決まる。
+
+このとき、すべての集合 $`X`$ について $`X \in H \leftrightarrow \theta(H, X)`$ となるクラス $`H`$ がある。
+
+次の 2 つの理論を定める。$`\lhd_{\mathrm{Top}}`$ は $`\mathrm{Top}`$ の再帰の順序であり、$`\lhd_{\mathrm{layer}}`$ は層だけを比べる順序である ($`\mathrm{VC}`$ では名前の番号を比べる)。$`\theta_{\mathrm{Top}}`$、$`\theta_{\mathrm{VC}}`$ は $`\mathrm{Top}`$ と $`\mathrm{VC}`$ の段である。$`\mathrm{Top}`$ の段 $`\theta^{\le b}_{\mathrm{Top}}(H, X)`$ は数のパラメータ $`b`$ をもち、「$`X`$ の層が $`b`$ より上である、または $`\theta_{\mathrm{Top}}(H, X)`$」を表す。その解は $`b`$ 以下の層で $`\mathrm{Top}`$ と一致し、それより上の層の集合をすべて含む。
 
 ```math
-T_{\mathrm{1Y}} = \Pi^2_0\text{-}\mathsf{CA}_0 + \text{「上端の述語 } \mathrm{Top} \text{ が存在する」}.
+\begin{aligned}
+\mathsf{ATR}^3_0 &= \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd, \theta) : \lhd, \theta \text{ は } \Pi^2_0 \text{ 論理式} \rbrace ,\cr
+T_{\mathrm{1Y}} &= \Pi^2_0\text{-}\mathsf{CA}_0 + \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le b}_{\mathrm{Top}}) + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+\end{aligned}
 ```
 
-補題 C' の証明は $`T_{\mathrm{1Y}}`$ の中で行える。補題 B により $`\Pi^2_1\text{-}\mathsf{CA}_0 \vdash T_{\mathrm{1Y}}`$ なので、次の上界が得られる (概略)。
+$`\mathsf{ATR}^3_0`$ は、補題 B の形の第三階の $`\mathsf{ATR}_0`$ を、充足クラスをとらない $`\Pi^2_0`$ 作用素に限ったものである。$`T_{\mathrm{1Y}}`$ は、補題 C' が使う 2 つの再帰だけをもつ部分理論である。
+
+**定理 (Lean で検査した).**
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
 ```
 
-一つ下の型に移すと、$`\omega_1`$ は $`\omega`$ に当たり、$`T_{\mathrm{1Y}}`$ はチューリング飛躍を長さ $`\omega \cdot \omega = \omega^2`$ だけ反復する理論に当たる。これは $`\mathsf{ACA}_0^+`$ のすぐ上で、$`\mathsf{ATR}_0`$ より下である。この対応から、1-Y は区間 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$ の下の方にあると見込まれる。これは見込みであって証明ではない。
+ここで $`|T|`$ は [lower.md の 1.4 節](lower-ja.md#14-理論と証明論的順序数) のとおりに定める。3 つの理論は第三階算術の標準モデルで真なので、その定義の順序は整列順序である。
+
+*証明.*
+
+1. $`T_{\mathrm{1Y}}`$ のすべてのモデルで補題 C' が成り立つ (`Supplied.lemmaC_rec`、`Weak.lemmaC_1Y`)。6 節と同様に $`T_{\mathrm{1Y}}`$ は $`\mathrm{WO}(P)`$ を導き、$`|\text{1-Y}| \lt \mathrm{otp}(P) \le |T_{\mathrm{1Y}}|`$ である (`Weak.oneY_lt_pto1Y`)。
+2. $`T_{\mathrm{1Y}}`$ の公理は $`\mathsf{ATR}^3_0`$ の公理である (`Weak.pto1Y_le_ptoATR`)。
+3. 補題 B により、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルは $`\mathsf{ATR}^3_0`$ のモデルである (`ClassRec.recFix_of_one`、`Weak.models_of_one`)。完全性定理により、$`\mathsf{ATR}^3_0`$ の定理は $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の定理である (`Weak.ptoATR_le_pto₃`)。 $`\square`$
+
+2 つの $`\le`$ が真の不等号かどうかは検査していない。
+
+**層の制限.** 補題 A' が (S4) を使うのは、証明の手順 4 で根の子の最初の図式を表現するときだけである。そこで効くのは、その図式の原子の層だけである。$`\mathsf S_L`$ を、(S4) を層 $`i \lt L`$ に限った $`\mathsf S`$ とする。$`P_L`$ を、道の最初の図式の原子がすべて $`L`$ 未満の層にあるときだけ符号を節点とみなす $`P`$ とする。それ以外の数は先頭に $`\mathbb N`$ の順で並ぶ。
+
+- $`P_L`$ の補題 A': $`Z_2 + \mathsf S_L`$ のすべてのモデルで $`\mathrm{WO}(P_L)`$ が成り立つ (`Minimum.minimumL`)。$`P`$ の補題 A' には、すべての $`L`$ についての $`\mathsf S_L`$ で足りる (`Minimum.minimum_all`)。
+- $`\mathsf S_L`$ の補題 C' は $`\mathrm{Top}`$ を $`L`$ 以下の層でしか読まない。よって $`\mathrm{Top}`$ には再帰 $`\mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}})`$ で足りる。$`L`$ 以下の層の上で、この再帰の長さは $`\omega_1 \cdot (L+1)`$ である (`Supplied.lemmaC_rec`)。$`\mathrm{VC}`$ の再帰は変わらない。
+- $`P`$ では、節点の子孫は節点の最初の図式を保つ。$`L(m)`$ を種 $`(1, m+1)`$ の図式の原子の層の上限とする。すると 1-Y における $`(1, m+1)`$ の順位は $`\mathrm{otp}(P_{L(m)})`$ より小さい (`Layer.typein_seed_lt_type`)。
+
+次のように定める。$`L`$ は数詞である。
+
+```math
+T_{\lt\omega} = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd_{\mathrm{Top}}, \theta^{\le L}_{\mathrm{Top}}) : L \in \mathbb N \rbrace + \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta_{\mathrm{VC}}) .
+```
+
+**定理 (Lean で検査した).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}| .
+```
+
+*証明.*
+
+1. 上の 3 点から、$`T_{\lt\omega}`$ はすべての $`L`$ について $`\mathrm{WO}(P_L)`$ を導く。種は 1-Y の中で共終なので、$`|\text{1-Y}| = \sup_m (\mathrm{rank}((1,m+1)) + 1) \le \sup_L \mathrm{otp}(P_L) \le |T_{\lt\omega}|`$ である (`Weak.oneY_le_ptoOmega`)。
+2. $`T_{\mathrm{1Y}}`$ のモデルでは、$`b = L`$ とした $`\theta^{\le b}_{\mathrm{Top}}`$ の再帰は $`\theta^{\le L}_{\mathrm{Top}}`$ の再帰である。よって $`T_{\mathrm{1Y}}`$ のすべてのモデルは $`T_{\lt\omega}`$ のモデルである (`Weak.models_omega`, `Weak.ptoOmega_le_pto1Y`)。$`\square`$
+
+手順 1 で得られるのは $`\le`$ だけである。1 つの $`L`$ では $`P`$ に足りず、$`\mathrm{otp}(P_L)`$ が $`|\text{1-Y}|`$ を超えるかどうかは分かっていない。$`\mathrm{VC}`$ の再帰の長さは $`\omega`$ である。よって $`T_{\lt\omega}`$ のどの再帰も $`\omega_1 \cdot \omega`$ より短い。
+
+一つ下の型に移すと、$`\omega_1`$ は $`\omega`$ に当たる。すると $`T_{\mathrm{1Y}}`$ は、チューリング飛躍を長さ $`\omega \cdot \omega = \omega^2`$ だけ反復し、続いて長さ $`\omega`$ だけ反復する理論に当たる (2 回目は 1 回目をパラメータにとる)。これは $`\mathsf{ACA}_0^+`$ より上で、$`\mathsf{ATR}_0`$ より下である。この対応から、1-Y は区間 $`(|Z_2|, |\Pi^2_1\text{-}\mathsf{CA}_0|)`$ の下の方にあると見込まれる。これは見込みであって証明ではない。
+
+同じ対応で、$`T_{\lt\omega}`$ は、各 $`L`$ についてチューリング飛躍を長さ $`\omega \cdot (L+1)`$ だけ反復し、それをパラメータにとって長さ $`\omega`$ の反復を行う理論に当たる。これらの反復は $`\mathsf{ACA}_0^+`$ で行える。次にこれを第三階で正確に述べる。
+
+**長さ $`\omega_1`$ の再帰.** 数 $`c`$ に対し、符号化された組の上の順序 $`\lhd^c_{\omega_1}`$ を次で定める。$`Y`$ の層が $`c`$ より下で $`X`$ の層がそうでないとき、または両方の層が $`c`$ より下でなく $`Y`$ の順序数が $`X`$ の順序数より小さいとき、$`Y \lhd^c_{\omega_1} X`$ とする。$`c`$ より下の層の組は、最下部で 1 つのかたまりになる。その上では順序は可算順序数に従うので、長さは $`1 + \omega_1 = \omega_1`$ である。次のように定める。
+
+```math
+\Pi^2_0\text{-}\mathsf{CA}_0^+ = \Pi^2_0\text{-}\mathsf{CA}_0 + \lbrace \mathrm{Rec}(\lhd^c_{\omega_1}, \theta), \mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta) : \theta \text{ は } \Pi^2_0 \text{ 論理式} \rbrace .
+```
+
+ここで $`c`$ は再帰のパラメータである。一つ下の型に移すと、$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ は $`\mathsf{ACA}_0`$ に長さ $`\omega`$ の算術的再帰を加えた理論に当たり、これは $`\mathsf{ACA}_0^+`$ と同値である。
+
+**定理 (Lean で検査した).**
+
+```math
+|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0| .
+```
+
+*証明.*
+
+1. $`T'`$ を、層が $`c`$ より下のすべての $`X`$ で $`X \in T' \leftrightarrow \theta_{\mathrm{Top}}(T', X)`$ を満たすクラスとする。段 $`\theta(H, X)`$ を、$`X`$ の層が $`c`$ より下なら $`X \in T'`$、そうでなければ $`\theta^{\le c}_{\mathrm{Top}}(H, X)`$ とする。層 $`c`$ で $`\theta_{\mathrm{Top}}`$ が読むのは、より下の層と、層 $`c`$ のより小さい順序数だけであり、これらはすべて $`\lhd^c_{\omega_1}`$ で下にある。よって $`\mathrm{Rec}(\lhd^c_{\omega_1}, \theta)`$ が使え、その解は $`\theta^{\le c}_{\mathrm{Top}}`$ の再帰の解になる (`Plus.step`)。
+2. $`c`$ より下の層がない $`c = 0`$ から始め、手順 1 を $`L+1`$ 回使う。これで各数詞 $`L`$ について $`\theta^{\le L}_{\mathrm{Top}}`$ の再帰が得られる (`Plus.exists_topL`)。$`\mathrm{VC}`$ の再帰は $`\mathrm{Rec}(\lhd_{\mathrm{layer}}, \theta)`$ の一例である。よって $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ のどのモデルも $`T_{\lt\omega}`$ のモデルである (`Plus.models_omega`, `Plus.ptoOmega_le_ptoPlus`)。
+3. $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ の公理は $`\mathsf{ATR}^3_0`$ の公理である (`Plus.ptoPlus_le_ptoATR`)。$`\square`$
+
+よって上界は $`\mathsf{ACA}_0^+`$ の第三階での類似物に達する。左の 2 つの $`\le`$ が真の不等号かどうか、また $`|\Pi^2_0\text{-}\mathsf{CA}_0^+|`$ の値は分かっていない。
 
 ## 8. 検査していない点
 
 | 点 | 内容 |
 |---|---|
 | 補題 B の一般の形 | 充足クラスをとる形は概略である。5 節で使う形 (充足クラスをとらない場合) は Lean で検査した (`ClassRec.exists_fix`) |
+| 7 節 | $`\lvert T_{\mathrm{1Y}}\rvert \lt \lvert\mathsf{ATR}^3_0\rvert`$ と $`\lvert\mathsf{ATR}^3_0\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ が成り立つかは検査していない。$`\lvert T_{\mathrm{1Y}}\rvert`$ と $`\lvert\mathsf{ATR}^3_0\rvert`$ の値は計算していない。$`\lvert T_{\lt\omega}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ と $`\lvert T_{\lt\omega}\rvert \lt \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ が成り立つか、$`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ と $`\lvert T_{\mathrm{1Y}}\rvert`$ の大小、$`\lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ の値も検査していない |

@@ -357,10 +357,11 @@ o(F(\mathrm{St}_h(X))) \ge \sup_N \bigl(o(F(\mathrm{St}_h(X[N]))) + 1\bigr) \ge 
 
 下界 $`|Z_2|`$ 與上界 $`|\Pi^2_1\text{-}\mathsf{CA}_0|`$ 之間的區間很寬。以下是關於 1-Y 實際強度的推測，而非證明。
 
-1. 本文下界的方法經由 BMS，因此不會給出超過 $`|Z_2|`$（BMS 整體的序數）的下界。
+1. 本文下界的方法經由 BMS，因此不會給出超過 $`|Z_2|`$（BMS 整體的序數）的下界。超過 $`|Z_2|`$ 的路徑經由 TBMS（超限 Bashicu 矩陣系統）。Phyrion 的 [WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) 在 Lean 中檢查了 $`\mathrm{otp}(\mathrm{BMS}) \lt \mathrm{otp}(\mathrm{TBMS}) \lt |\text{1-Y}|`$（`TBMS.PTO.bms_tbms_oneY`）。在那裡，$`\mathrm{otp}(\mathrm{TBMS})`$ 是大於 $`\omega`$、且對良序上的運算 $`L \mapsto F(L)`$ 封閉的最小序數（$`F(L)`$ 在 $`L`$ 上構造類似 BMS 的圖式；`TBMS.PTO.least_closed`）。它也是 $`\mathsf{ACA}_0 + \lbrace \mathrm{WO}(F^n(\omega)) : n \ge 1 \rbrace`$ 的序數（`TBMS.PTO.exact_wo_pto`；理論的序數以接近第 1.4 節的形式定義）。這個理論的序數超過 $`|Z_2|`$，但其公理直接指名這些序本身。對於通常形式的理論，預期如下。$`F(L)`$ 對應於 $`Z_2 + \mathrm{WO}(L)`$，而 $`\mathrm{otp}(\mathrm{TBMS})`$ 是 $`\Pi^2_0\text{-}\mathsf{CA}_0'`$ 的序數。$`\Pi^2_0\text{-}\mathsf{CA}_0'`$ 是在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入「對每個 $`n`$，迭代 $`n`$ 次的滿足類存在」所得的理論。低一階的型中，它相當於 $`\mathsf{ACA}_0'`$：當 $`\alpha \ge \omega`$ 時，$`\mathsf{ACA}_0 + \mathrm{WO}(\alpha)`$ 的序數是大於 $`\alpha`$ 的最小 $`\varepsilon`$ 數，而對這個運算封閉、大於 $`\omega`$ 的最小序數是 $`\varepsilon_\omega = |\mathsf{ACA}_0'|`$。若這一預期正確，則 $`|Z_2| \lt |\Pi^2_0\text{-}\mathsf{CA}_0'| \lt |\text{1-Y}|`$。上界 $`|\Pi^2_0\text{-}\mathsf{CA}_0'| \le \mathrm{otp}(\mathrm{TBMS})`$ 所缺少的步驟，是把 Goucher 的 z2_eq_bm4 中 $`|Z_2| \le \mathrm{otp}(\mathrm{BMS})`$ 的方向相對化：由 $`Z_2 + \mathrm{WO}(L)`$ 中最小元原理的推導，得到到 $`F(L)`$ 某一點之下的嵌入。這是 Goucher 的證明中把推導變為嵌入的方向（[IntrinsicZ2Ranking.lean](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Source/IntrinsicZ2Ranking.lean)）。
 2. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 推導出 $`Z_2`$ 之真理類的存在。這相當於 $`\Pi^1_1\text{-}\mathsf{CA}_0`$ 相對於 $`\mathsf{ACA}_0`$ 的位置（$`\psi_0(\Omega_\omega)`$ 相對於 $`\varepsilon_0`$），是從 $`|Z_2|`$ 出發的一大躍升。
-3. 上界的證明中用到強度的，只有一個長度為 $`\omega \cdot \omega_1`$ 的上端謂詞的遞迴（upper.md 第 7 節）。既不使用選擇公理，也不使用可構造階層。Phyrion 論文的第 10 節也指出，良基性的集合論證明只使用可構造階層與真理謂詞塔。若這個論證能在大約是 $`\mathsf{KP}\omega`$ 加上「存在不可數序數」的理論 $`T`$ 中進行，則 $`|\text{1-Y}| \lt |T|`$。預期這樣的 $`T`$，與低一階的型中 $`\mathsf{KP}\omega`$ 和 $`\Pi^1_1\text{-}\mathsf{CA}_0`$ 的關係（$`\psi_0(\varepsilon_{\Omega+1}) \lt \psi_0(\Omega_\omega)`$）相同，會比 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 弱得多。
+3. 上界已在 Lean 中降到 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+|`$（[upper.md](upper-zh-hant.md) 第 7 節）。$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 是 $`\mathsf{ACA}_0^+`$ 的三階類比。證明只使用長度為 $`\omega_1`$ 與 $`\omega`$ 的遞迴。既不使用選擇公理，也不使用可構造階層。Phyrion 論文的第 10 節也指出，良基性的集合論證明只使用可構造階層與真理謂詞塔。
 4. 1-Y 的列編號取 $`\omega\cdot \lambda + r`$（$`\lambda`$ 為層）的形式，全都小於 $`\omega^2`$。在 BMS 中，列數達到 $`\omega`$ 時就到達 $`|Z_2|`$。自然的看法是，小於 $`\omega^2`$ 的列對應於 $`Z_2`$ 之上的反覆（真理類的有限次堆疊，以及把 $`\omega`$ 次堆疊合而為一者）。在低一階的型中，這類反覆只停留在 $`\mathsf{ACA}_0^+`$ 左右，達不到 $`\Pi^1_1\text{-}\mathsf{CA}_0`$。
+5. 由第 1、3、4 項，預期 1-Y 的位置為 $`|\Pi^2_0\text{-}\mathsf{CA}_0'| \lt |\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+|`$。第一個不等式是預期，第二個已在 Lean 中檢查。低一階的型中，這相當於從 $`|\mathsf{ACA}_0'| = \varepsilon_\omega`$ 到 $`|\mathsf{ACA}_0^+| = \varphi_2(\varepsilon_0)`$ 的區間。
 
 若使用者原本想寫的是 $`\Pi^1_k`$，則由推論，對所有 $`k`$ 都有 $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$。
 
@@ -404,3 +405,4 @@ $`h = 4`$ 且行數上限為 10 的執行，因 50 分鐘的時間限制而中�
 4. koteitan, *1y-wo-por*, study/05-1y-mountain.md. <https://github.com/koteitan/1y-wo-por>
 5. R. Hunter, BMS 的良基性. <https://arxiv.org/abs/2307.04606>
 6. MathOverflow 518288. <https://mathoverflow.net/q/518288>
+7. Phyrion, *WO-PTO-Lean*（TBMS、以 WO-PTO 定義的理論的序數）. <https://github.com/Phyrion1343/WO-PTO-Lean> (rev b13ce446d7a25b6e7fe380502cfd370020b020e1)

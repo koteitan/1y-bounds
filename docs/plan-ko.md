@@ -39,7 +39,7 @@ def UpperBound : Prop :=
 
 `wo`는 1y-wo-por의 `generated_strictWellOrder expansion_wellFounded`로 주어진다. 이것은 Goucher의 `bm4Type wo`와 같은 형태이다.
 
-Lean 파일은 다음과 같다 (총 11,000행). 모두 `sorry`를 포함하지 않으며, 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+Lean 파일은 다음과 같다 (총 12,000행). 모두 `sorry`를 포함하지 않으며, 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
 | 파일 | 내용 |
 |---|---|
@@ -85,6 +85,9 @@ Lean 파일은 다음과 같다 (총 11,000행). 모두 `sorry`를 포함하지 
 | [Assemble.lean](../lean/OneYBounds/Assemble.lean) | 증인의 시작 절편의 동형을 따른 이송 `transfer`, $`R^-`$의 부호 교체 (`fix_agree`, `sat_fix`), 좋은 점의 증가열 `chain` |
 | [LemmaC.lean](../lean/OneYBounds/LemmaC.lean) | 보조정리 C' `lemmaC`: 경우 (a) `caseA` (보조정리 E), 경우 (b) `caseB` (`good_top`). 전개의 정초성만을 가정으로 한 목표 정리 `upperBound` |
 | [Main.lean](../lean/OneYBounds/Main.lean) | 1y-wo-por의 `Por.expansion_wellFounded`를 쓴, 가정 없는 목표 정리 `upperBound`와 그 순서형의 형태 `generated_lt_pto₃` |
+| [Weak.lean](../lean/OneYBounds/Weak.lean) | 재귀 공리 `recSentence`, 이론 `theoryATR` ($`\mathsf{ATR}^3_0`$), `theory1Y` ($`T_{\mathrm{1Y}}`$), `theoryOmega` ($`T_{\lt\omega}`$), 그 순서수 `ptoIn`, 부등식 `oneY_lt_pto1Y`, `pto1Y_le_ptoATR`, `ptoATR_le_pto₃`, `oneY_le_ptoOmega`, `ptoOmega_le_pto1Y` |
+| [Layer.lean](../lean/OneYBounds/Layer.lean) | 층을 $`L`$로 제한한 순서 $`P_L`$ (`ordLFm`)와 그 제시, $`P_L`$에 대한 보조정리 A' `minimumPrincipleL_true`, 씨앗의 순위가 $`\mathrm{otp}(P_{L(m)})`$보다 작다는 것 `typein_seed_lt_type` |
+| [Plus.lean](../lean/OneYBounds/Plus.lean) | 블록 순서 $`\lhd^c_{\omega_1}`$ `LtBlock`, 길이 $`\omega_1`$의 재귀로 만드는 $`\mathrm{Top}`$의 한 층 `step`, 층 $`L`$까지의 $`\mathrm{Top}`$ `exists_topL`, 이론 `theoryPlus` ($`\Pi^2_0\text{-}\mathsf{CA}_0^+`$)와 부등식 `ptoOmega_le_ptoPlus`, `ptoPlus_le_ptoATR`, `oneY_le_ptoPlus` |
 
 ## 2. 증명의 형태
 

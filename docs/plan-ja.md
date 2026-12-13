@@ -39,7 +39,7 @@ def UpperBound : Prop :=
 
 `wo` は 1y-wo-por の `generated_strictWellOrder expansion_wellFounded` で与えられる。これは Goucher の `bm4Type wo` と同じ形である。
 
-Lean のファイルは次のとおりである (計 11,000 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
+Lean のファイルは次のとおりである (計 12,000 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
 
 | ファイル | 内容 |
 |---|---|
@@ -85,6 +85,9 @@ Lean のファイルは次のとおりである (計 11,000 行)。どれも `so
 | [Assemble.lean](../lean/OneYBounds/Assemble.lean) | 証人の始切片の同型に沿った移送 `transfer`、$`R^-`$ の符号の取り替え (`fix_agree`、`sat_fix`)、良い点の増加列 `chain` |
 | [LemmaC.lean](../lean/OneYBounds/LemmaC.lean) | 補題 C' `lemmaC`: 場合 (a) `caseA` (補題 E)、場合 (b) `caseB` (`good_top`)。展開の整礎性だけを仮定とした目標の定理 `upperBound` |
 | [Main.lean](../lean/OneYBounds/Main.lean) | 1y-wo-por の `Por.expansion_wellFounded` を使った、仮定のない目標の定理 `upperBound` と、その順序型の形 `generated_lt_pto₃` |
+| [Weak.lean](../lean/OneYBounds/Weak.lean) | 再帰公理 `recSentence`、理論 `theoryATR` ($`\mathsf{ATR}^3_0`$)、`theory1Y` ($`T_{\mathrm{1Y}}`$)、`theoryOmega` ($`T_{\lt\omega}`$)、その順序数 `ptoIn`、不等式 `oneY_lt_pto1Y`、`pto1Y_le_ptoATR`、`ptoATR_le_pto₃`、`oneY_le_ptoOmega`、`ptoOmega_le_pto1Y` |
+| [Layer.lean](../lean/OneYBounds/Layer.lean) | 層を $`L`$ で制限した順序 $`P_L`$ (`ordLFm`) とその提示、$`P_L`$ についての補題 A' `minimumPrincipleL_true`、種の順位が $`\mathrm{otp}(P_{L(m)})`$ より小さいこと `typein_seed_lt_type` |
+| [Plus.lean](../lean/OneYBounds/Plus.lean) | ブロック順序 $`\lhd^c_{\omega_1}`$ `LtBlock`、長さ $`\omega_1`$ の再帰による $`\mathrm{Top}`$ の 1 層 `step`、層 $`L`$ までの $`\mathrm{Top}`$ `exists_topL`、理論 `theoryPlus` ($`\Pi^2_0\text{-}\mathsf{CA}_0^+`$)、不等式 `ptoOmega_le_ptoPlus`、`ptoPlus_le_ptoATR`、`oneY_le_ptoPlus` |
 
 ## 2. 証明の形
 

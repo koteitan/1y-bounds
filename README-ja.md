@@ -28,6 +28,16 @@ $`k = 0`$ である。
 よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [upper.md](upper-ja.md) の 7 節にある。
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、すべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
 
+上界は、より弱い 2 つの理論でも成り立つ (Lean で検査済み。[upper-ja.md](upper-ja.md) の 7 節)。
+
+```math
+|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+```
+
+ここで $`\mathsf{ATR}^3_0`$ は第三階の $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$ に、クラスについて整礎な関係に沿った $`\Pi^2_0`$ 作用素の超限再帰を加えたもの) であり、$`T_{\mathrm{1Y}}`$ は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ に、上界の証明が使う 2 つの再帰だけを加えたものである。
+
+上端の述語の層を数詞で制限すると、$`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$ となる理論 $`T_{\lt\omega}`$ が得られる (Lean で検査した)。最初の $`\le`$ が真の不等号かどうかは分かっていない。$`T_{\lt\omega}`$ は、$`\Pi^2_0\text{-}\mathsf{CA}_0`$ に長さ $`\omega_1`$ 以下の再帰だけを加えた理論 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ ($`\mathsf{ACA}_0^+`$ の第三階での類似物) に含まれる。よって $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$ である (Lean で検査した)。
+
 ## 方法
 
 1. hzyhhzy は Lean で $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$ (高さ $`n+1`$ 以下の BMS の順序型) を証明した。Goucher は Lean で BMS 全体の順序数が $`|Z_2|`$ に等しいことを証明した。hzyhhzy はこれと合わせて $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$ を Lean で示している。
@@ -51,6 +61,9 @@ $`k = 0`$ である。
 | 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
 | one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
 | 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md)。Lean で検査済み |
+| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
+| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
 
 ## 上界の Lean 証明の検証
 

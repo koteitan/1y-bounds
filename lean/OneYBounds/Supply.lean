@@ -9,10 +9,13 @@ in a structure `M`: the labels `al`, the order `pr` (the pairs `(a, b)` with
 and the chain `ch` (the pairs `(n, c_n)`). A function on numbers is a set of
 pairs `(i, v)` (`Val`).
 
-`Supply.Holds S` says (S1)–(S4): `≺` is transitive and well-founded on the
-labels (S1), `R` implies `≺` and is weakened by `≺` (S2), finite reflection
-holds for every diagram of `M` (S3, `Reflection`), and the chain is increasing
-and satisfies `R(k, c_r, c_p, c_q)` for `r ≤ p < q` (S4, `Chain`).
+`Supply.Holds S b` says (S1)–(S4) with the chain restricted to the layers
+below `b`: `≺` is transitive and well-founded on the labels (S1), `R` implies
+`≺` and is weakened by `≺` (S2), finite reflection holds for every diagram of
+`M` (S3, `Reflection`), and the chain is increasing and satisfies
+`R(k, c_r, c_p, c_q)` for `k < b` and `r ≤ p < q` (S4, `Chain`). The chain
+represents the diagrams whose atoms have layers below `b`; Lemma A' needs it
+only for one diagram (`Minimum.minimum`).
 
 Only the semantic form is needed: Lemma C' gives these sets in every model of
 Π²₁-CA₀, and Lemma A' uses them in the reduct.
@@ -91,20 +94,20 @@ def Reflection (S : Data M) : Prop :=
 
 /-- (S4) The chain `c` is an increasing sequence of labels with `R(k, c_r, c_p, c_q)`
 for all `k` and `r ≤ p < q`. -/
-def Chain (S : Data M) : Prop :=
+def Chain (S : Data M) (bd : Num M) : Prop :=
   Func S.ch ∧ (∀ n, ∃ a, Val S.ch n a ∧ S.InA a) ∧
     (∀ j i a b, below i j → Val S.ch i a → Val S.ch j b → S.Lt a b) ∧
-    (∀ k r p q a b c, below r (succ p) → below p q → Val S.ch r a → Val S.ch p b →
-      Val S.ch q c → S.R k a b c)
+    (∀ k r p q a b c, below k bd → below r (succ p) → below p q → Val S.ch r a →
+      Val S.ch p b → Val S.ch q c → S.R k a b c)
 
-/-- (S1)–(S4). -/
-structure Holds (S : Data M) : Prop where
+/-- (S1)–(S4), with the chain for the layers below `bd`. -/
+structure Holds (S : Data M) (bd : Num M) : Prop where
   trans : ∀ a b c, S.Lt a b → S.Lt b c → S.Lt a c
   wf : ∀ X : Real M, (∃ a, S.InA a ∧ member a X) →
     ∃ a, S.InA a ∧ member a X ∧ ∀ b, S.InA b → member b X → ¬ S.Lt b a
   strict : ∀ k η a b, S.R k η a b → S.Lt a b
   weak : ∀ k η' η p q, S.Lt η' η → S.R k η p q → S.R k η' p q
   reflect : Reflection S
-  chain : Chain S
+  chain : Chain S bd
 
 end OneYBounds.Supply

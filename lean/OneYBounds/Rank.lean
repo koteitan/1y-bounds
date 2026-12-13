@@ -68,6 +68,48 @@ theorem exists_le_seed (hWF : WellFounded Step) (t : GeneratedExpr) :
 
 end Gen
 
+/-- The rank of a node bounds the rank of its sequence. `Node b s` says that
+the element `b` of the well-order `r` is a node whose sequence is `s`. -/
+theorem typein_le_of_node {β : Type} (r : β → β → Prop) [IsWellOrder β r]
+    [IsWellOrder GeneratedExpr GeneratedLt] (hWF : WellFounded Step)
+    (Node : β → GeneratedExpr → Prop)
+    (child : ∀ b s, Node b s → s.val.values ≠ [] →
+      ∀ N, ∃ c, Node c (Gen.expand s N) ∧ r c b) :
+    ∀ s b, Node b s → Ordinal.typein GeneratedLt s ≤ Ordinal.typein r b := by
+  have le_of_le : ∀ {t u : GeneratedExpr}, (t = u ∨ GeneratedLt t u) →
+      Ordinal.typein GeneratedLt t ≤ Ordinal.typein GeneratedLt u := by
+    rintro t u (rfl | h)
+    · exact le_rfl
+    · exact ((Ordinal.typein_lt_typein GeneratedLt).mpr h).le
+  intro s
+  induction s using WellFounded.induction (IsWellFounded.wf : WellFounded GeneratedLt) with
+  | _ s ih =>
+  intro b hb
+  apply le_of_forall_lt
+  intro o ho
+  obtain ⟨t, rfl⟩ :=
+    Ordinal.typein_surj GeneratedLt (ho.trans (Ordinal.typein_lt_type _ _))
+  have hts : GeneratedLt t s := (Ordinal.typein_lt_typein GeneratedLt).mp ho
+  obtain ⟨hne, N, hle⟩ := Gen.exists_le_expand hWF hts
+  obtain ⟨c, hc, hcb⟩ := child b s hb hne N
+  exact (le_of_le hle).trans_lt ((ih _ (Gen.expand_lt hWF s hne N) c hc).trans_lt
+    ((Ordinal.typein_lt_typein r).mpr hcb))
+
+/-- |1-Y| is at most `o` if the rank of every seed is below `o`. -/
+theorem oneYType_le (wo : Por.StrictWellOrder GeneratedExpr GeneratedLt)
+    (hWF : WellFounded Step) {o : Ordinal.{0}}
+    (h : ∀ m, @Ordinal.typein GeneratedExpr GeneratedLt (isWellOrder wo) (Gen.seed m) < o) :
+    oneYType wo ≤ o := by
+  letI := isWellOrder wo
+  apply le_of_forall_lt
+  intro o' ho
+  obtain ⟨t, rfl⟩ := Ordinal.typein_surj GeneratedLt ho
+  obtain ⟨m, hle⟩ := Gen.exists_le_seed hWF t
+  refine lt_of_le_of_lt ?_ (h m)
+  rcases hle with rfl | hlt
+  · exact le_rfl
+  · exact ((Ordinal.typein_lt_typein GeneratedLt).mpr hlt).le
+
 /-- The comparison of order types. `Node b s` says that the element `b` of the
 well-order `r` is a node whose sequence is `s`. If every seed has a node below
 `root`, and every node of a nonempty `s` has, for each `N`, a node of `s[N]`
@@ -85,21 +127,7 @@ theorem oneYType_lt_type {β : Type} (r : β → β → Prop) [IsWellOrder β r]
     rintro t u (rfl | h)
     · exact le_rfl
     · exact ((Ordinal.typein_lt_typein GeneratedLt).mpr h).le
-  have key : ∀ s : GeneratedExpr, ∀ b, Node b s →
-      Ordinal.typein GeneratedLt s ≤ Ordinal.typein r b := by
-    intro s
-    induction s using WellFounded.induction wo.wellFounded with
-    | _ s ih =>
-    intro b hb
-    apply le_of_forall_lt
-    intro o ho
-    obtain ⟨t, rfl⟩ :=
-      Ordinal.typein_surj GeneratedLt (ho.trans (Ordinal.typein_lt_type _ _))
-    have hts : GeneratedLt t s := (Ordinal.typein_lt_typein GeneratedLt).mp ho
-    obtain ⟨hne, N, hle⟩ := Gen.exists_le_expand hWF hts
-    obtain ⟨c, hc, hcb⟩ := child b s hb hne N
-    exact (le_of_le hle).trans_lt ((ih _ (Gen.expand_lt hWF s hne N) c hc).trans_lt
-      ((Ordinal.typein_lt_typein r).mpr hcb))
+  have key := typein_le_of_node r hWF Node child
   have top : oneYType wo ≤ Ordinal.typein r root := by
     apply le_of_forall_lt
     intro o ho

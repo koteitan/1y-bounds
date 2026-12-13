@@ -39,7 +39,7 @@ def UpperBound : Prop :=
 
 `wo` 由 1y-wo-por 的 `generated_strictWellOrder expansion_wellFounded` 給出。這與 Goucher 的 `bm4Type wo` 形式相同。
 
-Lean 的檔案如下（共 11,000 行）。都不含 `sorry`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。
+Lean 的檔案如下（共 12,000 行）。都不含 `sorry`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。
 
 | 檔案 | 內容 |
 |---|---|
@@ -85,6 +85,9 @@ Lean 的檔案如下（共 11,000 行）。都不含 `sorry`，公理只有 `pro
 | [Assemble.lean](../lean/OneYBounds/Assemble.lean) | 沿著見證之初始段同構的轉移 `transfer`、$`R^-`$ 之編碼的替換（`fix_agree`、`sat_fix`）、好點的遞增序列 `chain` |
 | [LemmaC.lean](../lean/OneYBounds/LemmaC.lean) | 引理 C' `lemmaC`：情形 (a) `caseA`（引理 E）、情形 (b) `caseB`（`good_top`）。只以展開的良基性為假設的目標定理 `upperBound` |
 | [Main.lean](../lean/OneYBounds/Main.lean) | 使用 1y-wo-por 之 `Por.expansion_wellFounded` 的、沒有假設的目標定理 `upperBound`，及其序型的形式 `generated_lt_pto₃` |
+| [Weak.lean](../lean/OneYBounds/Weak.lean) | 遞迴公理 `recSentence`，理論 `theoryATR`（$`\mathsf{ATR}^3_0`$）、`theory1Y`（$`T_{\mathrm{1Y}}`$）、`theoryOmega`（$`T_{\lt\omega}`$），它們的序數 `ptoIn`，以及不等式 `oneY_lt_pto1Y`、`pto1Y_le_ptoATR`、`ptoATR_le_pto₃`、`oneY_le_ptoOmega`、`ptoOmega_le_pto1Y` |
+| [Layer.lean](../lean/OneYBounds/Layer.lean) | 層以 $`L`$ 為界的序 $`P_L`$（`ordLFm`）及其表示，關於 $`P_L`$ 的引理 A' `minimumPrincipleL_true`，種子的秩小於 $`\mathrm{otp}(P_{L(m)})`$ `typein_seed_lt_type` |
+| [Plus.lean](../lean/OneYBounds/Plus.lean) | 塊序 $`\lhd^c_{\omega_1}`$ `LtBlock`，用長度為 $`\omega_1`$ 的遞迴構造 $`\mathrm{Top}`$ 的一層 `step`，直到層 $`L`$ 的 $`\mathrm{Top}`$ `exists_topL`，理論 `theoryPlus`（$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$）以及不等式 `ptoOmega_le_ptoPlus`、`ptoPlus_le_ptoATR`、`oneY_le_ptoPlus` |
 
 ## 2. 證明的形式
 
