@@ -26,11 +26,11 @@ theorem isWellOrder (wo : Por.StrictWellOrder GeneratedExpr GeneratedLt) :
 noncomputable def oneYType (wo : Por.StrictWellOrder GeneratedExpr GeneratedLt) : Ordinal.{0} :=
   @Ordinal.type GeneratedExpr GeneratedLt (isWellOrder wo)
 
-/-- The target theorem of FORMAL.md: |1-Y| < |Π²₁-CA₀|. -/
+/-- The target theorem of docs/plan.md: |1-Y| < |Π²₁-CA₀|. -/
 def UpperBound : Prop :=
   ∀ wo : Por.StrictWellOrder GeneratedExpr GeneratedLt, oneYType wo < pto₃ 1
 
-/-- The final step of FORMAL.md §2.5 in ordinal form: a presentation for
+/-- The final step of docs/plan.md §2.5 in ordinal form: a presentation for
 Π²ₖ-CA₀ whose order type exceeds |1-Y| gives |1-Y| < |Π²ₖ-CA₀|. -/
 theorem oneYType_lt_pto₃_of_lt_type {k : Nat} (wo : Por.StrictWellOrder GeneratedExpr GeneratedLt)
     (p : Presentation₃ k) (h : oneYType wo < Ordinal.type p.lt) :

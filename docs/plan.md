@@ -1,6 +1,6 @@
 # upper.md の形式化の計画
 
-**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述) まで済んだ。Lean のコードは [lean/](lean/) にある。M1 以降は計画である。[upper.md](upper.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
+**状態.** M0 (言語・理論・順序数の定義と目標の定理の記述) と、M1 のうち (E2)、順序型の比較、自由な枠での (E1) が済んだ。進捗は [task.md](task.md) にある。Lean のコードは [lean/](../lean/) にある。残りは計画である。[upper.md](../upper.md) の上界 $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$ を Lean で証明する計画を書く。証明論的順序数は Goucher と hzyhhzy と同じ定義を使う。
 
 ## 0. 要約
 
@@ -23,7 +23,7 @@ Goucher の論理ライブラリ ([z2_eq_bm4](https://github.com/apgoucher/z2_eq
 | 名前 | 内容 |
 |---|---|
 | `sig₃` | ソートは数・集合・クラスの 3 つ。関数は $`0, S, +, \cdot`$。関係は「数 $`\in`$ 集合」と「集合 $`\in`$ クラス」の 2 つ |
-| `theory₃ k` | [lower.md の 1.4 節](lower.md#14-理論と証明論的順序数) の $`\Pi^2_k\text{-}\mathsf{CA}_0`$ の公理 |
+| `theory₃ k` | [lower.md の 1.4 節](../lower.md#14-理論と証明論的順序数) の $`\Pi^2_k\text{-}\mathsf{CA}_0`$ の公理 |
 | `Presentation₃ k` | Goucher の `Presentation` の欄 (算術的な比較論理式、再帰性、推移性、比較可能性) と、`theory₃ k` での最小元原理の Hilbert 導出 |
 | `pto₃ k` | `Presentation₃ k` 全体にわたる順序型の上限。これが $`|\Pi^2_k\text{-}\mathsf{CA}_0|`$ である |
 | `oneYType wo` | 生成された 1-Y 数列全体 `GeneratedExpr` の辞書式順序 `GeneratedLt` の順序型。定義は 1y-wo-por の [OneY/Dynamics.lean](https://github.com/koteitan/1y-wo-por/blob/main/OneY/Dynamics.lean) (Phyrion の定義) |
@@ -37,13 +37,15 @@ def UpperBound : Prop :=
 
 `wo` は 1y-wo-por の `generated_strictWellOrder expansion_wellFounded` で与えられる。これは Goucher の `bm4Type wo` と同じ形である。
 
-Lean のファイルは次の 3 つである (M0、計 464 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
+Lean のファイルは次のとおりである (計 740 行)。どれも `sorry` を含まず、公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
 
 | ファイル | 内容 |
 |---|---|
-| [Theory3.lean](lean/OneYBounds/Theory3.lean) | `sig₃`、$`\Pi^2_k`$ 論理式 `Pi2`、`theory₃ k`、標準モデル `fullModel₃` で公理が成り立つこと (`fullModel₃_models`)、完全性定理の適用 `derive₃` |
-| [Ordinal3.lean](lean/OneYBounds/Ordinal3.lean) | `Presentation₃ k`、健全性による整礎性、`pto₃ k`、`pto₃` の単調性 |
-| [Statement.lean](lean/OneYBounds/Statement.lean) | `oneYType`、`UpperBound`、最後の段の補題 `oneYType_lt_pto₃_of_lt_type` |
+| [Theory3.lean](../lean/OneYBounds/Theory3.lean) | `sig₃`、$`\Pi^2_k`$ 論理式 `Pi2`、`theory₃ k`、標準モデル `fullModel₃` で公理が成り立つこと (`fullModel₃_models`)、完全性定理の適用 `derive₃` |
+| [Ordinal3.lean](../lean/OneYBounds/Ordinal3.lean) | `Presentation₃ k`、健全性による整礎性、`pto₃ k`、`pto₃` の単調性 |
+| [Statement.lean](../lean/OneYBounds/Statement.lean) | `oneYType`、`UpperBound`、最後の段の補題 `oneYType_lt_pto₃_of_lt_type` |
+| [Rank.lean](../lean/OneYBounds/Rank.lean) | (E2) `Gen.exists_le_expand`、順序型の比較 `oneYType_lt_type` |
+| [Free.lean](../lean/OneYBounds/Free.lean) | 自由な枠 (`Term`、`Fact`、`Derives`)、その有限反映 `finiteReflection`、自由な枠での (E1) `step` |
 
 ## 2. 証明の形
 
@@ -63,9 +65,9 @@ $`T`$ を次の有限列 $`\sigma`$ 全体の木とする。
 
 外側 (Lean の型理論) で次を示す。
 
-- (E1) 標準的な段には、どれも受理される証書がある (2.3 節)。
-- (E2) $`G`$ で $`t \lt_{\mathrm{lex}} s`$ なら、ある $`N`$ で $`t \le_{\mathrm{lex}} s[N]`$ である。これは 1y-wo-por の `generated_exprLt_iff` ($`G`$ の上で $`\lt_{\mathrm{lex}}`$ と展開による到達が一致する) から従う。よって $`T`$ の根の階数は $`|\text{1-Y}|`$ 以上である。
-- (E3) 整礎な木の Kleene–Brouwer 順序の順序型は、根の階数 + 1 以上である。よって $`\mathrm{otp}(P) \gt |\text{1-Y}|`$ である。
+- (E1) どの段にも受理される証書がある (2.3 節)。自由な枠での形は証明済みである (`Free.step`)。出発点の列が生成された列であるという仮定は要らない。
+- (E2) $`G`$ で $`t \lt_{\mathrm{lex}} s`$ なら、ある $`N`$ で $`t \le_{\mathrm{lex}} s[N]`$ である。これは 1y-wo-por の `generated_exprLt_iff` ($`G`$ の上で $`\lt_{\mathrm{lex}}`$ と展開による到達が一致する) から従う。よって $`T`$ の根の階数は $`|\text{1-Y}|`$ 以上である。 Lean で証明済みである (`Gen.exists_le_expand`)。
+- (E3) $`P`$ では子の節点が親の節点より小さい (Kleene–Brouwer 順序の定義から)。どの節点の下にも展開ごとの子の節点がある整列順序の順序型は $`|\text{1-Y}|`$ より大きい (`oneYType_lt_type`、証明済み)。よって $`\mathrm{otp}(P) \gt |\text{1-Y}|`$ である。木の階数と Kleene–Brouwer 順序の順序型の一般的な比較は要らない。
 - (E4) $`P`$ は算術的な論理式で表され、再帰的で、$`\mathbb N`$ 上の線形順序である。
 
 ### 2.2 供給文 S
@@ -125,7 +127,7 @@ $`M`$ を `theory₃ 1` のモデルとする。
 | 段 | 内容 | 見積り (行) | 使える資産 |
 |---|---|---|---|
 | M0 (済) | `sig₃`、`theory₃`、`Presentation₃`、`pto₃`、標準モデル $`(\mathbb N, \mathcal P(\mathbb N), \mathcal P(\mathcal P(\mathbb N)))`$ での健全性、完全性定理の適用、目標の命題の記述 | 464 (実績) | Goucher の論理ライブラリ |
-| M1 | 外側: 自由な枠と証書の存在 (E1)、(E2)、(E3)、$`P`$ の算術化と再帰性 (E4) | 5,000–15,000 | 1y-wo-por の組合せの層、Goucher と hzyhhzy の算術化の道具 |
+| M1 (一部済) | 外側: 自由な枠と証書の存在 (E1)、(E2)、(E3)、$`P`$ の算術化と再帰性 (E4)。(E2)、(E3) の順序型の比較、自由な枠での (E1) は済んだ (288 行) | 5,000–15,000 | 1y-wo-por の組合せの層、Goucher と hzyhhzy の算術化の道具 |
 | M2 | 補題 A' の内側: 検査器の健全性、$`T`$ の整礎性、Kleene–Brouwer 順序 | 10,000–20,000 | Goucher の検査器の健全性の証明 (同じ形) |
 | M3 | モデルの内部の二階算術: WO 符号と比較、$`\mathsf{ATR}_0`$、可算構造の $`\Sigma_1`$ 充足、$`R`$ と (S2)、(S3) | 15,000–30,000 | hzyhhzy の内部モデルの道具 (一部) |
 | M4 | モデルの内部の $`L`$: 構成可能階層、$`\lt_L`$、構成可能性の定義、場合 $`\mathsf H`$ と $`\lnot\mathsf H`$ | 15,000–30,000 | なし |
@@ -138,7 +140,7 @@ $`M`$ を `theory₃ 1` のモデルとする。
 
 - z2_eq_bm4 と hzyhhzy の proof-theoretic-ordinal-results には、ライセンスの表示がない。hzyhhzy と同じく、lake の依存として固定した版を取得するだけにし、コードは写さない。
 - 1y-wo-por (Apache-2.0。Phyrion のコードの改変を含む) も lake の依存とする。コードを写したり改変したりする場合は、THIRDPARTY.md に出典と著作権表示を書く。
-- ツールチェーンは z2_eq_bm4 に合わせて Lean v4.33.0-rc1 にした。1y-wo-por は v4.33.1 用だが、ZeroY/、OneY/、Por/BMS/ は Lean のコアしか import しないので、v4.33.0-rc1 でそのまま組めた (確かめた)。依存の版は [lakefile.toml](lean/lakefile.toml) で固定している (z2_eq_bm4 は `fd800ec`、1y-wo-por は `d555ade`)。
+- ツールチェーンは z2_eq_bm4 に合わせて Lean v4.33.0-rc1 にした。1y-wo-por は v4.33.1 用だが、ZeroY/、OneY/、Por/BMS/ は Lean のコアしか import しないので、v4.33.0-rc1 でそのまま組めた (確かめた)。依存の版は [lakefile.toml](../lean/lakefile.toml) で固定している (z2_eq_bm4 は `fd800ec`、1y-wo-por は `d555ade`)。
 
 ## 5. 未確定の点
 
@@ -147,13 +149,16 @@ $`M`$ を `theory₃ 1` のモデルとする。
 | 場合 $`\lnot\mathsf H`$ の紙の証明 | 鎖が $`\kappa`$ 未満に収まることを、$`L`$ の中の正則性から導く議論は、まだ紙で細部まで書いていない。最初に upper.md を書き直す |
 | 選択公理を使わない構成 | $`L`$ を使わずに $`\mathsf S`$ を示す方法があれば、M4 が要らなくなる。まだ検討していない |
 | 算術化 | $`P`$ を Goucher の算術的な論理式として書くには、検査器と 1-Y の展開の計算を論理式にする必要がある |
-| (E3) | Kleene–Brouwer 順序の順序型と木の階数の比較は標準的だが、Lean の証明はまだない |
+| 展開の整礎性の import | 1y-wo-por の `Por.expansion_wellFounded` は展開の整礎性を無条件に証明している。しかし Por/ は Mathlib 全体を import し、共有している Mathlib (z2_eq_bm4 の版) は z2_eq_bm4 が使う部分しかビルドされていないので、組めなかった。今は (E2) と順序型の比較が `WellFounded Step` を仮定に取る。最後の結合の前に、この版の Mathlib 全体を用意するか、Por/ の必要な部分だけを組める形にするかを決める |
+| 証書の形 | 導出の表 (各行が前の行を前提にする) にするか、有界な閉包の計算 (段数を証書にする) にするかを決める。内部での健全性はどちらも行または段についての帰納法になる。Goucher の Converse は前者 (Gödel の β 関数による事実の表) である |
 | `pto₃` が自明でないこと | 標準モデルでの健全性から `pto₃ k` はどの表示の順序型以上でもあるが、表示の例 (たとえば $`\omega`$) はまだ作っていない。M2 と M3 の道具で作れる |
 
 ## 6. 次の作業
 
-1. upper.md の書き直し: 意味の層を 1y-wo-por の $`R`$ に、補題 A を証書に替え、場合 $`\lnot\mathsf H`$ を細部まで書く。
-2. M1 の (E2) と (E3): 型理論だけで済み、依存も 1y-wo-por だけである。
-3. M1 の (E1): 自由な枠を定義し、1 段の補題 `expand_lastRepresentation_lower` を適用して証書の存在を示す。
+1. 1-3-3-3-2: 証書の符号と検査器を定め、自由な枠で導出できる事実には検査器が受理する符号があることを示す。符号の形は内部での健全性 (1-3-4-3-1) の証明に合わせて決める。
+2. 1-3-3-4 と 1-3-2: 木 $`T`$ と Kleene–Brouwer 順序 $`P`$ を定め、子が親より小さいこと、$`P`$ が再帰的な線形順序であることを示す。
+3. upper.md の書き直し: 意味の層を 1y-wo-por の $`R`$ に、補題 A を証書に替え、場合 $`\lnot\mathsf H`$ を細部まで書く。
+
+Goucher の z2_eq_bm4 の Converse/ (約 12,000 行) は、BM4 について同じ形の議論 (自由に生成した枠、有限の証書、モデルの中での検査器の健全性) を形式化している。ライセンスの表示がないのでコードは写さず、import して使える部分 (たとえば `Source/Constructible/` の原始再帰的な関係の算術化) を使う。
 
 ビルドは `lean/` で `leanman build` (または `lake build`) である。z2_eq_bm4 の Mathlib のキャッシュの取り方は z2_eq_bm4 の README にある。
