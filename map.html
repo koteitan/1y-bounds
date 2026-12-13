@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja" class="dark">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>順序数表記の地図: 定義日と強さ</title>
+<title>Map of ordinal notations: definition dates and strengths</title>
 <script>
   // Restore the theme before first paint. Default is dark.
   (function () {
@@ -67,6 +67,7 @@
   }
   .menu.open .menu-panel { display: block; }
   .menu-panel label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+  .menu-panel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; }
 
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -110,47 +111,38 @@
 </head>
 <body>
 <div class="menu" id="menu">
-  <button type="button" id="menu-button" aria-label="メニュー" aria-expanded="false">☰</button>
+  <button type="button" id="menu-button" aria-expanded="false">☰</button>
   <div class="menu-panel" id="menu-panel">
-    <label><input type="checkbox" id="opt-dark"> ダークモード</label>
-    <label><input type="checkbox" id="opt-table"> 表を表示</label>
+    <label><input type="checkbox" id="opt-dark"> <span id="t-dark"></span></label>
+    <label><input type="checkbox" id="opt-table"> <span id="t-table"></span></label>
+    <label><span id="t-lang"></span> <select id="opt-lang"></select></label>
   </div>
 </div>
 
 <main>
-  <h1>順序数表記の地図: 定義日と強さ</h1>
-  <p class="subtitle">横軸は定義の日付、縦軸は |Π<sup>i</sup><sub>j</sub>-CA<sub>0</sub>| の段のどこに当たるか。印にカーソルを置くと根拠が出る。</p>
+  <h1 id="t-h1"></h1>
+  <p class="subtitle" id="t-subtitle"></p>
 
   <div class="card">
     <div class="legend" id="legend"></div>
     <svg id="chart" viewBox="0 0 1000 640" role="img" aria-labelledby="chart-title">
-      <title id="chart-title">順序数表記の定義日と強さの散布図</title>
+      <title id="chart-title"></title>
     </svg>
   </div>
 
   <div id="table-wrap" class="notes">
-    <h2>表</h2>
-    <p class="subtitle">弱いものから強いものの順に並べた。灰色の行は比較に使う理論である。✅ は下限と上限が一致して値が決まっているものである。</p>
+    <h2 id="t-table-h"></h2>
+    <p class="subtitle" id="t-table-sub"></p>
     <table id="table">
-      <thead><tr><th>体系</th><th>定義</th><th>停止性証明</th><th>下限</th><th>上限</th><th>備考</th></tr></thead>
+      <thead><tr id="t-thead"></tr></thead>
       <tbody></tbody>
     </table>
   </div>
   <div class="notes">
-    <h2>読み方</h2>
-    <ul>
-      <li>縦軸は順序だけを表す。Π<sup>i</sup><sub>j</sub>-CA<sub>0</sub> を高さ (i−1) + 1 − 2<sup>−j</sup> に置いた。順序数の大きさには比例しない。</li>
-      <li>Π<sup>i</sup><sub>0</sub>-CA<sub>0</sub> は Z<sub>i</sub> と同じ順序数を持つ (Z<sub>i</sub> のモデルを定義可能なクラスで拡張する標準的な議論による)。Π<sup>1</sup><sub>0</sub>-CA<sub>0</sub> は ACA<sub>0</sub> である。</li>
-      <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値、帯は証明されている範囲である。帯の端の線は証明された境界で、線のない下端は下界の証明がないことを表す。帯の上端には、証明された上界のうち軸の上に置けるものを使った。</li>
-      <li>Z<sub>ω</sub> より上に ZFC と Lean の理論の目盛りを置いた。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (<a href="https://github.com/digama0/lean-type-theory" target="_blank" rel="noopener">Carneiro</a>)。Lean で整礎性を証明した体系の順序数は、Lean の理論の順序数より小さい。</li>
-      <li>横軸は定義の日付である。</li>
-    </ul>
-    <h2>範囲について</h2>
-    <ul>
-      <li><b>1-Y</b>: 下界は描いていない。上界 |1-Y| &lt; |Π<sup>2</sup><sub>1</sub>-CA<sub>0</sub>| は koteitan の Lean での証明 (<a href="https://github.com/koteitan/1y-bounds" target="_blank" rel="noopener">1y-bounds</a>、仮定なし) による。これは Phyrion1343 の ZFC での証明 (紙の証明) による上界 |1-Y| &lt; |ZFC| より強い。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張しているが、軸の上の位置が分からないので図には描いていない。</li>
-      <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
-      <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>
-    </ul>
+    <h2 id="t-read-h"></h2>
+    <ul id="t-read"></ul>
+    <h2 id="t-range-h"></h2>
+    <ul id="t-range"></ul>
   </div>
 
 </main>
@@ -164,14 +156,159 @@
 const KEY = 'ordinal-map-ui';
 const state = Object.assign({ dark: true, table: true }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 function save(patch) { Object.assign(state, patch); localStorage.setItem(KEY, JSON.stringify(state)); }
+
+// ---------- language: ?lang=, then the saved choice, then the browser, then English ----------
+const LANGS = ['en', 'ja', 'zh-hans', 'zh-hant', 'ko'];
+const LANG_NAMES = { en: 'English', ja: '日本語', 'zh-hans': '简体中文', 'zh-hant': '繁體中文', ko: '한국어' };
+const HTML_LANG = { en: 'en', ja: 'ja', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant', ko: 'ko' };
+function normLang(x) {
+  x = String(x || '').toLowerCase();
+  if (LANGS.includes(x)) return x;
+  if (x.startsWith('zh')) return /hant|tw|hk|mo/.test(x) ? 'zh-hant' : 'zh-hans';
+  const base = x.split('-')[0];
+  return LANGS.includes(base) ? base : null;
+}
+const LANG = normLang(new URLSearchParams(location.search).get('lang')) || normLang(state.lang)
+  || (navigator.languages || [navigator.language]).map(normLang).find(Boolean) || 'en';
+document.documentElement.lang = HTML_LANG[LANG];
+// T5(en, ja, zh-hans, zh-hant, ko): one text in the five languages
+const T5 = (en, ja, zhs, zht, ko) => ({ en, ja, 'zh-hans': zhs, 'zh-hant': zht, ko });
+const isT5 = (x) => x !== null && typeof x === 'object' && !Array.isArray(x) && 'en' in x && 'zh-hant' in x;
+// replace every T5 inside a value by its text in the current language
+function localize(x) {
+  if (isT5(x)) return localize(x[LANG]);
+  if (Array.isArray(x)) return x.map(localize);
+  if (x !== null && typeof x === 'object') { const o = {}; for (const k in x) o[k] = localize(x[k]); return o; }
+  return x;
+}
+const REPO_URL = (l) => 'https://github.com/koteitan/1y-bounds' + (l === 'en' ? '' : '/blob/main/README-' + l + '.md');
+const PI = (i, j) => `Π<sup>${i}</sup><sub>${j}</sub>-CA<sub>0</sub>`;
+const AL = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+const CARNEIRO = 'https://github.com/digama0/lean-type-theory';
+
+// static markup written here, not data
+const UI = localize({
+  title: T5('Map of ordinal notations: definition dates and strengths', '順序数表記の地図: 定義日と強さ', '序数记号地图：定义日期与强度', '序數記號地圖：定義日期與強度', '순서수 표기의 지도: 정의일과 강도'),
+  menu: T5('Menu', 'メニュー', '菜单', '選單', '메뉴'),
+  dark: T5('Dark mode', 'ダークモード', '深色模式', '深色模式', '다크 모드'),
+  table: T5('Show table', '表を表示', '显示表格', '顯示表格', '표 표시'),
+  lang: T5('Language', '言語', '语言', '語言', '언어'),
+  subtitle: T5(
+    `The horizontal axis is the date of definition; the vertical axis is the position on the ladder of |${PI('i', 'j')}|. Hover over a mark to see the basis.`,
+    `横軸は定義の日付、縦軸は |${PI('i', 'j')}| の段のどこに当たるか。印にカーソルを置くと根拠が出る。`,
+    `横轴是定义的日期，纵轴是在 |${PI('i', 'j')}| 的阶梯中所处的位置。将光标放在标记上会显示依据。`,
+    `橫軸是定義的日期，縱軸是在 |${PI('i', 'j')}| 的階梯中所處的位置。將游標放在標記上會顯示依據。`,
+    `가로축은 정의 날짜, 세로축은 |${PI('i', 'j')}|의 단계에서의 위치이다. 표시에 커서를 올리면 근거가 나온다.`),
+  chartTitle: T5('Scatter plot of the definition dates and strengths of ordinal notations', '順序数表記の定義日と強さの散布図', '序数记号的定义日期与强度的散点图', '序數記號的定義日期與強度的散佈圖', '순서수 표기의 정의일과 강도의 산점도'),
+  tableH: T5('Table', '表', '表格', '表格', '표'),
+  tableSub: T5(
+    'Sorted from weakest to strongest. Grey rows are the theories used for comparison. ✅ marks a value that is determined because the lower and upper bounds coincide.',
+    '弱いものから強いものの順に並べた。灰色の行は比較に使う理論である。✅ は下限と上限が一致して値が決まっているものである。',
+    '按从弱到强的顺序排列。灰色的行是用于比较的理论。✅ 表示下界与上界一致、值已确定。',
+    '依從弱到強的順序排列。灰色的列是用於比較的理論。✅ 表示下界與上界一致、值已確定。',
+    '약한 것부터 강한 것 순서로 나열했다. 회색 행은 비교에 쓰는 이론이다. ✅는 하한과 상한이 일치하여 값이 정해진 것이다.'),
+  thead: T5(
+    ['System', 'Definition', 'Termination proof', 'Lower bound', 'Upper bound', 'Notes'],
+    ['体系', '定義', '停止性証明', '下限', '上限', '備考'],
+    ['体系', '定义', '终止性证明', '下界', '上界', '备注'],
+    ['體系', '定義', '終止性證明', '下界', '上界', '備註'],
+    ['체계', '정의', '정지성 증명', '하한', '상한', '비고']),
+  readH: T5('How to read', '読み方', '阅读方法', '閱讀方法', '읽는 법'),
+  read: T5(
+    `<li>The vertical axis shows only the order. ${PI('i', 'j')} is placed at height (i−1) + 1 − 2<sup>−j</sup>. Heights are not proportional to the size of the ordinals.</li>
+      <li>${PI('i', 0)} has the same ordinal as Z<sub>i</sub> (by the standard argument that extends a model of Z<sub>i</sub> by its definable classes). ${PI(1, 0)} is ACA<sub>0</sub>.</li>
+      <li>A filled circle is a value proved in Lean, an open circle is a value from a paper proof, and a band is the proven range. A line at an end of a band is a proven bound; a lower end without a line means that no lower bound has been proved. For the top of a band we used a proven upper bound that can be placed on the axis.</li>
+      <li>Above Z<sub>ω</sub> there are ticks for ZFC and for Lean's theory. Lean's theory can be interpreted in ZFC + countably many inaccessible cardinals (${AL(CARNEIRO, 'Carneiro')}). The ordinal of a system whose well-foundedness is proved in Lean is smaller than the ordinal of Lean's theory.</li>
+      <li>The horizontal axis is the date of definition.</li>`,
+    `<li>縦軸は順序だけを表す。${PI('i', 'j')} を高さ (i−1) + 1 − 2<sup>−j</sup> に置いた。順序数の大きさには比例しない。</li>
+      <li>${PI('i', 0)} は Z<sub>i</sub> と同じ順序数を持つ (Z<sub>i</sub> のモデルを定義可能なクラスで拡張する標準的な議論による)。${PI(1, 0)} は ACA<sub>0</sub> である。</li>
+      <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値、帯は証明されている範囲である。帯の端の線は証明された境界で、線のない下端は下界の証明がないことを表す。帯の上端には、証明された上界のうち軸の上に置けるものを使った。</li>
+      <li>Z<sub>ω</sub> より上に ZFC と Lean の理論の目盛りを置いた。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (${AL(CARNEIRO, 'Carneiro')})。Lean で整礎性を証明した体系の順序数は、Lean の理論の順序数より小さい。</li>
+      <li>横軸は定義の日付である。</li>`,
+    `<li>纵轴只表示顺序。把 ${PI('i', 'j')} 放在高度 (i−1) + 1 − 2<sup>−j</sup> 处。高度与序数的大小不成比例。</li>
+      <li>${PI('i', 0)} 与 Z<sub>i</sub> 具有相同的序数（依据用可定义类扩张 Z<sub>i</sub> 的模型的标准论证）。${PI(1, 0)} 就是 ACA<sub>0</sub>。</li>
+      <li>实心圆是在 Lean 中证明的值，空心圆是基于纸面证明的值，带状区域是已证明的范围。带端的线是已证明的边界，没有线的下端表示没有下界的证明。带的上端采用已证明的上界中能放在轴上的那个。</li>
+      <li>在 Z<sub>ω</sub> 之上放置了 ZFC 与 Lean 理论的刻度。Lean 的理论可以在 ZFC + 可数个不可达基数中解释（${AL(CARNEIRO, 'Carneiro')}）。在 Lean 中证明了良基性的体系，其序数小于 Lean 理论的序数。</li>
+      <li>横轴是定义的日期。</li>`,
+    `<li>縱軸只表示順序。把 ${PI('i', 'j')} 放在高度 (i−1) + 1 − 2<sup>−j</sup> 處。高度與序數的大小不成比例。</li>
+      <li>${PI('i', 0)} 與 Z<sub>i</sub> 具有相同的序數（依據以可定義類擴張 Z<sub>i</sub> 之模型的標準論證）。${PI(1, 0)} 就是 ACA<sub>0</sub>。</li>
+      <li>實心圓是在 Lean 中證明的值，空心圓是依據紙本證明的值，帶狀區域是已證明的範圍。帶端的線是已證明的邊界，沒有線的下端表示沒有下界的證明。帶的上端採用已證明的上界中能放在軸上的那個。</li>
+      <li>在 Z<sub>ω</sub> 之上放置了 ZFC 與 Lean 理論的刻度。Lean 的理論可以在 ZFC + 可數個不可達基數中解釋（${AL(CARNEIRO, 'Carneiro')}）。在 Lean 中證明了良基性的體系，其序數小於 Lean 理論的序數。</li>
+      <li>橫軸是定義的日期。</li>`,
+    `<li>세로축은 순서만 나타낸다. ${PI('i', 'j')}를 높이 (i−1) + 1 − 2<sup>−j</sup>에 두었다. 높이는 순서수의 크기에 비례하지 않는다.</li>
+      <li>${PI('i', 0)}은 Z<sub>i</sub>와 같은 순서수를 가진다 (Z<sub>i</sub>의 모델을 정의 가능한 클래스로 확장하는 표준적인 논증에 의한다). ${PI(1, 0)}은 ACA<sub>0</sub>이다.</li>
+      <li>채운 원은 Lean으로 증명된 값, 속이 빈 원은 종이 위의 증명에 의한 값, 띠는 증명된 범위이다. 띠 끝의 선은 증명된 경계이고, 선이 없는 아래 끝은 하한의 증명이 없음을 나타낸다. 띠의 위 끝에는 증명된 상한 중 축 위에 놓을 수 있는 것을 썼다.</li>
+      <li>Z<sub>ω</sub> 위에 ZFC와 Lean 이론의 눈금을 두었다. Lean의 이론은 ZFC + 가산 개의 도달 불가능 기수로 해석할 수 있다 (${AL(CARNEIRO, 'Carneiro')}). Lean으로 정초성을 증명한 체계의 순서수는 Lean 이론의 순서수보다 작다.</li>
+      <li>가로축은 정의 날짜이다.</li>`),
+  rangeH: T5('About the ranges', '範囲について', '关于范围', '關於範圍', '범위에 대하여'),
+  range: T5(
+    `<li><b>1-Y</b>: The lower bound is not drawn. The upper bound |1-Y| &lt; |${PI(2, 1)}| is from koteitan's proof in Lean (${AL(REPO_URL('en'), '1y-bounds')}, no hypotheses). It is stronger than the upper bound |1-Y| &lt; |ZFC| from Phyrion1343's proof in ZFC (a paper proof). A paper in hzyhhzy's repository claims to prove the well-foundedness in KP<sub>ω</sub> + "an uncountable ordinal exists", but it is not drawn because its position on the axis is not known.</li>
+      <li><b>weak-magma ω-Y</b>: No proof of a lower bound was found in published sources. The upper bound comes from hzyhhzy's comparison wY ≤ RWD and from a paper's claim that RWD is well-founded in KP<sub>ω</sub> + an uncountable ordinal (both are paper proofs). Since a model of KP<sub>ω</sub> + an uncountable ordinal can be built in ZFC, the band is drawn up to ZFC.</li>
+      <li><b>ω-Y (official)</b>: No proof of a lower bound was found in published sources. hzyhhzy also writes that the comparison with ω-Y is open. The only upper bound is |ω-Y| &lt; |Lean's theory|, from koteitan's proof of well-foundedness in Lean.</li>`,
+    `<li><b>1-Y</b>: 下界は描いていない。上界 |1-Y| &lt; |${PI(2, 1)}| は koteitan の Lean での証明 (${AL(REPO_URL('ja'), '1y-bounds')}、仮定なし) による。これは Phyrion1343 の ZFC での証明 (紙の証明) による上界 |1-Y| &lt; |ZFC| より強い。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張しているが、軸の上の位置が分からないので図には描いていない。</li>
+      <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
+      <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>`,
+    `<li><b>1-Y</b>：未画出下界。上界 |1-Y| &lt; |${PI(2, 1)}| 来自 koteitan 在 Lean 中的证明（${AL(REPO_URL('zh-hans'), '1y-bounds')}，无假设）。这比 Phyrion1343 在 ZFC 中的证明（纸面证明）给出的上界 |1-Y| &lt; |ZFC| 更强。hzyhhzy 仓库中的论文声称在 KP<sub>ω</sub> +「存在不可数序数」中证明了良基性，但由于不知道它在轴上的位置，图中没有画出。</li>
+      <li><b>weak-magma ω-Y</b>：在公开资料中没有找到下界的证明。上界来自 hzyhhzy 的比较 wY ≤ RWD，以及论文中 RWD 在 KP<sub>ω</sub> + 不可数序数 中良基的主张（两者都是纸面证明）。由于在 ZFC 中可以构造 KP<sub>ω</sub> + 不可数序数 的模型，图中画到 ZFC 为止。</li>
+      <li><b>ω-Y（官方）</b>：在公开资料中没有找到下界的证明。hzyhhzy 也写道与 ω-Y 的比较尚未解决。上界只有基于 koteitan 在 Lean 中的良基性证明的 |ω-Y| &lt; |Lean 的理论|。</li>`,
+    `<li><b>1-Y</b>：未畫出下界。上界 |1-Y| &lt; |${PI(2, 1)}| 來自 koteitan 在 Lean 中的證明（${AL(REPO_URL('zh-hant'), '1y-bounds')}，無假設）。這比 Phyrion1343 在 ZFC 中的證明（紙本證明）給出的上界 |1-Y| &lt; |ZFC| 更強。hzyhhzy 儲存庫中的論文聲稱在 KP<sub>ω</sub> +「存在不可數序數」中證明了良基性，但由於不知道它在軸上的位置，圖中沒有畫出。</li>
+      <li><b>weak-magma ω-Y</b>：在公開資料中沒有找到下界的證明。上界來自 hzyhhzy 的比較 wY ≤ RWD，以及論文中 RWD 在 KP<sub>ω</sub> + 不可數序數 中良基的主張（兩者都是紙本證明）。由於在 ZFC 中可以構造 KP<sub>ω</sub> + 不可數序數 的模型，圖中畫到 ZFC 為止。</li>
+      <li><b>ω-Y（官方）</b>：在公開資料中沒有找到下界的證明。hzyhhzy 也寫道與 ω-Y 的比較尚未解決。上界只有基於 koteitan 在 Lean 中的良基性證明的 |ω-Y| &lt; |Lean 的理論|。</li>`,
+    `<li><b>1-Y</b>: 하한은 그리지 않았다. 상한 |1-Y| &lt; |${PI(2, 1)}|는 koteitan의 Lean 증명 (${AL(REPO_URL('ko'), '1y-bounds')}, 가정 없음)에 의한다. 이는 Phyrion1343의 ZFC에서의 증명 (종이 위의 증명)에 의한 상한 |1-Y| &lt; |ZFC|보다 강하다. hzyhhzy 저장소의 논문은 KP<sub>ω</sub> + "비가산 순서수가 존재한다"로 정초성을 보인다고 주장하지만, 축 위의 위치를 알 수 없으므로 그림에는 그리지 않았다.</li>
+      <li><b>weak-magma ω-Y</b>: 하한의 증명은 공개된 자료에서 찾지 못했다. 상한은 hzyhhzy의 비교 wY ≤ RWD와, RWD가 KP<sub>ω</sub> + 비가산 순서수에서 정초라는 논문의 주장에 의한다 (둘 다 종이 위의 증명). ZFC 안에서 KP<sub>ω</sub> + 비가산 순서수의 모델을 만들 수 있으므로, 그림에서는 ZFC까지 그렸다.</li>
+      <li><b>ω-Y (공식)</b>: 하한의 증명은 공개된 자료에서 찾지 못했다. hzyhhzy도 ω-Y와의 비교는 미해결이라고 쓰고 있다. 상한은 koteitan의 Lean 정초성 증명에 의한 |ω-Y| &lt; |Lean의 이론|뿐이다.</li>`),
+  axisX: T5('Date of definition', '定義の日付', '定义日期', '定義日期', '정의 날짜'),
+  leanTheory: T5("Lean's theory", 'Lean の理論', 'Lean 的理论', 'Lean 的理論', 'Lean의 이론'),
+  def: T5('Definition', '定義', '定义', '定義', '정의'),
+  term: T5('Termination proof', '停止性証明', '终止性证明', '終止性證明', '정지성 증명'),
+  none: T5('none', 'なし', '无', '無', '없음'),
+  lower: T5('Lower bound', '下限', '下界', '下界', '하한'),
+  upper: T5('Upper bound', '上限', '上界', '上界', '상한'),
+  note: T5('Note', '備考', '备注', '備註', '비고'),
+  aria: T5(
+    (n, d, v) => `${n}, defined ${d}, ${v}`,
+    (n, d, v) => `${n}、定義 ${d}、${v}`,
+    (n, d, v) => `${n}，定义 ${d}，${v}`,
+    (n, d, v) => `${n}，定義 ${d}，${v}`,
+    (n, d, v) => `${n}, 정의 ${d}, ${v}`),
+  legend: T5(
+    ['Value (proved in Lean)', 'Value (paper proof)', 'Proven range (a lower end without a line = no proof of a lower bound)'],
+    ['値 (Lean で証明済み)', '値 (紙の証明)', '証明されている範囲 (線のない下端 = 下界の証明なし)'],
+    ['值（已在 Lean 中证明）', '值（纸面证明）', '已证明的范围（没有线的下端 = 没有下界的证明）'],
+    ['值（已在 Lean 中證明）', '值（紙本證明）', '已證明的範圍（沒有線的下端 = 沒有下界的證明）'],
+    ['값 (Lean으로 증명됨)', '값 (종이 위의 증명)', '증명된 범위 (선이 없는 아래 끝 = 하한의 증명 없음)']),
+});
+
+const menu = document.getElementById('menu');
+const menuButton = document.getElementById('menu-button');
+{
+  // static markup written here, not data
+  document.title = UI.title;
+  menuButton.setAttribute('aria-label', UI.menu);
+  const setText = (id, s) => { document.getElementById(id).textContent = s; };
+  const setHtml = (id, s) => { document.getElementById(id).innerHTML = s; };
+  setText('t-dark', UI.dark); setText('t-table', UI.table); setText('t-lang', UI.lang);
+  setText('t-h1', UI.title); setHtml('t-subtitle', UI.subtitle);
+  setText('chart-title', UI.chartTitle);
+  setText('t-table-h', UI.tableH); setText('t-table-sub', UI.tableSub);
+  document.getElementById('t-thead').replaceChildren(...UI.thead.map((x) => { const th = document.createElement('th'); th.textContent = x; return th; }));
+  setText('t-read-h', UI.readH); setHtml('t-read', UI.read);
+  setText('t-range-h', UI.rangeH); setHtml('t-range', UI.range);
+  const sel = document.getElementById('opt-lang');
+  for (const l of LANGS) { const o = document.createElement('option'); o.value = l; o.textContent = LANG_NAMES[l]; sel.appendChild(o); }
+  sel.value = LANG;
+  sel.addEventListener('change', (e) => {
+    save({ lang: e.target.value });
+    const u = new URL(location.href); u.searchParams.set('lang', e.target.value); location.href = u.href;
+  });
+}
+
 function applyState() {
   document.documentElement.classList.toggle('dark', state.dark);
   document.getElementById('opt-dark').checked = state.dark;
   document.getElementById('opt-table').checked = state.table;
   document.getElementById('table-wrap').classList.toggle('hidden', !state.table);
 }
-const menu = document.getElementById('menu');
-const menuButton = document.getElementById('menu-button');
 menuButton.addEventListener('click', (e) => {
   e.stopPropagation();
   const open = !menu.classList.contains('open');
@@ -205,7 +342,7 @@ const TICKS = [
   { v: Y(3, 1), t: 'Π³₁-CA₀' },
   { v: ZW, t: 'Z_{ω}', major: true },
   { v: ZFCV, t: 'ZFC', major: true },
-  { v: LEANV, t: 'Lean の理論', major: true },
+  { v: LEANV, t: UI.leanTheory, major: true },
 ];
 
 // ---------- data ----------
@@ -225,13 +362,13 @@ const SRC = {
   kp4: HZY + 'proofs/paper/well-ordering.md',
   phyrion1y: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean',
   phyrionZfc: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md',
-  oneyBounds: 'https://github.com/koteitan/1y-bounds',
+  oneyBounds: REPO_URL(LANG),
   phyrionWY: 'https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean',
   oyDone: 'https://twitter.com/Y_Y_Googology/status/1433046241881911309',
   oyProg: 'https://naruyoko.github.io/StudyAndExpandSequence/',
   oyProof: 'https://github.com/koteitan/wy-wo-por',
   hzyReadme: HZY + 'README.md',
-  carneiro: 'https://github.com/digama0/lean-type-theory',
+  carneiro: CARNEIRO,
   cmp: HZY + 'research/order-comparisons/README.md',
   wbmDef: HZY + 'notations/WBM/definition.md',
   wbmLean: HZY + 'lean/WBM/README.md',
@@ -240,44 +377,75 @@ const SRC = {
 };
 const L = (t, u) => ({ t, u: SRC[u] });
 
+// texts used more than once
+const PBOT_B = T5(
+  [L('P進大好きbot (2018-11-11)', 'pbotPss'), ", conversion map to Buchholz's ψ, paper proof"],
+  [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'],
+  [L('P進大好きbot (2018-11-11)', 'pbotPss'), '，到 Buchholz 的 ψ 的转换映射，纸面证明'],
+  [L('P進大好きbot (2018-11-11)', 'pbotPss'), '，到 Buchholz 的 ψ 的轉換映射，紙本證明'],
+  [L('P進大好きbot (2018-11-11)', 'pbotPss'), ', Buchholz의 ψ로의 변환 사상, 종이 위의 증명']);
+const UNKNOWN = T5('not established', '未確認', '未确认', '未確認', '미확인');
+const NOT_FOUND = T5(['not found in published sources'], ['公開された資料では見つからなかった'], ['在公开资料中没有找到'], ['在公開資料中沒有找到'], ['공개된 자료에서 찾지 못했다']);
+
 // kind: 'lean' = value proved in Lean, 'paper' = value from a paper proof, 'range' = conjectured interval
 // def: author and date of the definition (date / dateText are the x position and its label)
 // term: termination proofs (empty = none); lower / upper: bounds, each with its basis b (text and links)
+// A text in five languages is written T5(en, ja, zh-hans, zh-hant, ko); localize() picks the current one.
 const DH = [
-  { by: 'DH', date: '2026-09-04', u: SRC.dhPaper, note: '巨大数研究 Wiki で発表 (紙の証明)' },
-  { by: 'koteitan', date: '2026-09-05', u: SRC.dhLean, note: 'DH の証明の Lean 形式化' },
+  { by: 'DH', date: '2026-09-04', u: SRC.dhPaper, note: T5('Published on the Japanese Googology Wiki (paper proof)', '巨大数研究 Wiki で発表 (紙の証明)', '发表于日文巨大数研究 Wiki（纸面证明）', '發表於日文巨大數研究 Wiki（紙本證明）', '일본어 거대수 연구 Wiki에 발표 (종이 위의 증명)') },
+  { by: 'koteitan', date: '2026-09-05', u: SRC.dhLean, note: T5("Lean formalization of DH's proof", 'DH の証明の Lean 形式化', 'DH 证明的 Lean 形式化', 'DH 證明的 Lean 形式化', 'DH 증명의 Lean 형식화') },
 ];
-const SYSTEMS = [
+const SYSTEMS = localize([
   {
-    id: 'prss', name: 'PrSS (原始数列)', short: 'PrSS', date: '2014-08-14', dateText: '2014-08-14',
-    def: { by: 'Bashicu', u: SRC.prssPost, note: '巨大数探索スレッド10 No.109' },
-    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: ['ペア数列の停止性の証明に含まれる (2 行目がすべて 0 のペア数列が原始数列)。この包含は ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ' の記事にも書かれている'] }],
+    id: 'prss', name: T5('PrSS (Primitive Sequence System)', 'PrSS (原始数列)', 'PrSS（Primitive Sequence System）', 'PrSS（Primitive Sequence System）', 'PrSS (Primitive Sequence System)'), short: 'PrSS', date: '2014-08-14', dateText: '2014-08-14',
+    def: { by: 'Bashicu', u: SRC.prssPost, note: T5('post No. 109 of the 5ch thread "巨大数探索スレッド10"', '巨大数探索スレッド10 No.109', '5ch 讨论串「巨大数探索スレッド10」的 No.109', '5ch 討論串「巨大数探索スレッド10」的 No.109', '5ch 스레드 "巨大数探索スレッド10"의 No.109') },
+    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: T5(
+      ['Contained in the termination proof of PSS (a PSS sequence whose second row is all 0 is a PrSS sequence). This inclusion is also stated in the article by ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ''],
+      ['ペア数列の停止性の証明に含まれる (2 行目がすべて 0 のペア数列が原始数列)。この包含は ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ' の記事にも書かれている'],
+      ['包含在 PSS 的终止性证明中（第 2 行全为 0 的 PSS 序列就是 PrSS 序列）。这一包含关系也写在 ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ' 的文章中'],
+      ['包含在 PSS 的終止性證明中（第 2 列全為 0 的 PSS 序列就是 PrSS 序列）。這一包含關係也寫在 ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ' 的文章中'],
+      ['PSS의 정지성 증명에 포함된다 (2행이 모두 0인 PSS 수열이 PrSS 수열이다). 이 포함 관계는 ', L('みずどら (2024-07-29)', 'mizudoraPrss'), '의 글에도 쓰여 있다']) }],
     kind: 'paper', v: Y(1, 0), value: '|Π¹₀-CA₀|',
-    lower: [{ v: '|Π¹₀-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
-    upper: [{ v: '|Π¹₀-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
-    note: '1 行の BMS',
+    lower: [{ v: '|Π¹₀-CA₀|', b: PBOT_B }],
+    upper: [{ v: '|Π¹₀-CA₀|', b: PBOT_B }],
+    note: T5('BMS with 1 row', '1 行の BMS', '1 行的 BMS', '1 列的 BMS', '1행 BMS'),
   },
   {
-    id: 'pss', name: 'PSS (ペア数列)', short: 'PSS', date: '2016-05-18', dateText: '2016-05-18',
-    def: { by: 'Bashicu', u: SRC.pssDef, note: '掲示板「バシク行列に関する問題」の投稿 #19 (2016-05-17 に投稿、2016-05-18 に編集されたBM1.1)' },
-    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: '巨大数研究 Wiki のユーザーブログ (紙の証明)' }],
+    id: 'pss', name: T5('PSS (Pair Sequence System)', 'PSS (ペア数列)', 'PSS（Pair Sequence System）', 'PSS（Pair Sequence System）', 'PSS (Pair Sequence System)'), short: 'PSS', date: '2016-05-18', dateText: '2016-05-18',
+    def: { by: 'Bashicu', u: SRC.pssDef, note: T5(
+      'Post #19 in the forum thread "バシク行列に関する問題" (BM1.1, posted 2016-05-17 and edited 2016-05-18)',
+      '掲示板「バシク行列に関する問題」の投稿 #19 (2016-05-17 に投稿、2016-05-18 に編集されたBM1.1)',
+      '论坛讨论「バシク行列に関する問題」的帖子 #19（BM1.1，2016-05-17 发布，2016-05-18 编辑）',
+      '論壇討論「バシク行列に関する問題」的貼文 #19（BM1.1，2016-05-17 發布，2016-05-18 編輯）',
+      '게시판 "バシク行列に関する問題"의 글 #19 (BM1.1, 2016-05-17 게시, 2016-05-18 편집)') },
+    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: T5('User blog on the Japanese Googology Wiki (paper proof)', '巨大数研究 Wiki のユーザーブログ (紙の証明)', '日文巨大数研究 Wiki 的用户博客（纸面证明）', '日文巨大數研究 Wiki 的使用者部落格（紙本證明）', '일본어 거대수 연구 Wiki의 사용자 블로그 (종이 위의 증명)') }],
     kind: 'paper', v: Y(1, 1), value: '|Π¹₁-CA₀|',
-    lower: [{ v: '|Π¹₁-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
-    upper: [{ v: '|Π¹₁-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
-    note: '2 行の BMS',
+    lower: [{ v: '|Π¹₁-CA₀|', b: PBOT_B }],
+    upper: [{ v: '|Π¹₁-CA₀|', b: PBOT_B }],
+    note: T5('BMS with 2 rows', '2 行の BMS', '2 行的 BMS', '2 列的 BMS', '2행 BMS'),
   },
   {
-    id: 'tss', name: 'TSS (トリオ数列)', short: 'TSS', date: '2018-09-01', dateText: '2018-09-01',
-    def: { by: 'Bashicu', u: SRC.bm4Def, note: '3 行の BM4。ブログ記事「BASIC言語による巨大数のまとめ」で BM4 に修正された日' },
+    id: 'tss', name: T5('TSS (Trio Sequence System)', 'TSS (トリオ数列)', 'TSS（Trio Sequence System）', 'TSS（Trio Sequence System）', 'TSS (Trio Sequence System)'), short: 'TSS', date: '2018-09-01', dateText: '2018-09-01',
+    def: { by: 'Bashicu', u: SRC.bm4Def, note: T5(
+      'BM4 with 3 rows. The date when the blog post "BASIC言語による巨大数のまとめ" was revised to BM4',
+      '3 行の BM4。ブログ記事「BASIC言語による巨大数のまとめ」で BM4 に修正された日',
+      '3 行的 BM4。博客文章「BASIC言語による巨大数のまとめ」修改为 BM4 的日期',
+      '3 列的 BM4。部落格文章「BASIC言語による巨大数のまとめ」修改為 BM4 的日期',
+      '3행 BM4. 블로그 글 "BASIC言語による巨大数のまとめ"가 BM4로 수정된 날') },
     term: DH,
     kind: 'lean', v: Y(1, 2), value: '|Π¹₂-CA₀|',
     lower: [{ v: '|Π¹₂-CA₀|', b: [L('Lean (hzyhhzy)', 'hzyPto')] }],
     upper: [{ v: '|Π¹₂-CA₀|', b: [L('Lean (hzyhhzy)', 'hzyPto')] }],
-    note: '3 行の BMS',
+    note: T5('BMS with 3 rows', '3 行の BMS', '3 行的 BMS', '3 列的 BMS', '3행 BMS'),
   },
   {
-    id: 'bms', name: 'BM4 (バシク行列)', short: 'BM4', date: '2018-09-01', dateText: '2018-09-01',
-    def: { by: 'Bashicu', u: SRC.bm4Def, note: 'ブログ記事「BASIC言語による巨大数のまとめ」で現行版 BM4 に修正' },
+    id: 'bms', name: T5('BM4 (Bashicu Matrix System)', 'BM4 (バシク行列)', 'BM4（Bashicu Matrix System）', 'BM4（Bashicu Matrix System）', 'BM4 (Bashicu Matrix System)'), short: 'BM4', date: '2018-09-01', dateText: '2018-09-01',
+    def: { by: 'Bashicu', u: SRC.bm4Def, note: T5(
+      'Revised to the current BM4 in the blog post "BASIC言語による巨大数のまとめ"',
+      'ブログ記事「BASIC言語による巨大数のまとめ」で現行版 BM4 に修正',
+      '在博客文章「BASIC言語による巨大数のまとめ」中修改为现行版 BM4',
+      '在部落格文章「BASIC言語による巨大数のまとめ」中修改為現行版 BM4',
+      '블로그 글 "BASIC言語による巨大数のまとめ"에서 현행판 BM4로 수정') },
     term: DH,
     kind: 'lean', v: Y(2, 0), value: '|Z₂|',
     lower: [{ v: '|Z₂|', b: [L('Lean (Goucher)', 'goucher')] }],
@@ -285,55 +453,90 @@ const SYSTEMS = [
     note: '',
   },
   {
-    id: 'oney', name: '1-Y (Y数列)', short: '1-Y', date: '2020-07-22', dateText: '2020-07-22',
-    def: { by: 'ゆきと', u: SRC.yBlog, note: '巨大数研究 Wiki のユーザーブログ「Y数列」' },
+    id: 'oney', name: T5('1-Y (Y sequence)', '1-Y (Y数列)', '1-Y（Y sequence）', '1-Y（Y sequence）', '1-Y (Y sequence)'), short: '1-Y', date: '2020-07-22', dateText: '2020-07-22',
+    def: { by: 'ゆきと', u: SRC.yBlog, note: T5('User blog "Y数列" on the Japanese Googology Wiki', '巨大数研究 Wiki のユーザーブログ「Y数列」', '日文巨大数研究 Wiki 的用户博客「Y数列」', '日文巨大數研究 Wiki 的使用者部落格「Y数列」', '일본어 거대수 연구 Wiki의 사용자 블로그 "Y数列"') },
     term: [{ by: 'Phyrion1343', date: '2026-09-10', u: SRC.phyrion1y, note: 'Lean' }],
     kind: 'range', lo: null, hi: Y(2, 1), sortV: Y(2, 0), rank: 1, labelV: 1.25, labelSide: 'left',
-    sub: '下界は描いていない、|Π²₁-CA₀| より下',
-    value: '|1-Y| < |Π²₁-CA₀| (証明されている範囲。下界は描いていない)',
-    lower: [{ v: '未確認', b: ['描いていない'] }],
+    sub: T5('lower bound not drawn, below |Π²₁-CA₀|', '下界は描いていない、|Π²₁-CA₀| より下', '未画出下界，低于 |Π²₁-CA₀|', '未畫出下界，低於 |Π²₁-CA₀|', '하한은 그리지 않음, |Π²₁-CA₀|보다 아래'),
+    value: T5('|1-Y| < |Π²₁-CA₀| (proven range; lower bound not drawn)', '|1-Y| < |Π²₁-CA₀| (証明されている範囲。下界は描いていない)', '|1-Y| < |Π²₁-CA₀|（已证明的范围。未画出下界）', '|1-Y| < |Π²₁-CA₀|（已證明的範圍。未畫出下界）', '|1-Y| < |Π²₁-CA₀| (증명된 범위. 하한은 그리지 않음)'),
+    lower: [{ v: UNKNOWN, b: T5(['not drawn'], ['描いていない'], ['未画出'], ['未畫出'], ['그리지 않음']) }],
     upper: [
-      { v: '< |Π²₁-CA₀|', b: [L('koteitan の Lean 証明', 'oneyBounds'), ' (仮定なし)'] },
-      { v: '< |KPω + 非可算順序数|', b: [L('hzyhhzy の 4 体系の論文', 'kp4'), ' の主張'] },
-      { v: '< |ZFC|', b: [L('Phyrion1343 の ZFC での証明', 'phyrionZfc'), ' (紙の証明)'] },
+      { v: '< |Π²₁-CA₀|', b: T5(
+        [L("koteitan's Lean proof", 'oneyBounds'), ' (no hypotheses)'],
+        [L('koteitan の Lean 証明', 'oneyBounds'), ' (仮定なし)'],
+        [L('koteitan 的 Lean 证明', 'oneyBounds'), '（无假设）'],
+        [L('koteitan 的 Lean 證明', 'oneyBounds'), '（無假設）'],
+        [L('koteitan의 Lean 증명', 'oneyBounds'), ' (가정 없음)']) },
+      { v: T5('< |KPω + uncountable ordinal|', '< |KPω + 非可算順序数|', '< |KPω + 不可数序数|', '< |KPω + 不可數序數|', '< |KPω + 비가산 순서수|'), b: T5(
+        ['claim of ', L("hzyhhzy's paper on four systems", 'kp4')],
+        [L('hzyhhzy の 4 体系の論文', 'kp4'), ' の主張'],
+        [L('hzyhhzy 关于 4 个体系的论文', 'kp4'), ' 的主张'],
+        [L('hzyhhzy 關於 4 個體系的論文', 'kp4'), ' 的主張'],
+        [L('hzyhhzy의 4개 체계 논문', 'kp4'), '의 주장']) },
+      { v: '< |ZFC|', b: T5(
+        [L("Phyrion1343's proof in ZFC", 'phyrionZfc'), ' (paper proof)'],
+        [L('Phyrion1343 の ZFC での証明', 'phyrionZfc'), ' (紙の証明)'],
+        [L('Phyrion1343 在 ZFC 中的证明', 'phyrionZfc'), '（纸面证明）'],
+        [L('Phyrion1343 在 ZFC 中的證明', 'phyrionZfc'), '（紙本證明）'],
+        [L('Phyrion1343의 ZFC에서의 증명', 'phyrionZfc'), ' (종이 위의 증명)']) },
     ],
     note: '',
   },
   {
-    id: 'oy', name: 'ω-Y (公式)', short: 'ω-Y (公式)', date: '2021-09-01', dateText: '2021-09-01',
-    def: { by: 'ゆきと', u: SRC.oyDone, note: ['完成を宣言し、', L('Naruyoko のプログラム', 'oyProg'), ' の expand を定義とした (発表は 2021-07-17)'] },
-    term: [{ by: 'koteitan', date: '2026-09-26', u: SRC.oyProof, note: 'Lean、仮定なし (v0.1.38)' }],
+    id: 'oy', name: T5('ω-Y (official)', 'ω-Y (公式)', 'ω-Y（官方）', 'ω-Y（官方）', 'ω-Y (공식)'), short: T5('ω-Y (official)', 'ω-Y (公式)', 'ω-Y（官方）', 'ω-Y（官方）', 'ω-Y (공식)'), date: '2021-09-01', dateText: '2021-09-01',
+    def: { by: 'ゆきと', u: SRC.oyDone, note: T5(
+      ['Declared it complete and made the expand of ', L("Naruyoko's program", 'oyProg'), ' the definition (announced 2021-07-17)'],
+      ['完成を宣言し、', L('Naruyoko のプログラム', 'oyProg'), ' の expand を定義とした (発表は 2021-07-17)'],
+      ['宣布完成，并以 ', L('Naruyoko 的程序', 'oyProg'), ' 的 expand 作为定义（发表于 2021-07-17）'],
+      ['宣布完成，並以 ', L('Naruyoko 的程式', 'oyProg'), ' 的 expand 作為定義（發表於 2021-07-17）'],
+      ['완성을 선언하고, ', L('Naruyoko의 프로그램', 'oyProg'), '의 expand를 정의로 삼았다 (발표는 2021-07-17)']) },
+    term: [{ by: 'koteitan', date: '2026-09-26', u: SRC.oyProof, note: T5('Lean, no hypotheses (v0.1.38)', 'Lean、仮定なし (v0.1.38)', 'Lean，无假设（v0.1.38）', 'Lean，無假設（v0.1.38）', 'Lean, 가정 없음 (v0.1.38)') }],
     kind: 'range', lo: null, hi: LEANV, sortV: Y(2, 0), rank: 3, labelV: 2.25, labelSide: 'right',
-    sub: '下界の証明なし、Lean の理論より下',
-    value: '|ω-Y| < |Lean の理論| (証明されている範囲。下界の証明なし)',
-    lower: [{ v: '未確認', b: ['公開された資料では見つからなかった'] }],
-    upper: [{ v: '< |Lean の理論|', b: [L('koteitan の Lean 証明', 'oyProof'), '。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (', L('Carneiro', 'carneiro'), ')。', L('hzyhhzy', 'hzyReadme'), ' も ω-Y との比較は未解決と書く'] }],
-    note: 'weak-magma ω-Y とは別の体系で、それより大きい',
+    sub: T5("no proof of a lower bound, below Lean's theory", '下界の証明なし、Lean の理論より下', '无下界的证明，低于 Lean 的理论', '無下界的證明，低於 Lean 的理論', '하한의 증명 없음, Lean의 이론보다 아래'),
+    value: T5("|ω-Y| < |Lean's theory| (proven range; no proof of a lower bound)", '|ω-Y| < |Lean の理論| (証明されている範囲。下界の証明なし)', '|ω-Y| < |Lean 的理论|（已证明的范围。无下界的证明）', '|ω-Y| < |Lean 的理論|（已證明的範圍。無下界的證明）', '|ω-Y| < |Lean의 이론| (증명된 범위. 하한의 증명 없음)'),
+    lower: [{ v: UNKNOWN, b: NOT_FOUND }],
+    upper: [{ v: T5("< |Lean's theory|", '< |Lean の理論|', '< |Lean 的理论|', '< |Lean 的理論|', '< |Lean의 이론|'), b: T5(
+      [L("koteitan's Lean proof", 'oyProof'), ". Lean's theory can be interpreted in ZFC + countably many inaccessible cardinals (", L('Carneiro', 'carneiro'), '). ', L('hzyhhzy', 'hzyReadme'), ' also writes that the comparison with ω-Y is open'],
+      [L('koteitan の Lean 証明', 'oyProof'), '。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (', L('Carneiro', 'carneiro'), ')。', L('hzyhhzy', 'hzyReadme'), ' も ω-Y との比較は未解決と書く'],
+      [L('koteitan 的 Lean 证明', 'oyProof'), '。Lean 的理论可以在 ZFC + 可数个不可达基数中解释（', L('Carneiro', 'carneiro'), '）。', L('hzyhhzy', 'hzyReadme'), ' 也写道与 ω-Y 的比较尚未解决'],
+      [L('koteitan 的 Lean 證明', 'oyProof'), '。Lean 的理論可以在 ZFC + 可數個不可達基數中解釋（', L('Carneiro', 'carneiro'), '）。', L('hzyhhzy', 'hzyReadme'), ' 也寫道與 ω-Y 的比較尚未解決'],
+      [L('koteitan의 Lean 증명', 'oyProof'), '. Lean의 이론은 ZFC + 가산 개의 도달 불가능 기수로 해석할 수 있다 (', L('Carneiro', 'carneiro'), '). ', L('hzyhhzy', 'hzyReadme'), '도 ω-Y와의 비교는 미해결이라고 쓴다']) }],
+    note: T5('A different system from weak-magma ω-Y, and larger than it', 'weak-magma ω-Y とは別の体系で、それより大きい', '与 weak-magma ω-Y 是不同的体系，且比它大', '與 weak-magma ω-Y 是不同的體系，且比它大', 'weak-magma ω-Y와는 다른 체계이며, 그보다 크다'),
   },
   {
     id: 'wy', name: 'weak-magma ω-Y', short: 'weak-magma ω-Y', date: '2026-09-14', dateText: '2026-09-14',
-    def: { by: 'Phyrion1343 が公開', u: SRC.phyrionWY, note: 'Lean リポジトリで展開規則を公開。README は規則を「supplied」とし、規則の作者を書いていない' },
+    def: { by: T5('published by Phyrion1343', 'Phyrion1343 が公開', 'Phyrion1343 公开', 'Phyrion1343 公開', 'Phyrion1343이 공개'), u: SRC.phyrionWY, note: T5(
+      'The expansion rule was published in a Lean repository. The README calls the rule "supplied" and does not name its author',
+      'Lean リポジトリで展開規則を公開。README は規則を「supplied」とし、規則の作者を書いていない',
+      '在 Lean 仓库中公开了展开规则。README 称该规则为「supplied」，没有写出规则的作者',
+      '在 Lean 儲存庫中公開了展開規則。README 稱該規則為「supplied」，沒有寫出規則的作者',
+      'Lean 저장소에서 전개 규칙을 공개. README는 규칙을 "supplied"라 하고, 규칙의 작자를 쓰지 않았다') },
     term: [{ by: 'Phyrion1343', date: '2026-09-14', u: SRC.phyrionWY, note: 'Lean' }],
     kind: 'range', lo: null, hi: ZFCV, sortV: Y(2, 0), rank: 2, labelV: 1.25, labelSide: 'left',
-    sub: '下界の証明なし、|ZFC| より下',
-    value: '|wY| < |ZFC| (証明されている範囲。下界の証明なし)',
-    lower: [{ v: '未確認', b: ['公開された資料では見つからなかった'] }],
+    sub: T5('no proof of a lower bound, below |ZFC|', '下界の証明なし、|ZFC| より下', '无下界的证明，低于 |ZFC|', '無下界的證明，低於 |ZFC|', '하한의 증명 없음, |ZFC|보다 아래'),
+    value: T5('|wY| < |ZFC| (proven range; no proof of a lower bound)', '|wY| < |ZFC| (証明されている範囲。下界の証明なし)', '|wY| < |ZFC|（已证明的范围。无下界的证明）', '|wY| < |ZFC|（已證明的範圍。無下界的證明）', '|wY| < |ZFC| (증명된 범위. 하한의 증명 없음)'),
+    lower: [{ v: UNKNOWN, b: NOT_FOUND }],
     upper: [
-      { v: '≤ |RWD| < |KPω + 非可算順序数|', b: [L('wY ≤ RWD', 'cmp'), ' は hzyhhzy の比較 (紙の証明)。', L('RWD の整礎性', 'kp4'), ' は KPω + 非可算順序数 (論文の主張)'] },
-      { v: '< |ZFC|', b: ['ZFC の中で KPω + 非可算順序数 のモデルが作れる'] },
+      { v: T5('≤ |RWD| < |KPω + uncountable ordinal|', '≤ |RWD| < |KPω + 非可算順序数|', '≤ |RWD| < |KPω + 不可数序数|', '≤ |RWD| < |KPω + 不可數序數|', '≤ |RWD| < |KPω + 비가산 순서수|'), b: T5(
+        [L('wY ≤ RWD', 'cmp'), " is hzyhhzy's comparison (paper proof). ", L('The well-foundedness of RWD', 'kp4'), ' is in KPω + an uncountable ordinal (claim of a paper)'],
+        [L('wY ≤ RWD', 'cmp'), ' は hzyhhzy の比較 (紙の証明)。', L('RWD の整礎性', 'kp4'), ' は KPω + 非可算順序数 (論文の主張)'],
+        [L('wY ≤ RWD', 'cmp'), ' 是 hzyhhzy 的比较（纸面证明）。', L('RWD 的良基性', 'kp4'), ' 在 KPω + 不可数序数 中（论文的主张）'],
+        [L('wY ≤ RWD', 'cmp'), ' 是 hzyhhzy 的比較（紙本證明）。', L('RWD 的良基性', 'kp4'), ' 在 KPω + 不可數序數 中（論文的主張）'],
+        [L('wY ≤ RWD', 'cmp'), '는 hzyhhzy의 비교 (종이 위의 증명). ', L('RWD의 정초성', 'kp4'), '은 KPω + 비가산 순서수에서 (논문의 주장)']) },
+      { v: '< |ZFC|', b: T5(['A model of KPω + an uncountable ordinal can be built in ZFC'], ['ZFC の中で KPω + 非可算順序数 のモデルが作れる'], ['在 ZFC 中可以构造 KPω + 不可数序数 的模型'], ['在 ZFC 中可以構造 KPω + 不可數序數 的模型'], ['ZFC 안에서 KPω + 비가산 순서수의 모델을 만들 수 있다']) },
     ],
     note: '',
   },
   {
     id: 'wbm', name: 'WBM (Wired Bashicu Matrices)', short: 'WBM', date: '2026-12-13', dateText: '2026-12-13',
-    def: { by: 'hzyhhzy', u: SRC.wbmDef, note: 'column-ordinal-notations-hzy の定義ファイル' },
+    def: { by: 'hzyhhzy', u: SRC.wbmDef, note: T5('Definition file in column-ordinal-notations-hzy', 'column-ordinal-notations-hzy の定義ファイル', 'column-ordinal-notations-hzy 中的定义文件', 'column-ordinal-notations-hzy 中的定義檔', 'column-ordinal-notations-hzy의 정의 파일') },
     term: [{ by: 'hzyhhzy', date: '2026-12-13', u: SRC.wbmLean, note: 'Lean' }],
     kind: 'paper', v: ZW, value: '|Z_{ω}|', labelGap: 34, // keep the label clear of the weak-magma ω-Y band
-    lower: [{ v: '|Z_{ω}|', b: [L('hzyhhzy の下界の論文', 'wbmLower'), ' (紙の証明)'] }],
-    upper: [{ v: '|Z_{ω}|', b: [L('hzyhhzy の上界の論文', 'wbmUpper'), ' (紙の証明)'] }],
+    lower: [{ v: '|Z_{ω}|', b: T5([L("hzyhhzy's paper on the lower bound", 'wbmLower'), ' (paper proof)'], [L('hzyhhzy の下界の論文', 'wbmLower'), ' (紙の証明)'], [L('hzyhhzy 关于下界的论文', 'wbmLower'), '（纸面证明）'], [L('hzyhhzy 關於下界的論文', 'wbmLower'), '（紙本證明）'], [L('hzyhhzy의 하한 논문', 'wbmLower'), ' (종이 위의 증명)']) }],
+    upper: [{ v: '|Z_{ω}|', b: T5([L("hzyhhzy's paper on the upper bound", 'wbmUpper'), ' (paper proof)'], [L('hzyhhzy の上界の論文', 'wbmUpper'), ' (紙の証明)'], [L('hzyhhzy 关于上界的论文', 'wbmUpper'), '（纸面证明）'], [L('hzyhhzy 關於上界的論文', 'wbmUpper'), '（紙本證明）'], [L('hzyhhzy의 상한 논문', 'wbmUpper'), ' (종이 위의 증명)']) }],
     note: '',
   },
-];
+]);
 
 // text with links: a list of strings and { t, u }
 function appendSegs(parent, segs) {
@@ -412,7 +615,7 @@ for (let y = 2014; y <= 2027; y++) {
   el('line', { x1: x, x2: x, y1: py(V0), y2: py(V0) + 5, stroke: 'var(--axis)' });
   el('text', { x: x, y: py(V0) + 20, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink2)', 'font-variant-numeric': 'tabular-nums' }).textContent = String(y);
 }
-el('text', { x: (M.left + W - M.right) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12.5, fill: 'var(--ink2)' }).textContent = '定義の日付';
+el('text', { x: (M.left + W - M.right) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12.5, fill: 'var(--ink2)' }).textContent = UI.axisX;
 
 // tooltip
 const tip = document.getElementById('tooltip');
@@ -423,12 +626,12 @@ function showTip(s, cx, cy) {
   const r1 = document.createElement('div'); r1.className = 'tt-row';
   const key = document.createElement('span'); key.className = 'tt-key';
   key.style.borderColor = s.kind === 'range' ? 'var(--s2)' : 'var(--s1)';
-  r1.appendChild(key); r1.appendChild(document.createTextNode('定義: ' + s.def.by + ', ' + s.dateText + ' (' + segsText(toSegs(s.def.note)) + ')'));
+  r1.appendChild(key); r1.appendChild(document.createTextNode(UI.def + ': ' + s.def.by + ', ' + s.dateText + ' (' + segsText(toSegs(s.def.note)) + ')'));
   tip.append(name, val, r1);
   const rt = document.createElement('div'); rt.className = 'tt-row';
-  rt.textContent = '停止性証明: ' + (s.term.length ? s.term.map((t) => t.by + ', ' + t.date + ' (' + segsText(toSegs(t.note)) + ')').join('; ') : 'なし');
+  rt.textContent = UI.term + ': ' + (s.term.length ? s.term.map((t) => t.by + ', ' + t.date + ' (' + segsText(toSegs(t.note)) + ')').join('; ') : UI.none);
   tip.append(rt);
-  for (const [k, list] of [['下限', s.lower], ['上限', s.upper]]) {
+  for (const [k, list] of [[UI.lower, s.lower], [UI.upper, s.upper]]) {
     for (const it of list) {
       const r = document.createElement('div'); r.className = 'tt-row';
       r.appendChild(document.createTextNode(k + ': '));
@@ -437,7 +640,7 @@ function showTip(s, cx, cy) {
       tip.append(r);
     }
   }
-  if (s.note) { const r2 = document.createElement('div'); r2.className = 'tt-row'; r2.textContent = '備考: ' + s.note; tip.append(r2); }
+  if (s.note) { const r2 = document.createElement('div'); r2.className = 'tt-row'; r2.textContent = UI.note + ': ' + s.note; tip.append(r2); }
   tip.style.display = 'block';
   const r = tip.getBoundingClientRect();
   let x = cx + 14, y = cy + 14;
@@ -450,7 +653,7 @@ function hideTip() { tip.style.display = 'none'; }
 function bindHover(g, s) {
   g.setAttribute('tabindex', '0');
   g.setAttribute('role', 'img');
-  g.setAttribute('aria-label', s.name + '、定義 ' + s.dateText + '、' + s.value.replace(/_\{([^}]*)\}/g, '_$1'));
+  g.setAttribute('aria-label', UI.aria(s.name, s.dateText, s.value.replace(/_\{([^}]*)\}/g, '_$1')));
   g.addEventListener('pointermove', (e) => showTip(s, e.clientX, e.clientY));
   g.addEventListener('pointerleave', hideTip);
   g.addEventListener('focus', () => { const b = g.getBoundingClientRect(); showTip(s, b.right, b.top); });
@@ -517,9 +720,9 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
 {
   const lg = document.getElementById('legend');
   const items = [
-    { svg: '<circle cx="7" cy="7" r="6" fill="var(--s1)"/>', t: '値 (Lean で証明済み)' },
-    { svg: '<circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--s1)" stroke-width="2.5"/>', t: '値 (紙の証明)' },
-    { svg: '<rect x="1" y="0" width="12" height="14" fill="var(--s2)" fill-opacity="0.3"/><line x1="0" x2="14" y1="1" y2="1" stroke="var(--s2)" stroke-width="2.5"/>', t: '証明されている範囲 (線のない下端 = 下界の証明なし)' },
+    { svg: '<circle cx="7" cy="7" r="6" fill="var(--s1)"/>', t: UI.legend[0] },
+    { svg: '<circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--s1)" stroke-width="2.5"/>', t: UI.legend[1] },
+    { svg: '<rect x="1" y="0" width="12" height="14" fill="var(--s2)" fill-opacity="0.3"/><line x1="0" x2="14" y1="1" y2="1" stroke="var(--s2)" stroke-width="2.5"/>', t: UI.legend[2] },
   ];
   for (const it of items) {
     const span = document.createElement('span');
@@ -558,7 +761,7 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
     const dn = sub(''); appendSegs(dn, toSegs(s.def.note));
     c2.append(dv, dn);
     const cT = document.createElement('td');
-    if (!s.term.length) cT.textContent = 'なし';
+    if (!s.term.length) cT.textContent = UI.none;
     for (const t of s.term) {
       const d = document.createElement('div'); d.className = 'bound';
       const v = document.createElement('div'); v.className = 'bound-v who';

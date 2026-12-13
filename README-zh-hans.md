@@ -176,7 +176,7 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # 与 Phyrion 的 y1/engine
 - `upper.md`：上界证明的概要
 - `docs/plan.md`：用 Lean 形式化上界的计划
 - `docs/task.md`：进度树
-- `map.html`：从 PrSS 到 WBM 的定义日期与强度的图。公开版本见 [koteitan.github.io/1y-bounds/map.html](https://koteitan.github.io/1y-bounds/map.html)
+- `map.html`：从 PrSS 到 WBM 的定义日期与强度的图。公开版本见 [koteitan.github.io/1y-bounds/map.html?lang=zh-hans](https://koteitan.github.io/1y-bounds/map.html?lang=zh-hans)
 - `tools/bms.js`：BM4（按照 Goucher 的参考定义的实现）
 - `tools/oney.js`：1-Y 序列（Phyrion 定义的独立实现）
 - `tools/zeroy.js`：0-Y 的编码 $`D`$ 与解码 $`F`$

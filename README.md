@@ -176,7 +176,7 @@ The results are in `results/`. All of them have 0 failures. The ranges are in [s
 - `upper.md`: sketch of the proof of the upper bound
 - `docs/plan.md`: plan for formalizing the upper bound in Lean
 - `docs/task.md`: progress tree
-- `map.html`: a diagram of the definition dates and strengths from PrSS to WBM. The published version is at [koteitan.github.io/1y-bounds/map.html](https://koteitan.github.io/1y-bounds/map.html)
+- `map.html`: a diagram of the definition dates and strengths from PrSS to WBM. The published version is at [koteitan.github.io/1y-bounds/map.html?lang=en](https://koteitan.github.io/1y-bounds/map.html?lang=en)
 - `tools/bms.js`: BM4 (an implementation following Goucher's reference definition)
 - `tools/oney.js`: 1-Y sequences (an independent implementation of Phyrion's definition)
 - `tools/zeroy.js`: the 0-Y encoding $`D`$ and decoding $`F`$

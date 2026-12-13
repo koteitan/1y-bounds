@@ -17,7 +17,7 @@
 - 展開的良基性已在 [1y-wo-por](https://github.com/koteitan/1y-wo-por) 中用 Lean 證明（`Por.expansion_wellFounded`）。由於這是型別論中的證明，不能用於強度的上界，但作為第 1 節的外部事實使用沒有問題。Lean 專案 import 並使用此定理。
 - Phyrion 將 $`Z_3`$ 中的上界視為未確定（[1y-well-ordering-proof.md](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-well-ordering-proof.md) 開頭）。若本文的概要正確，則會成為比它更強的上界。
 
-語意層使用 1y-wo-por 的關係 $`R`$。1y-wo-por 直接使用 Phyrion 的證明（[Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)）的組合層，把語意層換成基於 patterns of resemblance 的關係，用 Lean 證明了 1-Y 的良基性。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ 與 $`|T|`$ 的定義如 [lower.md 第 1.4 節](lower-zh-hant.md#14-理論與證明論序數) 所述。
+語意層使用 1y-wo-por 的關係 $`R`$。1y-wo-por 直接使用 Phyrion 的證明（[Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)）的組合層，把語意層換成基於 patterns of resemblance 的關係，用 Lean 證明了 1-Y 的良基性。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ 與 $`|T|`$ 的定義如 [lower.md 第 1.4 節](lower-zh-hant.md#14-理論與證明論序數) 所述。$`\Pi^2_0\text{-}\mathsf{CA}_0`$ 的定義見 [pi20-ca0-definition.md](pi20-ca0-definition-zh-hant.md)。
 
 ## 1. 證明的形式
 

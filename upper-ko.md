@@ -17,7 +17,7 @@ $`|\Pi^x_y\text{-}\mathsf{CA}_0|`$ 형태의 상계로는 $`x = 2`$, $`y = 1`$�
 - 전개의 정초성은 [1y-wo-por](https://github.com/koteitan/1y-wo-por)에서 Lean으로 증명되어 있다 (`Por.expansion_wellFounded`). 유형 이론에서의 증명이므로 강도의 상계에는 쓸 수 없지만, 1절의 바깥쪽 사실로 쓰는 것은 문제없다. Lean 프로젝트는 이 정리를 import하여 쓴다.
 - Phyrion은 $`Z_3`$에서의 상계를 미확정으로 두고 있다 ([1y-well-ordering-proof.md](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-well-ordering-proof.md) 첫머리). 본고의 개략이 옳다면, 그보다 강한 상계가 된다.
 
-의미 층에는 1y-wo-por의 관계 $`R`$를 쓴다. 1y-wo-por는 Phyrion의 증명 ([Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean))의 조합 층을 그대로 쓰고, 의미 층을 patterns of resemblance에 의한 관계로 바꾸어, 1-Y의 정초성을 Lean으로 증명한 것이다. $`\Pi^2_k\text{-}\mathsf{CA}_0`$와 $`|T|`$의 정의는 [lower.md의 1.4절](lower-ko.md#14-이론과-증명론적-순서수)과 같다.
+의미 층에는 1y-wo-por의 관계 $`R`$를 쓴다. 1y-wo-por는 Phyrion의 증명 ([Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean))의 조합 층을 그대로 쓰고, 의미 층을 patterns of resemblance에 의한 관계로 바꾸어, 1-Y의 정초성을 Lean으로 증명한 것이다. $`\Pi^2_k\text{-}\mathsf{CA}_0`$와 $`|T|`$의 정의는 [lower.md의 1.4절](lower-ko.md#14-이론과-증명론적-순서수)과 같다. $`\Pi^2_0\text{-}\mathsf{CA}_0`$의 정의는 [pi20-ca0-definition.md](pi20-ca0-definition-ko.md)에 있다.
 
 ## 1. 증명의 형태
 

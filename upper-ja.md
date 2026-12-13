@@ -17,7 +17,7 @@ $`|\Pi^x_y\text{-}\mathsf{CA}_0|`$ の形の上界としては $`x = 2`$, $`y = 
 - 展開の整礎性は [1y-wo-por](https://github.com/koteitan/1y-wo-por) で Lean で証明されている (`Por.expansion_wellFounded`)。型理論での証明なので強さの上界には使えないが、1 節の外側の事実として使うのは問題ない。Lean のプロジェクトはこの定理を import して使う。
 - Phyrion は $`Z_3`$ での上界を未確定としている ([1y-well-ordering-proof.md](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-well-ordering-proof.md) 冒頭)。本稿の概略が正しければ、それより強い上界になる。
 
-意味の層には 1y-wo-por の関係 $`R`$ を使う。1y-wo-por は、Phyrion の証明 ([Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)) の組合せの層をそのまま使い、意味の層を patterns of resemblance による関係に取り替えて、1-Y の整礎性を Lean で証明したものである。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ と $`|T|`$ の定義は [lower.md の 1.4 節](lower-ja.md#14-理論と証明論的順序数) のとおりである。
+意味の層には 1y-wo-por の関係 $`R`$ を使う。1y-wo-por は、Phyrion の証明 ([Phyrion1343/1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)) の組合せの層をそのまま使い、意味の層を patterns of resemblance による関係に取り替えて、1-Y の整礎性を Lean で証明したものである。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ と $`|T|`$ の定義は [lower.md の 1.4 節](lower-ja.md#14-理論と証明論的順序数) のとおりである。$`\Pi^2_0\text{-}\mathsf{CA}_0`$ の定義は [pi20-ca0-definition.md](pi20-ca0-definition-ja.md) にある。
 
 ## 1. 証明の形
 

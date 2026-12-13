@@ -176,7 +176,7 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 - `upper.md`: 上界の証明の概略
 - `docs/plan.md`: 上界を Lean で形式化する計画
 - `docs/task.md`: 進捗ツリー
-- `map.html`: PrSS から WBM までの定義日と強さの図。公開版は [koteitan.github.io/1y-bounds/map.html](https://koteitan.github.io/1y-bounds/map.html)
+- `map.html`: PrSS から WBM までの定義日と強さの図。公開版は [koteitan.github.io/1y-bounds/map.html?lang=ja](https://koteitan.github.io/1y-bounds/map.html?lang=ja)
 - `tools/bms.js`: BM4 (Goucher の参照定義に合わせた実装)
 - `tools/oney.js`: 1-Y 数列 (Phyrion の定義の独立実装)
 - `tools/zeroy.js`: 0-Y の符号化 $`D`$ と復号 $`F`$

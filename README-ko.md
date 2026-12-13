@@ -176,7 +176,7 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion의 y1/engine.js�
 - `upper.md`: 상계 증명의 개략
 - `docs/plan.md`: 상계를 Lean으로 형식화하는 계획
 - `docs/task.md`: 진척 트리
-- `map.html`: PrSS에서 WBM까지의 정의일과 강도의 도표. 공개판은 [koteitan.github.io/1y-bounds/map.html](https://koteitan.github.io/1y-bounds/map.html)
+- `map.html`: PrSS에서 WBM까지의 정의일과 강도의 도표. 공개판은 [koteitan.github.io/1y-bounds/map.html?lang=ko](https://koteitan.github.io/1y-bounds/map.html?lang=ko)
 - `tools/bms.js`: BM4 (Goucher의 참조 정의에 맞춘 구현)
 - `tools/oney.js`: 1-Y 수열 (Phyrion의 정의의 독립 구현)
 - `tools/zeroy.js`: 0-Y의 부호화 $`D`$와 복호 $`F`$
