@@ -1,40 +1,40 @@
-[English](pi20-ca0-definition-en.md) | 日本語
+[← Back](README.md) | [Chinese (Simplified)](pi20-ca0-definition-zh-hans.md) | [Chinese (Traditional)](pi20-ca0-definition-zh-hant.md) | [English](pi20-ca0-definition.md) | [Japanese](pi20-ca0-definition-ja.md) | [Korean](pi20-ca0-definition-ko.md)
 
-# $`\Pi^2_0\text{-}\mathsf{CA}_0`$ の定義
+# The definition of $`\Pi^2_0\text{-}\mathsf{CA}_0`$
 
-この文書は、本リポジトリで使う三階算術の理論 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ の定義である。
-これは [lower.md の 1.4 節](lower.md#14-理論と証明論的順序数) の $`\Pi^2_k\text{-}\mathsf{CA}_0`$ で $`k = 0`$ としたものである。
-Lean では `theory₃ 0` ([lean/OneYBounds/Theory3.lean](lean/OneYBounds/Theory3.lean)) である。
+This document defines the theory of third-order arithmetic $`\Pi^2_0\text{-}\mathsf{CA}_0`$ used in this repository.
+It is the theory $`\Pi^2_k\text{-}\mathsf{CA}_0`$ of [section 1.4 of lower.md](lower.md#14-theories-and-proof-theoretic-ordinals) with $`k = 0`$.
+In Lean it is `theory₃ 0` ([lean/OneYBounds/Theory3.lean](lean/OneYBounds/Theory3.lean)).
 
-## 1. 言語
+## 1. Language
 
-$`\mathcal L_3`$ は次の三種の変数を持つ言語である。
+$`\mathcal L_3`$ is the language with the following three sorts of variables.
 
-| 種 | 変数 |
+| Sort | Variables |
 |---|---|
-| 数 | $`\xi, \eta`$ |
-| 集合 (型 1) | $`V, W, Y`$ |
-| クラス (型 2) | $`\mathcal X, \mathcal Y`$ |
+| numbers | $`\xi, \eta`$ |
+| sets (type 1) | $`V, W, Y`$ |
+| classes (type 2) | $`\mathcal X, \mathcal Y`$ |
 
-- 関数記号は $`0`$、$`S`$、$`+`$、$`\cdot`$ である。どれも数から数への関数である。
-- 関係記号は、数が集合に属する $`\xi \in V`$ と、集合がクラスに属する $`Y \in \mathcal X`$ の二つである。
-- 等号は数・集合・クラスのそれぞれにある。
+- The function symbols are $`0`$, $`S`$, $`+`$ and $`\cdot`$. All of them are functions from numbers to numbers.
+- There are two relation symbols: $`\xi \in V`$ (a number belongs to a set) and $`Y \in \mathcal X`$ (a set belongs to a class).
+- There is an equality for each of the three sorts.
 
-## 2. $`\Pi^2_0`$ 論理式
+## 2. $`\Pi^2_0`$ formulas
 
-$`\mathcal L_3`$ の論理式 $`\varphi`$ が $`\Pi^2_0`$ であるとは、次の二つを満たすことである。
+A formula $`\varphi`$ of $`\mathcal L_3`$ is $`\Pi^2_0`$ if it satisfies both of the following.
 
-- $`\varphi`$ はクラスの量化子 $`\forall \mathcal X`$、$`\exists \mathcal X`$ を含まない。
-- $`\varphi`$ はクラスどうしの等号 $`\mathcal X = \mathcal Y`$ を含まない。
+- $`\varphi`$ contains no class quantifier $`\forall \mathcal X`$, $`\exists \mathcal X`$.
+- $`\varphi`$ contains no equality between classes $`\mathcal X = \mathcal Y`$.
 
-数と集合の量化子、数と集合の等号、二つの関係記号は自由に使える。
-よってクラスは、自由変数として $`Y \in \mathcal X`$ の右辺にだけ現れる。
+Number and set quantifiers, equality between numbers and between sets, and both relation symbols may be used freely.
+So a class occurs only as a free variable, on the right of $`Y \in \mathcal X`$.
 
-## 3. 公理
+## 3. Axioms
 
-$`\Pi^2_0\text{-}\mathsf{CA}_0`$ の公理は、次の (A1)–(A10) と、内包公理の図式 (C1)、(C2) である。
+The axioms of $`\Pi^2_0\text{-}\mathsf{CA}_0`$ are (A1)–(A10) below and the comprehension schemes (C1) and (C2).
 
-基本算術:
+Basic arithmetic:
 
 ```math
 \begin{aligned}
@@ -48,7 +48,7 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0`$ の公理は、次の (A1)–(A10) と、内包
 \end{aligned}
 ```
 
-集合とクラスの外延性:
+Extensionality for sets and for classes:
 
 ```math
 \begin{aligned}
@@ -57,13 +57,13 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0`$ の公理は、次の (A1)–(A10) と、内包
 \end{aligned}
 ```
 
-集合形の帰納法:
+Induction in set form:
 
 ```math
 \text{(A10)} \quad \forall V\, \bigl(0 \in V \land \forall \xi\, (\xi \in V \to S\xi \in V) \to \forall \xi\, (\xi \in V)\bigr)
 ```
 
-内包公理: $`\varphi`$ を $`\Pi^2_0`$ 論理式とする。
+Comprehension: let $`\varphi`$ be a $`\Pi^2_0`$ formula.
 
 ```math
 \begin{aligned}
@@ -72,27 +72,27 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0`$ の公理は、次の (A1)–(A10) と、内包
 \end{aligned}
 ```
 
-- (C1) では $`\varphi`$ は $`V`$ を含まない。(C2) では $`\varphi`$ は $`\mathcal X`$ を含まない。
-- $`\varphi`$ はパラメータ (数・集合・クラスの自由変数) を含んでよい。公理は、パラメータをすべて全称量化で閉じた文である。
+- In (C1), $`\varphi`$ does not contain $`V`$. In (C2), $`\varphi`$ does not contain $`\mathcal X`$.
+- $`\varphi`$ may contain parameters (free variables of the sorts number, set and class). The axiom is the sentence obtained by quantifying all parameters universally.
 
-## 4. 注意
+## 4. Remarks
 
-- (C1) の $`\varphi`$ は集合の量化子を自由に含むので、(C1) は $`Z_2`$ の内包公理をすべて含む。また (C1) の $`\varphi`$ はクラスのパラメータを含んでよい。
-- 一般の $`k`$ の $`\Pi^2_k`$ 論理式は、クラスの量化子のブロックを $`\forall`$ から始めて $`k`$ 個まで交代させて並べ、その後に $`\Pi^2_0`$ 論理式を続けた冠頭形である。$`\Pi^2_k\text{-}\mathsf{CA}_0`$ は (C1)、(C2) の $`\varphi`$ を $`\Pi^2_k`$ 論理式に広げたものである。
-- lower.md の 1.4 節は「型 2 の量化子を含まない論理式」とだけ書き、クラスどうしの等号には触れていない。本文書は Lean の定義に合わせて、等号を除いた。(A9) により $`\mathcal X = \mathcal Y`$ は $`\forall Y\, (Y \in \mathcal X \leftrightarrow Y \in \mathcal Y)`$ と同値で、これは $`\Pi^2_0`$ 論理式である。よって等号を許しても理論は変わらない。
-- 理論 $`T`$ の証明論的順序数 $`|T|`$ は、Goucher と hzyhhzy の定義による ([lower.md の 1.4 節](lower.md#14-理論と証明論的順序数))。
-- 本リポジトリは定理 B として $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|`$ を示す ([lower.md の 4 節](lower.md#4-定理-b-の証明))。これは紙の証明である。Lean では `theory₃ 0` を定義しているが、これを使う定理はない。Lean で証明した上界は `theory₃ 1` ($`\Pi^2_1\text{-}\mathsf{CA}_0`$) についての主張である。
+- The formula $`\varphi`$ in (C1) may contain set quantifiers freely, so (C1) contains every comprehension axiom of $`Z_2`$. The formula $`\varphi`$ in (C1) may also contain class parameters.
+- For general $`k`$, a $`\Pi^2_k`$ formula is a prenex formula: at most $`k`$ alternating blocks of class quantifiers starting with $`\forall`$, followed by a $`\Pi^2_0`$ formula. $`\Pi^2_k\text{-}\mathsf{CA}_0`$ is obtained by allowing $`\Pi^2_k`$ formulas as $`\varphi`$ in (C1) and (C2).
+- Section 1.4 of lower.md says only "a formula without type-2 quantifiers" and does not mention equality between classes. This document excludes that equality, as the Lean definition does. By (A9), $`\mathcal X = \mathcal Y`$ is equivalent to $`\forall Y\, (Y \in \mathcal X \leftrightarrow Y \in \mathcal Y)`$, which is a $`\Pi^2_0`$ formula. So allowing the equality does not change the theory.
+- The proof-theoretic ordinal $`|T|`$ of a theory $`T`$ is defined as by Goucher and hzyhhzy ([section 1.4 of lower.md](lower.md#14-theories-and-proof-theoretic-ordinals)).
+- This repository shows $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|`$ as Theorem B ([section 4 of lower.md](lower.md#4-proof-of-theorem-b)). This is a paper proof. Lean defines `theory₃ 0`, but no theorem uses it. The upper bound proved in Lean is a statement about `theory₃ 1` ($`\Pi^2_1\text{-}\mathsf{CA}_0`$).
 
-## 5. Lean との対応
+## 5. Correspondence with Lean
 
-| 本文書 | Lean ([Theory3.lean](lean/OneYBounds/Theory3.lean)) |
+| This document | Lean ([Theory3.lean](lean/OneYBounds/Theory3.lean)) |
 |---|---|
 | $`\mathcal L_3`$ | `sig₃` |
-| (A1)–(A7) | `axSuccNeZero`、`axSuccInj`、`axZeroOrSucc`、`axAddZero`、`axAddSucc`、`axMulZero`、`axMulSucc` |
-| (A8)、(A9) | `axExtSet`、`axExtCls` |
+| (A1)–(A7) | `axSuccNeZero`, `axSuccInj`, `axZeroOrSucc`, `axAddZero`, `axAddSucc`, `axMulZero`, `axMulSucc` |
+| (A8), (A9) | `axExtSet`, `axExtCls` |
 | (A10) | `axInduction` |
-| (C1)、(C2) | `theory₃.setComprehension`、`theory₃.classComprehension` |
-| $`\Pi^2_0`$ 論理式 | `Pi2 true 0`、`ClassFree` |
+| (C1), (C2) | `theory₃.setComprehension`, `theory₃.classComprehension` |
+| $`\Pi^2_0`$ formulas | `Pi2 true 0`, `ClassFree` |
 | $`\Pi^2_0\text{-}\mathsf{CA}_0`$ | `theory₃ 0` |
 
-`Pi2 true 0 φ` は `ClassFree φ` と同値である。`Pi2` の規則のうち添字 0 の式を作るのは `matrix` だけだからである。この同値は Lean で確かめた (`Pi2 true 0 φ ↔ ClassFree φ`、`cases` による証明)。
+`Pi2 true 0 φ` is equivalent to `ClassFree φ`, because `matrix` is the only rule of `Pi2` that builds a formula with index 0. This equivalence was checked in Lean (`Pi2 true 0 φ ↔ ClassFree φ`, proved by `cases`).
