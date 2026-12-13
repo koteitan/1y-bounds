@@ -1,0 +1,2 @@
+{"maxLen":7,"maxVal":9,"maxN":3,"total":2391484,"agree":2391484,"bothErr":0,"mismatch":0}
+exit=0

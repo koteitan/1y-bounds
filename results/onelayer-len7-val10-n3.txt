@@ -1,0 +1,1 @@
+{"maxLen":7,"maxVal":10,"maxN":3,"sequences":1111111,"oneLayer":5957,"checks":23828,"closedUnderExpansion":23828,"failures":0}

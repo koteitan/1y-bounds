@@ -1,0 +1,1 @@
+{"maxM":6,"maxLen":11,"maxN":3,"sequences":208609,"checks":834436,"failures":0}

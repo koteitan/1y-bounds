@@ -1,0 +1,4 @@
+{"h":2,"maxCols":4,"maxVal":3,"maxN":2,"matrices":69904,"descentSteps":14528,"maxSteps":1,"failures":0}
+{"h":3,"maxCols":4,"maxVal":2,"maxN":2,"matrices":551880,"descentSteps":364595,"maxSteps":2,"failures":0}
+{"h":4,"maxCols":3,"maxVal":3,"maxN":2,"matrices":16843008,"descentSteps":24657392,"maxSteps":4,"failures":0}
+{"h":5,"maxCols":3,"maxVal":2,"maxN":2,"matrices":14408199,"descentSteps":41611820,"maxSteps":8,"failures":0}

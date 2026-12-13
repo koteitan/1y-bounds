@@ -1,0 +1,6 @@
+h=5 {"matrices":45866,"A":659,"B":14050,"C":31157,"descentSteps":93485,"maxDescent":7,"checks":364304}
+{"hMin":5,"hMax":5,"maxCols":7,"maxN":3,"failures":0}
+
+real	1m2.876s
+user	1m2.539s
+sys	0m1.630s

@@ -1,0 +1,11 @@
+h=1 {"matrices":283,"A":129,"B":154,"C":0,"descentSteps":0,"maxDescent":0,"checks":1760}
+h=2 {"matrices":34348,"A":2456,"B":31892,"C":0,"descentSteps":0,"maxDescent":0,"checks":264972}
+h=3 {"matrices":882253,"A":20689,"B":538949,"C":322615,"descentSteps":322615,"maxDescent":1,"checks":6975280}
+
+real	50m0.046s
+user	49m46.663s
+sys	0m50.520s
+# Command: node tools/check-simulation.js 1 4 10 3 under timeout 3000.
+# h=1..3 finished with no FAIL line; h=4 at 10 columns was stopped by the timeout
+# before it finished (no FAIL line was printed before the stop). h=4 is recorded
+# in simulation-h4-c8-n3.txt and h=5 in simulation-h5-c7-n3.txt.
