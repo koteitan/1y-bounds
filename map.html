@@ -125,7 +125,7 @@
 
   <div class="card">
     <div class="legend" id="legend"></div>
-    <svg id="chart" viewBox="0 0 1000 640" role="img" aria-labelledby="chart-title">
+    <svg id="chart" viewBox="0 0 1080 640" role="img" aria-labelledby="chart-title">
       <title id="chart-title"></title>
     </svg>
   </div>
@@ -531,7 +531,7 @@ const SYSTEMS = localize([
     id: 'wbm', name: 'WBM (Wired Bashicu Matrices)', short: 'WBM', date: '2026-12-13', dateText: '2026-12-13',
     def: { by: 'hzyhhzy', u: SRC.wbmDef, note: T5('Definition file in column-ordinal-notations-hzy', 'column-ordinal-notations-hzy の定義ファイル', 'column-ordinal-notations-hzy 中的定义文件', 'column-ordinal-notations-hzy 中的定義檔', 'column-ordinal-notations-hzy의 정의 파일') },
     term: [{ by: 'hzyhhzy', date: '2026-12-13', u: SRC.wbmLean, note: 'Lean' }],
-    kind: 'paper', v: ZW, value: '|Z_{ω}|', labelGap: 34, // keep the label clear of the weak-magma ω-Y band
+    kind: 'paper', v: ZW, value: '|Z_{ω}|',
     lower: [{ v: '|Z_{ω}|', b: T5([L("hzyhhzy's paper on the lower bound", 'wbmLower'), ' (paper proof)'], [L('hzyhhzy の下界の論文', 'wbmLower'), ' (紙の証明)'], [L('hzyhhzy 关于下界的论文', 'wbmLower'), '（纸面证明）'], [L('hzyhhzy 關於下界的論文', 'wbmLower'), '（紙本證明）'], [L('hzyhhzy의 하한 논문', 'wbmLower'), ' (종이 위의 증명)']) }],
     upper: [{ v: '|Z_{ω}|', b: T5([L("hzyhhzy's paper on the upper bound", 'wbmUpper'), ' (paper proof)'], [L('hzyhhzy の上界の論文', 'wbmUpper'), ' (紙の証明)'], [L('hzyhhzy 关于上界的论文', 'wbmUpper'), '（纸面证明）'], [L('hzyhhzy 關於上界的論文', 'wbmUpper'), '（紙本證明）'], [L('hzyhhzy의 상한 논문', 'wbmUpper'), ' (종이 위의 증명)']) }],
     note: '',
@@ -552,11 +552,30 @@ const toSegs = (x) => (Array.isArray(x) ? x : [x]);
 // the lower and upper bounds coincide: the value is determined
 const exact = (s) => s.lower.length === 1 && s.upper.length === 1 && s.lower[0].v === s.upper[0].v && s.lower[0].v.startsWith('|');
 
+// Googology Wiki article of each system, by the language of the wiki (zh serves both zh-hans and zh-hant).
+// A system has no entry when no wiki has an article on it (TSS, weak-magma ω-Y, WBM).
+const GWIKI_PAGES = {
+  prss: { en: 'Primitive sequence number', ja: '原始数列数', zh: '原始數列系統' },
+  pss: { en: 'Pair sequence number', ja: 'ペア数列数', zh: '對數列系統' },
+  bms: { en: 'Bashicu matrix system', ja: 'バシク行列システム', zh: 'Bashicu矩陣系統' },
+  oney: { en: 'Y sequence', ja: 'Y数列' },
+  oy: { en: 'Omega-Y sequence' },
+};
+// the article in the wiki of the current language, or the English one when that wiki has none
+function wikiUrl(id) {
+  const p = GWIKI_PAGES[id];
+  if (!p) return null;
+  const site = LANG.startsWith('zh') ? 'zh' : LANG;
+  const [w, title] = p[site] ? [site, p[site]] : ['en', p.en];
+  return 'https://googology.fandom.com' + (w === 'en' ? '' : '/' + w) + '/wiki/' + encodeURIComponent(title.replace(/ /g, '_'))
+    + (w === 'zh' ? '?variant=' + LANG : '');
+}
+
 // ---------- drawing ----------
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('chart');
-const W = 1000, H = 640;
-const M = { left: 150, right: 30, top: 24, bottom: 46 };
+const W = 1080, H = 640;
+const M = { left: 150, right: 110, top: 24, bottom: 46 }; // the right margin holds the WBM label, right of 2027
 const X0 = Date.UTC(2014, 0, 1), X1 = Date.UTC(2027, 6, 1);
 const V0 = -0.12, V1 = 3.65;
 const px = (iso) => { const [y, m, d] = iso.split('-').map(Number); return M.left + (Date.UTC(y, m - 1, d) - X0) / (X1 - X0) * (W - M.left - M.right); };
@@ -695,7 +714,7 @@ for (const s of SYSTEMS.filter((s) => s.kind === 'range')) {
 }
 
 // points
-const LABEL_SIDE = { prss: 'right', pss: 'right', tss: 'right', bms: 'below', wbm: 'left' };
+const LABEL_SIDE = { prss: 'right', pss: 'right', tss: 'right', bms: 'below', wbm: 'right' };
 for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
   const g = el('g', { class: 'mark' });
   const x = px(s.date), y = py(s.v);
@@ -711,7 +730,7 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
   bindHover(g, s);
   const side = LABEL_SIDE[s.id];
   if (side === 'right') label(x + 12, y + 4.5, 'start', s.short, s.dateText);
-  else if (side === 'left') label(x - (s.labelGap || 12), y + 4.5, 'end', s.short, s.dateText);
+  else if (side === 'left') label(x - 12, y + 4.5, 'end', s.short, s.dateText);
   else if (side === 'above') label(x + 10, y - 10, 'start', s.short, s.dateText);
   else label(x + 8, y + 20, 'start', s.short, s.dateText);
 }
@@ -754,7 +773,8 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
     }
     const s = row.sys;
     const tr = document.createElement('tr');
-    const c1 = document.createElement('td'); c1.textContent = s.name;
+    const c1 = document.createElement('td'); const wu = wikiUrl(s.id);
+    if (wu) appendSegs(c1, [{ t: s.name, u: wu }]); else c1.textContent = s.name;
     const c2 = document.createElement('td');
     const dv = document.createElement('div'); dv.className = 'bound-v who';
     appendSegs(dv, [{ t: s.def.by + ', ' + s.dateText, u: s.def.u }]);
