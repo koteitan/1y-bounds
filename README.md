@@ -17,13 +17,13 @@ $`k = 0`$ である。
 
 ここで $`o(s)`$ は 1-Y の標準列 $`s`$ の順序数、$`|\text{1-Y}|`$ は標準列全体の辞書式順序の順序型である。
 
-上界は $`x = 2`$, $`y = 1`$ である (証明の概略、未検査)。
+上界は $`x = 2`$, $`y = 1`$ である (Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている)。
 
 ```math
 |\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
 ```
 
-よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [upper.md](upper.md) の 6 節にある。
+よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [upper.md](upper.md) の 7 節にある。
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、すべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
 
 ## 方法
@@ -37,7 +37,7 @@ $`k = 0`$ である。
 
 1. Phyrion は ZFC で 1-Y の整礎性を証明した (紙の証明)。強さを使うのは、$`L_{\omega_1}`$ 上の真理述語の塔とその上の Skolem 閉包から、可算順序数の列 $`\alpha_0 \lt \alpha_1 \lt \cdots`$ を作る段だけである。後半はその列の符号だけを読む。
 2. 本稿は、この列の存在を表す $`\Sigma^1_2`$ 文 $`\mathsf S`$ をとり、$`\mathsf{ATR}_0 + \mathsf S`$ が 1-Y の整礎性を証明することを概略で示す。
-3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の真理述語の超限反復) を証明し、$`\kappa = \omega_1^L`$ とおいて $`\lt_L`$ で選択公理を置き換えると $`\mathsf S`$ を証明する。
+3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の超限再帰) を証明し、それで作る上端の述語と、名前 (項の値) の最初の隙間を使うと、選択公理なしに $`\mathsf S`$ を証明する。
 
 下界の詳しい定義と証明は [lower.md](lower.md)、上界の概略は [upper.md](upper.md) にある。
 
@@ -48,7 +48,7 @@ $`k = 0`$ である。
 | $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy と Goucher の Lean 証明 |
 | 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
 | one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 (upper.md)。どちらも未検査 |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md)。Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている |
 
 ## 計算機検査
 

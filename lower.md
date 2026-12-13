@@ -29,7 +29,7 @@ $`q_m = (1,2,4,\ldots,2^m)`$ と書く。$`o(s)`$ は 1-Y 数列 $`s`$ の順序
 | 補題 3.6 (種の等式)、補題 3.7 (移送) | 本稿の紙の証明 + 計算機検査 |
 | 定理 A と系の組み立て | 本稿の紙の証明 |
 | 定理 B | 本稿の紙の証明 (標準的なモデル論の議論) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 ([upper.md](upper.md))。どちらも未検査 |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 ([upper.md](upper.md))。Lean で検査済み。ただし展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている |
 
 本稿の部分は Lean で形式化していない。計算機検査の範囲は 6 節にある。
 
@@ -352,16 +352,13 @@ $`Z_2 \nvdash \theta`$ なら、$`Z_2 + \lnot\theta`$ のモデルをこのよ�
 
 $`k \ge 1`$ なら $`\Pi^2_k\text{-}\mathsf{CA}_0`$ は $`\Pi^2_1\text{-}\mathsf{CA}_0`$ を含むので、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \ge |\Pi^2_1\text{-}\mathsf{CA}_0| \gt |\text{1-Y}|`$ である。よって、この概略が正しければ、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たす $`k`$ は $`0`$ だけである。
 
-概略は二つの部分に依存し、どちらも検査していない (upper.md 6 節)。
-
-- Phyrion の ZFC 証明。これは紙の証明である。
-- それを $`\Pi^2_1\text{-}\mathsf{CA}_0`$ に移す本稿の議論。
+概略のうち、補題 A' (供給文から整礎性を導く部分)、補題 C' ($`\Pi^2_1\text{-}\mathsf{CA}_0`$ のモデルで供給文を満たす集合を作る部分)、それらの結合は Lean で検査した。展開の整礎性 (1y-wo-por で Lean 証明済み) は、まだ import せず仮定に取っている (upper.md 8 節)。
 
 下界 $`|Z_2|`$ と上界 $`|\Pi^2_1\text{-}\mathsf{CA}_0|`$ の間は広い。以下は 1-Y の実際の強さについての見込みであって、証明ではない。
 
 1. 本稿の下界の方法は BMS を経由するので、$`|Z_2|`$ (BMS 全体の順序数) を超える下界を与えない。
 2. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は $`Z_2`$ の真理クラスの存在を導く。これは $`\mathsf{ACA}_0`$ に対する $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の位置 ($`\varepsilon_0`$ に対する $`\psi_0(\Omega_\omega)`$) に当たり、$`|Z_2|`$ からの大きな飛躍である。
-3. 上界の証明で強さを使うのは、$`L_{\omega_1}`$ 上の長さ $`(\omega_1+1)\cdot\omega`$ の真理述語の塔と、その上の Skolem 閉包だけである (upper.md 1 節の観察)。Phyrion の論文 10 節も、整礎性の集合論的証明が構成可能階層と真理述語の塔だけを使うと述べる。この議論が $`\mathsf{KP}\omega`$ に「非可算順序数が存在する」を加えた程度の理論 $`T`$ で行えるなら、$`|\text{1-Y}| \lt |T|`$ である。そのような $`T`$ は、一つ下の型での $`\mathsf{KP}\omega`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の関係 ($`\psi_0(\varepsilon_{\Omega+1}) \lt \psi_0(\Omega_\omega)`$) と同じく、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ よりずっと弱いと見込まれる。
+3. 上界の証明で強さを使うのは、長さ $`\omega \cdot \omega_1`$ の上端の述語の再帰一つだけである (upper.md 7 節)。選択公理も構成可能階層も使わない。Phyrion の論文 10 節も、整礎性の集合論的証明が構成可能階層と真理述語の塔だけを使うと述べる。この議論が $`\mathsf{KP}\omega`$ に「非可算順序数が存在する」を加えた程度の理論 $`T`$ で行えるなら、$`|\text{1-Y}| \lt |T|`$ である。そのような $`T`$ は、一つ下の型での $`\mathsf{KP}\omega`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の関係 ($`\psi_0(\varepsilon_{\Omega+1}) \lt \psi_0(\Omega_\omega)`$) と同じく、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ よりずっと弱いと見込まれる。
 4. 1-Y の行の番号は $`\omega\cdot \lambda + r`$ ($`\lambda`$ は層) の形をとり、すべて $`\omega^2`$ 未満である。BMS では行の数が $`\omega`$ に達したところで $`|Z_2|`$ になる。$`\omega^2`$ 未満の行は、$`Z_2`$ の上の反復 (真理クラスの有限回の積み重ねとそれを $`\omega`$ 回まとめたもの) に当たると見るのが自然である。一つ下の型ではこの種の反復は $`\mathsf{ACA}_0^+`$ 程度にとどまり、$`\Pi^1_1\text{-}\mathsf{CA}_0`$ に届かない。
 
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、系からすべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
