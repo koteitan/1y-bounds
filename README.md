@@ -1,10 +1,11 @@
-# 1-Y 数列の下界: $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt  |\text{1-Y}|`$
+# 1-Y 数列の順序数の上下界: $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt |\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
 
 ## 問い
 
 1-Y 数列 (Y 数列) の順序数 $`|\text{1-Y}|`$ について、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ となる $`k`$ を、
 [hzyhhzy/proof-theoretic-ordinal-results](https://github.com/hzyhhzy/proof-theoretic-ordinal-results) と同じ方法
 (BMS の行数を介して証明論的順序数を測る方法) で求める。
+また、$`|\text{1-Y}| \lt |\Pi^x_y\text{-}\mathsf{CA}_0|`$ となる上界を求める。
 
 ## 答
 
@@ -16,7 +17,13 @@ $`k = 0`$ である。
 
 ここで $`o(s)`$ は 1-Y の標準列 $`s`$ の順序数、$`|\text{1-Y}|`$ は標準列全体の辞書式順序の順序型である。
 
-$`k \ge 1`$ は未解決である。予想は $`|\text{1-Y}| \lt  |\Pi^2_1\text{-}\mathsf{CA}_0|`$ である。
+上界は $`x = 2`$, $`y = 1`$ である (証明の概略、未検査)。
+
+```math
+|\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
+```
+
+よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [UPPER.md](UPPER.md) の 6 節にある。
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、すべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
 
 ## 方法
@@ -26,7 +33,13 @@ $`k \ge 1`$ は未解決である。予想は $`|\text{1-Y}| \lt  |\Pi^2_1\text{
 3. その道の上の行列はすべて、Phyrion の符号化 $`D`$ の像で、one-layer の 1-Y 数列に対応する。one-layer の数列では 1-Y の展開は 0-Y の展開に一致する。Phyrion は Lean で $`D(E^0_N(s)) = D(s)[N]`$ を証明している。よって $`\mathrm{seed}(h+1)`$ の下の BMS の降下は、1-Y の $`(1,2,4,\ldots,2^{h+1}) = (1,3)[h+1]`$ の下の降下に移る。降下の長さについての帰納法で $`\mathrm{rowLimit}(h) \le o((1,2,4,\ldots,2^{h+1}))`$ を得る。
 4. $`\Pi^2_0\text{-}\mathsf{CA}_0`$ は $`\mathcal L_2`$ の文について $`Z_2`$ の保存拡大である (定義可能なクラスでモデルを拡張する)。
 
-詳しい定義と証明は [PROOF.md](PROOF.md) にある。
+上界は次の手順による。
+
+1. Phyrion は ZFC で 1-Y の整礎性を証明した (紙の証明)。強さを使うのは、$`L_{\omega_1}`$ 上の真理述語の塔とその上の Skolem 閉包から、可算順序数の列 $`\alpha_0 \lt \alpha_1 \lt \cdots`$ を作る段だけである。後半はその列の符号だけを読む。
+2. 本稿は、この列の存在を表す $`\Sigma^1_2`$ 文 $`\mathsf S`$ をとり、$`\mathsf{ATR}_0 + \mathsf S`$ が 1-Y の整礎性を証明することを概略で示す。
+3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の真理述語の超限反復) を証明し、$`\kappa = \omega_1^L`$ とおいて $`\lt_L`$ で選択公理を置き換えると $`\mathsf S`$ を証明する。
+
+下界の詳しい定義と証明は [PROOF.md](PROOF.md)、上界の概略は [UPPER.md](UPPER.md) にある。
 
 ## 何が証明済みか
 
@@ -35,7 +48,7 @@ $`k \ge 1`$ は未解決である。予想は $`|\text{1-Y}| \lt  |\Pi^2_1\text{
 | $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy と Goucher の Lean 証明 |
 | 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
 | one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
-| $`k \ge 1`$ | 未解決 |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 (UPPER.md)。どちらも未検査 |
 
 ## 計算機検査
 
@@ -60,7 +73,9 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 
 ## ファイル
 
-- `PROOF.md`: 定義、定理、証明、検査の範囲
+- `PROOF.md`: 下界の定義、定理、証明、検査の範囲
+- `UPPER.md`: 上界の証明の概略
+- `map.html`: PrSS から WBM までの定義日と強さの図 (ブラウザで開く)
 - `tools/bms.js`: BM4 (Goucher の参照定義に合わせた実装)
 - `tools/oney.js`: 1-Y 数列 (Phyrion の定義の独立実装)
 - `tools/zeroy.js`: 0-Y の符号化 $`D`$ と復号 $`F`$
@@ -73,6 +88,7 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 - hzyhhzy, *proof-theoretic-ordinal-results*: <https://github.com/hzyhhzy/proof-theoretic-ordinal-results>
 - A. P. Goucher, *z2_eq_bm4*: <https://github.com/apgoucher/z2_eq_bm4>
 - Phyrion, *1Y-Well-Ordering-Lean* (1-Y の定義・整列性の Lean 証明・0-Y と BMS の同型): <https://github.com/Phyrion1343/1Y-Well-Ordering-Lean>
+- Phyrion, 1-Y の整礎性の ZFC での証明: <https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md>
 - koteitan, *1y-wo-por* (1-Y の山の定義の解説): <https://github.com/koteitan/1y-wo-por>
 - R. Hunter: <https://arxiv.org/abs/2307.04606>
 - MathOverflow 518288: <https://mathoverflow.net/q/518288>

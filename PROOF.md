@@ -11,9 +11,10 @@ $`q_m = (1,2,4,\ldots,2^m)`$ と書く。$`o(s)`$ は 1-Y 数列 $`s`$ の順序
 
 - **定理 A.** 各 $`h \ge 1`$ について $`\mathrm{rowLimit}(h) \le o(q_{h+1})`$。
 - **系.** 各 $`n`$ について $`|\Pi^1_n\text{-}\mathsf{CA}_0| \le o(q_{n+2}) \lt  o((1,3))`$。また $`|Z_2| \le o((1,3)) \lt  |\text{1-Y}|`$。
+- 利用者からの情報では、等号 $`o((1,3)) = |Z_2|`$ も証明されている。本稿はこの等号を使わない。
 - **定理 B.** $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|`$。
 - **答.** $`k = 0`$ で $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ が成り立つ。実際は $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt  |\text{1-Y}|`$ である。
-- $`k \ge 1`$ は未解決である。予想は $`|\text{1-Y}| \lt  |\Pi^2_1\text{-}\mathsf{CA}_0|`$ である (5 節)。
+- **上界 (概略).** $`|\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$。証明の概略は [UPPER.md](UPPER.md) にある。これが正しければ、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけである (5 節)。
 
 各主張の根拠は次のとおりである。
 
@@ -28,6 +29,7 @@ $`q_m = (1,2,4,\ldots,2^m)`$ と書く。$`o(s)`$ は 1-Y 数列 $`s`$ の順序
 | 補題 3.6 (種の等式)、補題 3.7 (移送) | 本稿の紙の証明 + 計算機検査 |
 | 定理 A と系の組み立て | 本稿の紙の証明 |
 | 定理 B | 本稿の紙の証明 (標準的なモデル論の議論) |
+| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | Phyrion の ZFC 証明 (紙) + 本稿の概略 ([UPPER.md](UPPER.md))。どちらも未検査 |
 
 本稿の部分は Lean で形式化していない。計算機検査の範囲は 6 節にある。
 
@@ -342,18 +344,25 @@ $`Z_2 \nvdash \theta`$ なら、$`Z_2 + \lnot\theta`$ のモデルをこのよ�
 
 ## 5. $`k \ge 1`$ について
 
-$`|\Pi^2_1\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ かどうかは本稿では決められない。
+[UPPER.md](UPPER.md) は次の上界の証明の概略を与える。
 
-- 本稿の方法は BMS を経由するので、$`|Z_2|`$ (BMS 全体の順序数) を超える下界を与えない。
-- $`\Pi^2_1\text{-}\mathsf{CA}_0`$ に対する順序数解析や順序数表記は知られていない。そのため、1-Y に何かを埋め込んで $`k = 1`$ を示す道具が今はない。
+```math
+|\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| .
+```
 
-**予想.** $`|\text{1-Y}| \lt  |\Pi^2_1\text{-}\mathsf{CA}_0|`$。
+$`k \ge 1`$ なら $`\Pi^2_k\text{-}\mathsf{CA}_0`$ は $`\Pi^2_1\text{-}\mathsf{CA}_0`$ を含むので、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \ge |\Pi^2_1\text{-}\mathsf{CA}_0| \gt |\text{1-Y}|`$ である。よって、この概略が正しければ、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たす $`k`$ は $`0`$ だけである。
 
-以下は根拠であって証明ではない。
+概略は二つの部分に依存し、どちらも検査していない (UPPER.md 6 節)。
 
-1. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は $`\Pi^2_1`$ の型 1 内包公理を含む。そのため $`Z_2`$ の真理クラスの存在を導き、$`Z_2`$ の $`\omega`$-モデルの存在を経て $`Z_2`$ の証明する整列性の正しさを導くと考えられる。これは $`\mathsf{ACA}_0`$ に対する $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の位置 ($`\varepsilon_0`$ に対する $`\psi_0(\Omega_\omega)`$) に当たり、$`|Z_2|`$ からの大きな飛躍である。
-2. Phyrion の論文 10 節は、1-Y の整礎性の集合論的証明が $`\kappa = \omega_1^V`$ までの構成可能階層 $`\langle L_a : a \le \kappa \rangle`$ と、各 $`L_a`$ 上の真理述語の塔だけを使うと述べる。この議論が $`\mathsf{KP}\omega`$ に「非可算順序数が存在する」を加えた程度の理論 $`T`$ で行えるなら、$`|\text{1-Y}| \lt  |T|`$ である。そのような $`T`$ は、一つ下の型での $`\mathsf{KP}\omega`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の関係 ($`\psi_0(\varepsilon_{\Omega+1}) \lt  \psi_0(\Omega_\omega)`$) と同じく、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ よりずっと弱いと予想される。
-3. 1-Y の行の番号は $`\omega\cdot \lambda + r`$ ($`\lambda`$ は層) の形をとり、すべて $`\omega^2`$ 未満である。BMS では行の数が $`\omega`$ に達したところで $`|Z_2|`$ になる。$`\omega^2`$ 未満の行は、$`Z_2`$ の上の反復 (真理クラスの有限回の積み重ねとそれを $`\omega`$ 回まとめたもの) に当たると見るのが自然である。一つ下の型ではこの種の反復は $`\mathsf{ACA}_0^+`$ 程度にとどまり、$`\Pi^1_1\text{-}\mathsf{CA}_0`$ に届かない。
+- Phyrion の ZFC 証明。これは紙の証明である。
+- それを $`\Pi^2_1\text{-}\mathsf{CA}_0`$ に移す本稿の議論。
+
+下界 $`|Z_2|`$ と上界 $`|\Pi^2_1\text{-}\mathsf{CA}_0|`$ の間は広い。以下は 1-Y の実際の強さについての見込みであって、証明ではない。
+
+1. 本稿の下界の方法は BMS を経由するので、$`|Z_2|`$ (BMS 全体の順序数) を超える下界を与えない。
+2. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は $`Z_2`$ の真理クラスの存在を導く。これは $`\mathsf{ACA}_0`$ に対する $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の位置 ($`\varepsilon_0`$ に対する $`\psi_0(\Omega_\omega)`$) に当たり、$`|Z_2|`$ からの大きな飛躍である。
+3. 上界の証明で強さを使うのは、$`L_{\omega_1}`$ 上の長さ $`(\omega_1+1)\cdot\omega`$ の真理述語の塔と、その上の Skolem 閉包だけである (UPPER.md 1 節の観察)。Phyrion の論文 10 節も、整礎性の集合論的証明が構成可能階層と真理述語の塔だけを使うと述べる。この議論が $`\mathsf{KP}\omega`$ に「非可算順序数が存在する」を加えた程度の理論 $`T`$ で行えるなら、$`|\text{1-Y}| \lt |T|`$ である。そのような $`T`$ は、一つ下の型での $`\mathsf{KP}\omega`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の関係 ($`\psi_0(\varepsilon_{\Omega+1}) \lt \psi_0(\Omega_\omega)`$) と同じく、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ よりずっと弱いと見込まれる。
+4. 1-Y の行の番号は $`\omega\cdot \lambda + r`$ ($`\lambda`$ は層) の形をとり、すべて $`\omega^2`$ 未満である。BMS では行の数が $`\omega`$ に達したところで $`|Z_2|`$ になる。$`\omega^2`$ 未満の行は、$`Z_2`$ の上の反復 (真理クラスの有限回の積み重ねとそれを $`\omega`$ 回まとめたもの) に当たると見るのが自然である。一つ下の型ではこの種の反復は $`\mathsf{ACA}_0^+`$ 程度にとどまり、$`\Pi^1_1\text{-}\mathsf{CA}_0`$ に届かない。
 
 利用者が $`\Pi^1_k`$ のつもりで書いた場合は、系からすべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
 
@@ -393,6 +402,7 @@ $`h = 4`$ で列数の上限 10 の実行は 50 分の制限で打ち切った�
 1. hzyhhzy, *proof-theoretic-ordinal-results* (bms-bounds). <https://github.com/hzyhhzy/proof-theoretic-ordinal-results>
 2. A. P. Goucher, *z2_eq_bm4*. <https://github.com/apgoucher/z2_eq_bm4> (rev fd800eccc0d345f9d23dddbe86781d92c0de86b0)
 3. Phyrion, *1Y-Well-Ordering-Lean* (論文 PDF、0Y-BMS-equivalence-proof.md、`y1/engine.js`). <https://github.com/Phyrion1343/1Y-Well-Ordering-Lean>
+   ZFC での整礎性の証明: <https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md>
 4. koteitan, *1y-wo-por*, study/05-1y-mountain.md. <https://github.com/koteitan/1y-wo-por>
 5. R. Hunter, BMS の整礎性. <https://arxiv.org/abs/2307.04606>
 6. MathOverflow 518288. <https://mathoverflow.net/q/518288>

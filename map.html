@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>順序数表記の地図: 定義日と強さ</title>
+<script>
+  // Restore the theme before first paint. Default is dark.
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('ordinal-map-ui') || '{}');
+      if (s.dark === false) document.documentElement.classList.remove('dark');
+    } catch (e) { /* keep default */ }
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11, 11, 11, 0.10);
+    --s1: #257de0;
+    --s2: #f47230;
+    --link: #1b64be;
+  }
+  html.dark {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --s1: #338ced;
+    --s2: #e76624;
+    --link: #84b9f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 48px; }
+  h1 { font-size: 1.35rem; margin: 8px 56px 4px 0; }
+  .subtitle { color: var(--ink2); margin: 0 0 12px; font-size: 0.92rem; }
+  a { color: var(--link); }
+
+  /* hamburger menu */
+  .menu { position: fixed; top: 12px; right: 16px; z-index: 20; }
+  .menu > button {
+    width: 40px; height: 40px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 20px; cursor: pointer;
+  }
+  .menu-panel {
+    display: none; position: absolute; right: 0; top: 46px; min-width: 190px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+  .menu.open .menu-panel { display: block; }
+  .menu-panel label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 12px 4px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.85rem; color: var(--ink2); margin: 0 4px 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend svg { overflow: visible; }
+  #chart { width: 100%; height: auto; display: block; }
+  #chart text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mark { cursor: pointer; outline: none; }
+  .mark:focus-visible .focus-ring { stroke: var(--ink); stroke-width: 2; }
+
+  #tooltip {
+    position: fixed; z-index: 30; pointer-events: none; display: none;
+    max-width: 360px; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); font-size: 0.85rem;
+  }
+  #tooltip .tt-name { color: var(--ink2); font-size: 0.8rem; }
+  #tooltip .tt-value { font-weight: 700; font-size: 0.95rem; margin: 2px 0 4px; }
+  #tooltip .tt-row { color: var(--ink2); }
+  #tooltip .tt-key { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+
+  .notes { font-size: 0.9rem; }
+  .notes h2 { font-size: 1.05rem; margin: 20px 0 6px; }
+  .notes ul { margin: 4px 0; padding-left: 1.3em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin-top: 8px; }
+  th, td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--ink2); font-weight: 600; }
+  td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.theory td { background: color-mix(in srgb, var(--grid) 45%, transparent); color: var(--ink2); padding-top: 4px; padding-bottom: 4px; }
+  tr.theory td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .bound + .bound { margin-top: 6px; }
+  .bound-v { font-weight: 600; white-space: nowrap; }
+  td.note { min-width: 9em; max-width: 12em; }
+  .who, .nowrap { white-space: nowrap; }
+  .bound-b { color: var(--ink2); font-size: 0.8rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="menu" id="menu">
+  <button type="button" id="menu-button" aria-label="メニュー" aria-expanded="false">☰</button>
+  <div class="menu-panel" id="menu-panel">
+    <label><input type="checkbox" id="opt-dark"> ダークモード</label>
+    <label><input type="checkbox" id="opt-table"> 表を表示</label>
+  </div>
+</div>
+
+<main>
+  <h1>順序数表記の地図: 定義日と強さ</h1>
+  <p class="subtitle">横軸は定義の日付、縦軸は |Π<sup>i</sup><sub>j</sub>-CA<sub>0</sub>| の段のどこに当たるか。印にカーソルを置くと根拠が出る。</p>
+
+  <div class="card">
+    <div class="legend" id="legend"></div>
+    <svg id="chart" viewBox="0 0 1000 640" role="img" aria-labelledby="chart-title">
+      <title id="chart-title">順序数表記の定義日と強さの散布図</title>
+    </svg>
+  </div>
+
+  <div id="table-wrap" class="notes">
+    <h2>表</h2>
+    <p class="subtitle">弱いものから強いものの順に並べた。灰色の行は比較に使う理論である。✅ は下限と上限が一致して値が決まっているものである。</p>
+    <table id="table">
+      <thead><tr><th>体系</th><th>定義</th><th>停止性証明</th><th>下限</th><th>上限</th><th>備考</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="notes">
+    <h2>読み方</h2>
+    <ul>
+      <li>縦軸は順序だけを表す。Π<sup>i</sup><sub>j</sub>-CA<sub>0</sub> を高さ (i−1) + 1 − 2<sup>−j</sup> に置いた。順序数の大きさには比例しない。</li>
+      <li>Π<sup>i</sup><sub>0</sub>-CA<sub>0</sub> は Z<sub>i</sub> と同じ順序数を持つ (i = 2 は <a href="PROOF.md">PROOF.md</a> の定理 B。i ≥ 3 も同じ議論)。Π<sup>1</sup><sub>0</sub>-CA<sub>0</sub> は ACA<sub>0</sub> である。</li>
+      <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値、帯は証明されている範囲である。帯の端の線は証明された境界で、線のない下端は下界の証明がないことを表す。帯の上端には、証明された上界のうち軸の上に置けるものを使った。</li>
+      <li>Z<sub>ω</sub> より上に ZFC と Lean の理論の目盛りを置いた。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (<a href="https://github.com/digama0/lean-type-theory" target="_blank" rel="noopener">Carneiro</a>)。Lean で整礎性を証明した体系の順序数は、Lean の理論の順序数より小さい。</li>
+      <li>横軸は定義の日付である。</li>
+    </ul>
+    <h2>範囲について</h2>
+    <ul>
+      <li><b>1-Y</b>: 下界 |Z<sub>2</sub>| ≤ o((1,3)) &lt; |1-Y| は <a href="PROOF.md">PROOF.md</a> で証明した (o((1,3)) = |Z<sub>2</sub>| は既知)。上界 |1-Y| &lt; |ZFC| は Phyrion1343 の ZFC での証明 (紙の証明) による。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張している。これはより強い上界だが、軸の上の位置が分からないので図には描いていない。|1-Y| &lt; |Π<sup>2</sup><sub>1</sub>-CA<sub>0</sub>| は Claude が書いた未検証の概略 (<a href="UPPER.md">UPPER.md</a>) で、図には描いていない。</li>
+      <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
+      <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>
+    </ul>
+  </div>
+
+</main>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+'use strict';
+
+// ---------- UI state (dark default, persisted) ----------
+const KEY = 'ordinal-map-ui';
+const state = Object.assign({ dark: true, table: true }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+function save(patch) { Object.assign(state, patch); localStorage.setItem(KEY, JSON.stringify(state)); }
+function applyState() {
+  document.documentElement.classList.toggle('dark', state.dark);
+  document.getElementById('opt-dark').checked = state.dark;
+  document.getElementById('opt-table').checked = state.table;
+  document.getElementById('table-wrap').classList.toggle('hidden', !state.table);
+}
+const menu = document.getElementById('menu');
+const menuButton = document.getElementById('menu-button');
+menuButton.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target)) { menu.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }
+});
+document.getElementById('opt-dark').addEventListener('change', (e) => { save({ dark: e.target.checked }); applyState(); });
+document.getElementById('opt-table').addEventListener('change', (e) => { save({ table: e.target.checked }); applyState(); });
+applyState();
+
+// ---------- vertical scale: position on the Pi^i_j ladder ----------
+const Y = (i, j) => (i - 1) + (1 - Math.pow(2, -j));
+const ZW = 3.1;                       // Z_omega, drawn above an axis break
+const BREAK = 2.85;
+const BREAK2 = 3.25;                  // second break, between Z_omega and set theories
+const ZFCV = 3.4;                     // |ZFC|
+const LEANV = 3.55;                   // |Lean's type theory| (interpretable in ZFC + countably many inaccessibles)
+
+const TICKS = [
+  { v: Y(1, 0), t: 'Π¹₀-CA₀ = ACA₀', row: '|ACA₀| = |Π¹₀-CA₀|', major: true },
+  { v: Y(1, 1), t: 'Π¹₁-CA₀' },
+  { v: Y(1, 2), t: 'Π¹₂-CA₀' },
+  { v: Y(1, 3), t: 'Π¹₃-CA₀' },
+  { v: Y(2, 0), t: 'Π²₀-CA₀ (= Z₂)', row: '|Z₂| = |Π²₀-CA₀|', major: true },
+  { v: Y(2, 1), t: 'Π²₁-CA₀' },
+  { v: Y(2, 2), t: 'Π²₂-CA₀' },
+  { v: Y(3, 0), t: 'Π³₀-CA₀ (= Z₃)', row: '|Z₃| = |Π³₀-CA₀|', major: true },
+  { v: Y(3, 1), t: 'Π³₁-CA₀' },
+  { v: ZW, t: 'Z_{ω}', major: true },
+  { v: ZFCV, t: 'ZFC', major: true },
+  { v: LEANV, t: 'Lean の理論', major: true },
+];
+
+// ---------- data ----------
+const WIKI = 'https://googology.fandom.com/ja/wiki/';
+const HZY = 'https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/main/';
+const SRC = {
+  hzyPto: 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results',
+  goucher: 'https://github.com/apgoucher/z2_eq_bm4',
+  prssPost: 'http://web.archive.org/web/20190808120412/https://wc2014.5ch.net/test/read.cgi/math/1384444271/109',
+  pbotPss: WIKI + 'ユーザーブログ:P進大好きbot/ペア数列の停止性',
+  pssDef: 'https://googology.fandom.com/ja/f/p/2734658559148319937#19',
+  mizudoraPrss: WIKI + 'ユーザーブログ:みずどら/原始数列の停止性証明',
+  bm4Def: WIKI + 'ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603',
+  dhPaper: WIKI + 'ユーザーブログ:DeltaEta22223/BM4の停止性証明',
+  dhLean: 'https://github.com/koteitan/dh-bms-wf-formal',
+  yBlog: WIKI + 'ユーザーブログ:ゆきと/Y数列',
+  proof: 'PROOF.md',
+  upper: 'UPPER.md',
+  kp4: HZY + 'proofs/paper/well-ordering.md',
+  phyrion1y: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean',
+  phyrionZfc: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md',
+  phyrionWY: 'https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean',
+  oyDone: 'https://twitter.com/Y_Y_Googology/status/1433046241881911309',
+  oyProg: 'https://naruyoko.github.io/StudyAndExpandSequence/',
+  oyProof: 'https://github.com/koteitan/wy-wo-por',
+  hzyReadme: HZY + 'README.md',
+  carneiro: 'https://github.com/digama0/lean-type-theory',
+  cmp: HZY + 'research/order-comparisons/README.md',
+  wbmDef: HZY + 'notations/WBM/definition.md',
+  wbmLean: HZY + 'lean/WBM/README.md',
+  wbmLower: HZY + 'proofs/paper/wbm/lower.md',
+  wbmUpper: HZY + 'proofs/paper/wbm/upper.md',
+};
+const L = (t, u) => ({ t, u: SRC[u] });
+
+// kind: 'lean' = value proved in Lean, 'paper' = value from a paper proof, 'range' = conjectured interval
+// def: author and date of the definition (date / dateText are the x position and its label)
+// term: termination proofs (empty = none); lower / upper: bounds, each with its basis b (text and links)
+const DH = [
+  { by: 'DH', date: '2026-09-04', u: SRC.dhPaper, note: '巨大数研究 Wiki で発表 (紙の証明)' },
+  { by: 'koteitan', date: '2026-09-05', u: SRC.dhLean, note: 'DH の証明の Lean 形式化' },
+];
+const SYSTEMS = [
+  {
+    id: 'prss', name: 'PrSS (原始数列)', short: 'PrSS', date: '2014-08-14', dateText: '2014-08-14',
+    def: { by: 'Bashicu', u: SRC.prssPost, note: '巨大数探索スレッド10 No.109' },
+    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: ['ペア数列の停止性の証明に含まれる (2 行目がすべて 0 のペア数列が原始数列)。この包含は ', L('みずどら (2024-07-29)', 'mizudoraPrss'), ' の記事にも書かれている'] }],
+    kind: 'paper', v: Y(1, 0), value: '|Π¹₀-CA₀|',
+    lower: [{ v: '|Π¹₀-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
+    upper: [{ v: '|Π¹₀-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
+    note: '1 行の BM4',
+  },
+  {
+    id: 'pss', name: 'PSS (ペア数列)', short: 'PSS', date: '2016-05-18', dateText: '2016-05-18',
+    def: { by: 'Bashicu', u: SRC.pssDef, note: '掲示板「バシク行列に関する問題」の投稿 #19 (2016-05-17 に投稿、2016-05-18 に編集された版)' },
+    term: [{ by: 'P進大好きbot', date: '2018-11-11', u: SRC.pbotPss, note: '巨大数研究 Wiki のユーザーブログ (紙の証明)' }],
+    kind: 'paper', v: Y(1, 1), value: '|Π¹₁-CA₀|',
+    lower: [{ v: '|Π¹₁-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
+    upper: [{ v: '|Π¹₁-CA₀|', b: [L('P進大好きbot (2018-11-11)', 'pbotPss'), '、Buchholz の ψ への変換写像、紙の証明'] }],
+    note: '2 行の BM2',
+  },
+  {
+    id: 'tss', name: 'TSS (トリオ数列)', short: 'TSS', date: '2018-09-01', dateText: '2018-09-01',
+    def: { by: 'Bashicu', u: SRC.bm4Def, note: '3 行の BM4。ブログ記事「BASIC言語による巨大数のまとめ」で BM4 に修正された日' },
+    term: DH,
+    kind: 'lean', v: Y(1, 2), value: '|Π¹₂-CA₀|',
+    lower: [{ v: '|Π¹₂-CA₀|', b: [L('Lean (hzyhhzy)', 'hzyPto')] }],
+    upper: [{ v: '|Π¹₂-CA₀|', b: [L('Lean (hzyhhzy)', 'hzyPto')] }],
+    note: '3 行の BM4',
+  },
+  {
+    id: 'bms', name: 'BM4 (バシク行列)', short: 'BM4', date: '2018-09-01', dateText: '2018-09-01',
+    def: { by: 'Bashicu', u: SRC.bm4Def, note: 'ブログ記事「BASIC言語による巨大数のまとめ」で現行版 BM4 に修正' },
+    term: DH,
+    kind: 'lean', v: Y(2, 0), value: '|Z₂|',
+    lower: [{ v: '|Z₂|', b: [L('Lean (Goucher)', 'goucher')] }],
+    upper: [{ v: '|Z₂|', b: [L('Lean (Goucher)', 'goucher')] }],
+    note: '',
+  },
+  {
+    id: 'oney', name: '1-Y (Y数列)', short: '1-Y', date: '2020-07-22', dateText: '2020-07-22',
+    def: { by: 'ゆきと', u: SRC.yBlog, note: '巨大数研究 Wiki のユーザーブログ「Y数列」' },
+    term: [{ by: 'Phyrion1343', date: '2026-09-10', u: SRC.phyrion1y, note: 'Lean' }],
+    kind: 'range', lo: Y(2, 0), hi: ZFCV, sortV: Y(2, 0), rank: 1, labelV: 2.25, labelSide: 'left',
+    sub: '|Z₂| より上、|ZFC| より下',
+    value: '|Z₂| < |1-Y| < |ZFC| (証明されている範囲)',
+    lower: [{ v: '> |Z₂|', b: ['|Z₂| ≤ o((1,3)) < |1-Y|。', L('PROOF.md', 'proof'), ' (紙の証明 + 計算機検査)。o((1,3)) = |Z₂| は既知'] }],
+    upper: [
+      { v: '< |KPω + 非可算順序数|', b: [L('hzyhhzy の 4 体系の論文', 'kp4'), ' の主張'] },
+      { v: '< |ZFC|', b: [L('Phyrion1343 の ZFC での証明', 'phyrionZfc'), ' (紙の証明)'] },
+      { v: '< |Π²₁-CA₀|', b: [L('UPPER.md', 'upper'), ' (Claude の未検証の概略)'] },
+    ],
+    note: '',
+  },
+  {
+    id: 'oy', name: 'ω-Y (公式)', short: 'ω-Y (公式)', date: '2021-09-01', dateText: '2021-09-01',
+    def: { by: 'ゆきと', u: SRC.oyDone, note: ['完成を宣言し、', L('Naruyoko のプログラム', 'oyProg'), ' の expand を定義とした (発表は 2021-07-17)'] },
+    term: [{ by: 'koteitan', date: '2026-09-26', u: SRC.oyProof, note: 'Lean、仮定なし (v0.1.38)' }],
+    kind: 'range', lo: null, hi: LEANV, sortV: Y(2, 0), rank: 3, labelV: 2.25, labelSide: 'right',
+    sub: '下界の証明なし、Lean の理論より下',
+    value: '|ω-Y| < |Lean の理論| (証明されている範囲。下界の証明なし)',
+    lower: [{ v: '未確認', b: ['公開された資料では見つからなかった'] }],
+    upper: [{ v: '< |Lean の理論|', b: [L('koteitan の Lean 証明', 'oyProof'), '。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (', L('Carneiro', 'carneiro'), ')。', L('hzyhhzy', 'hzyReadme'), ' も ω-Y との比較は未解決と書く'] }],
+    note: 'weak-magma ω-Y とは別の体系で、それより大きい',
+  },
+  {
+    id: 'wy', name: 'weak-magma ω-Y', short: 'weak-magma ω-Y', date: '2026-09-14', dateText: '2026-09-14',
+    def: { by: 'Phyrion1343 が公開', u: SRC.phyrionWY, note: 'Lean リポジトリで展開規則を公開。README は規則を「supplied」とし、規則の作者を書いていない' },
+    term: [{ by: 'Phyrion1343', date: '2026-09-14', u: SRC.phyrionWY, note: 'Lean' }],
+    kind: 'range', lo: null, hi: ZFCV, sortV: Y(2, 0), rank: 2, labelV: 1.25, labelSide: 'left',
+    sub: '下界の証明なし、|ZFC| より下',
+    value: '|wY| < |ZFC| (証明されている範囲。下界の証明なし)',
+    lower: [{ v: '未確認', b: ['公開された資料では見つからなかった'] }],
+    upper: [
+      { v: '≤ |RWD| < |KPω + 非可算順序数|', b: [L('wY ≤ RWD', 'cmp'), ' は hzyhhzy の比較 (紙の証明)。', L('RWD の整礎性', 'kp4'), ' は KPω + 非可算順序数 (論文の主張)'] },
+      { v: '< |ZFC|', b: ['ZFC の中で KPω + 非可算順序数 のモデルが作れる'] },
+    ],
+    note: '',
+  },
+  {
+    id: 'wbm', name: 'WBM (Wired Bashicu Matrices)', short: 'WBM', date: '2026-12-13', dateText: '2026-12-13',
+    def: { by: 'hzyhhzy', u: SRC.wbmDef, note: 'column-ordinal-notations-hzy の定義ファイル' },
+    term: [{ by: 'hzyhhzy', date: '2026-12-13', u: SRC.wbmLean, note: 'Lean' }],
+    kind: 'paper', v: ZW, value: '|Z_{ω}|', labelGap: 34, // keep the label clear of the weak-magma ω-Y band
+    lower: [{ v: '|Z_{ω}|', b: [L('hzyhhzy の下界の論文', 'wbmLower'), ' (紙の証明)'] }],
+    upper: [{ v: '|Z_{ω}|', b: [L('hzyhhzy の上界の論文', 'wbmUpper'), ' (紙の証明)'] }],
+    note: '',
+  },
+];
+
+// text with links: a list of strings and { t, u }
+function appendSegs(parent, segs) {
+  for (const seg of segs) {
+    if (typeof seg === 'string') { parent.appendChild(document.createTextNode(seg)); continue; }
+    const a = document.createElement('a'); a.href = seg.u; a.textContent = seg.t;
+    if (/^https?:/.test(seg.u)) { a.target = '_blank'; a.rel = 'noopener'; }
+    parent.appendChild(a);
+  }
+}
+const segsText = (segs) => segs.map((x) => (typeof x === 'string' ? x : x.t)).join('');
+const toSegs = (x) => (Array.isArray(x) ? x : [x]);
+// the lower and upper bounds coincide: the value is determined
+const exact = (s) => s.lower.length === 1 && s.upper.length === 1 && s.lower[0].v === s.upper[0].v && s.lower[0].v.startsWith('|');
+
+// ---------- drawing ----------
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('chart');
+const W = 1000, H = 640;
+const M = { left: 150, right: 30, top: 24, bottom: 46 };
+const X0 = Date.UTC(2014, 0, 1), X1 = Date.UTC(2027, 6, 1);
+const V0 = -0.12, V1 = 3.65;
+const px = (iso) => { const [y, m, d] = iso.split('-').map(Number); return M.left + (Date.UTC(y, m - 1, d) - X0) / (X1 - X0) * (W - M.left - M.right); };
+const py = (v) => M.top + (V1 - v) / (V1 - V0) * (H - M.top - M.bottom);
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(e);
+  return e;
+}
+// Text with "_{...}" rendered as a lowered, smaller run.
+function richText(textEl, str) {
+  const parts = str.split(/_\{([^}]*)\}/);
+  parts.forEach((p, i) => {
+    if (!p) return;
+    const t = document.createElementNS(NS, 'tspan');
+    if (i % 2 === 1) { t.setAttribute('dy', '0.3em'); t.setAttribute('font-size', '0.75em'); }
+    else if (i > 0) t.setAttribute('dy', '-0.3em');
+    t.textContent = p;
+    textEl.appendChild(t);
+  });
+}
+function htmlRich(parent, str) {
+  const parts = str.split(/_\{([^}]*)\}/);
+  parts.forEach((p, i) => {
+    if (!p) return;
+    if (i % 2 === 1) { const s = document.createElement('sub'); s.textContent = p; parent.appendChild(s); }
+    else parent.appendChild(document.createTextNode(p));
+  });
+}
+
+// grid and y axis
+const gGrid = el('g', {});
+for (const t of TICKS) {
+  el('line', { x1: M.left, x2: W - M.right, y1: py(t.v), y2: py(t.v), stroke: 'var(--grid)', 'stroke-width': t.major ? 1.2 : 0.8 }, gGrid);
+  const tx = el('text', { x: M.left - 10, y: py(t.v) + 4, 'text-anchor': 'end', 'font-size': 12.5, fill: t.major ? 'var(--ink)' : 'var(--ink2)' }, gGrid);
+  richText(tx, t.t);
+}
+// axis line with breaks below Z_omega and below ZFC
+{
+  const segs = [[V0, BREAK - 0.06], [BREAK + 0.06, BREAK2 - 0.06], [BREAK2 + 0.06, V1]];
+  for (const [a, b] of segs) el('line', { x1: M.left, x2: M.left, y1: py(a), y2: py(b), stroke: 'var(--axis)', 'stroke-width': 1 });
+  for (const br of [BREAK, BREAK2]) {
+    for (const d of [-0.06, 0.06]) {
+      el('line', { x1: M.left - 6, x2: M.left + 6, y1: py(br + d) + 4, y2: py(br + d) - 4, stroke: 'var(--axis)', 'stroke-width': 1 });
+    }
+    el('text', { x: M.left - 10, y: py(br) + 4, 'text-anchor': 'end', 'font-size': 13, fill: 'var(--ink2)' }).textContent = '⋮';
+  }
+}
+
+// x axis (years)
+el('line', { x1: M.left, x2: W - M.right, y1: py(V0), y2: py(V0), stroke: 'var(--axis)', 'stroke-width': 1 });
+for (let y = 2014; y <= 2027; y++) {
+  const x = px(y + '-01-01');
+  el('line', { x1: x, x2: x, y1: py(V0), y2: py(V0) + 5, stroke: 'var(--axis)' });
+  el('text', { x: x, y: py(V0) + 20, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink2)', 'font-variant-numeric': 'tabular-nums' }).textContent = String(y);
+}
+el('text', { x: (M.left + W - M.right) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12.5, fill: 'var(--ink2)' }).textContent = '定義の日付';
+
+// tooltip
+const tip = document.getElementById('tooltip');
+function showTip(s, cx, cy) {
+  tip.replaceChildren();
+  const name = document.createElement('div'); name.className = 'tt-name'; name.textContent = s.name;
+  const val = document.createElement('div'); val.className = 'tt-value'; htmlRich(val, s.value);
+  const r1 = document.createElement('div'); r1.className = 'tt-row';
+  const key = document.createElement('span'); key.className = 'tt-key';
+  key.style.borderColor = s.kind === 'range' ? 'var(--s2)' : 'var(--s1)';
+  r1.appendChild(key); r1.appendChild(document.createTextNode('定義: ' + s.def.by + ', ' + s.dateText + ' (' + segsText(toSegs(s.def.note)) + ')'));
+  tip.append(name, val, r1);
+  const rt = document.createElement('div'); rt.className = 'tt-row';
+  rt.textContent = '停止性証明: ' + (s.term.length ? s.term.map((t) => t.by + ', ' + t.date + ' (' + segsText(toSegs(t.note)) + ')').join('; ') : 'なし');
+  tip.append(rt);
+  for (const [k, list] of [['下限', s.lower], ['上限', s.upper]]) {
+    for (const it of list) {
+      const r = document.createElement('div'); r.className = 'tt-row';
+      r.appendChild(document.createTextNode(k + ': '));
+      const v = document.createElement('b'); htmlRich(v, (exact(s) ? '✅ ' : '') + it.v); r.appendChild(v);
+      r.appendChild(document.createTextNode(' (' + segsText(it.b) + ')'));
+      tip.append(r);
+    }
+  }
+  if (s.note) { const r2 = document.createElement('div'); r2.className = 'tt-row'; r2.textContent = '備考: ' + s.note; tip.append(r2); }
+  tip.style.display = 'block';
+  const r = tip.getBoundingClientRect();
+  let x = cx + 14, y = cy + 14;
+  if (x + r.width > window.innerWidth - 8) x = cx - r.width - 14;
+  if (y + r.height > window.innerHeight - 8) y = cy - r.height - 14;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+function bindHover(g, s) {
+  g.setAttribute('tabindex', '0');
+  g.setAttribute('role', 'img');
+  g.setAttribute('aria-label', s.name + '、定義 ' + s.dateText + '、' + s.value.replace(/_\{([^}]*)\}/g, '_$1'));
+  g.addEventListener('pointermove', (e) => showTip(s, e.clientX, e.clientY));
+  g.addEventListener('pointerleave', hideTip);
+  g.addEventListener('focus', () => { const b = g.getBoundingClientRect(); showTip(s, b.right, b.top); });
+  g.addEventListener('blur', hideTip);
+}
+
+// label helper: name in ink, date in secondary ink
+function label(x, y, anchor, name, date) {
+  const t = el('text', { x: x, y: y, 'text-anchor': anchor, 'font-size': 13, fill: 'var(--ink)' });
+  richText(t, name);
+  if (date) {
+    const d = document.createElementNS(NS, 'tspan');
+    d.setAttribute('fill', 'var(--ink2)'); d.setAttribute('font-size', '11.5');
+    d.textContent = '  ' + date;
+    t.appendChild(d);
+  }
+  return t;
+}
+
+// ranges (conjectures)
+for (const s of SYSTEMS.filter((s) => s.kind === 'range')) {
+  // the band is the proven interval; with no proven lower bound it runs down to the x axis and has no bottom cap
+  const g = el('g', { class: 'mark' });
+  const hasLo = s.lo !== null;
+  const x = px(s.date), y0 = py(hasLo ? s.lo : V0), y1 = py(s.hi), w = 12;
+  el('rect', { x: x - 14, y: y1 - 10, width: 28, height: (y0 - y1) + 10, fill: 'transparent' }, g); // hit area
+  el('rect', { x: x - w / 2, y: y1, width: w, height: y0 - y1, rx: hasLo ? 4 : 0, fill: 'var(--s2)', 'fill-opacity': 0.3 }, g);
+  el('line', { x1: x - w / 2, x2: x - w / 2, y1: y1, y2: y0, stroke: 'var(--s2)', 'stroke-width': 1.5 }, g);
+  el('line', { x1: x + w / 2, x2: x + w / 2, y1: y1, y2: y0, stroke: 'var(--s2)', 'stroke-width': 1.5 }, g);
+  if (hasLo) el('line', { x1: x - w / 2 - 3, x2: x + w / 2 + 3, y1: y0, y2: y0, stroke: 'var(--s2)', 'stroke-width': 2.5 }, g);
+  el('line', { x1: x - w / 2 - 3, x2: x + w / 2 + 3, y1: y1, y2: y1, stroke: 'var(--s2)', 'stroke-width': 2.5 }, g);
+  el('rect', { class: 'focus-ring', x: x - 12, y: y1 - 6, width: 24, height: (y0 - y1) + 6, rx: 6, fill: 'none', stroke: 'none' }, g);
+  bindHover(g, s);
+  const right = s.labelSide === 'right';
+  const lx = right ? x + 16 : x - 16, ly = py(s.labelV) - 2, anchor = right ? 'start' : 'end';
+  label(lx, ly, anchor, s.short, s.dateText);
+  const sub = el('text', { x: lx, y: ly + 17, 'text-anchor': anchor, 'font-size': 11.5, fill: 'var(--ink2)' });
+  richText(sub, s.sub);
+}
+
+// points
+const LABEL_SIDE = { prss: 'right', pss: 'right', tss: 'right', bms: 'below', wbm: 'left' };
+for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
+  const g = el('g', { class: 'mark' });
+  const x = px(s.date), y = py(s.v);
+  const r = 6.5;
+  el('circle', { cx: x, cy: y, r: 13, fill: 'transparent' }, g); // hit area (>= 24px)
+  el('circle', { cx: x, cy: y, r: r + 2, fill: 'var(--surface)' }, g); // 2px surface ring
+  if (s.kind === 'paper') {
+    el('circle', { cx: x, cy: y, r: r - 1, fill: 'var(--surface)', stroke: 'var(--s1)', 'stroke-width': 2.5 }, g);
+  } else {
+    el('circle', { cx: x, cy: y, r: r, fill: 'var(--s1)' }, g);
+  }
+  el('circle', { class: 'focus-ring', cx: x, cy: y, r: r + 5, fill: 'none', stroke: 'none' }, g);
+  bindHover(g, s);
+  const side = LABEL_SIDE[s.id];
+  if (side === 'right') label(x + 12, y + 4.5, 'start', s.short, s.dateText);
+  else if (side === 'left') label(x - (s.labelGap || 12), y + 4.5, 'end', s.short, s.dateText);
+  else if (side === 'above') label(x + 10, y - 10, 'start', s.short, s.dateText);
+  else label(x + 8, y + 20, 'start', s.short, s.dateText);
+}
+
+// legend (mirrors the marks)
+{
+  const lg = document.getElementById('legend');
+  const items = [
+    { svg: '<circle cx="7" cy="7" r="6" fill="var(--s1)"/>', t: '値 (Lean で証明済み)' },
+    { svg: '<circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--s1)" stroke-width="2.5"/>', t: '値 (紙の証明)' },
+    { svg: '<rect x="1" y="0" width="12" height="14" fill="var(--s2)" fill-opacity="0.3"/><line x1="0" x2="14" y1="1" y2="1" stroke="var(--s2)" stroke-width="2.5"/>', t: '証明されている範囲 (線のない下端 = 下界の証明なし)' },
+  ];
+  for (const it of items) {
+    const span = document.createElement('span');
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('width', '14'); s.setAttribute('height', '14'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = it.svg; // static markup written here, not data
+    span.appendChild(s);
+    span.appendChild(document.createTextNode(it.t));
+    lg.appendChild(span);
+  }
+}
+
+// table view
+{
+  const tb = document.querySelector('#table tbody');
+  const sub = (text) => { const d = document.createElement('div'); d.className = 'bound-b'; d.textContent = text; return d; };
+  // rows in order of strength: a theory comes before the notations at the same height, a range after its lower end,
+  // and ranges with the same lower end in the order of rank
+  const rows = [
+    ...TICKS.map((t) => ({ key: t.v - 1e-6, theory: t })),
+    ...SYSTEMS.map((s) => ({ key: s.kind === 'range' ? s.sortV + s.rank * 1e-6 : s.v, sys: s })),
+  ].sort((a, b) => a.key - b.key || (a.sys && b.sys ? a.sys.date.localeCompare(b.sys.date) : 0));
+  for (const row of rows) {
+    if (row.theory) {
+      const tr = document.createElement('tr'); tr.className = 'theory';
+      const c = document.createElement('td'); htmlRich(c, row.theory.row || '|' + row.theory.t + '|');
+      const rest = document.createElement('td'); rest.colSpan = 5;
+      tr.append(c, rest); tb.appendChild(tr); continue;
+    }
+    const s = row.sys;
+    const tr = document.createElement('tr');
+    const c1 = document.createElement('td'); c1.textContent = s.name;
+    const c2 = document.createElement('td');
+    const dv = document.createElement('div'); dv.className = 'bound-v who';
+    appendSegs(dv, [{ t: s.def.by + ', ' + s.dateText, u: s.def.u }]);
+    const dn = sub(''); appendSegs(dn, toSegs(s.def.note));
+    c2.append(dv, dn);
+    const cT = document.createElement('td');
+    if (!s.term.length) cT.textContent = 'なし';
+    for (const t of s.term) {
+      const d = document.createElement('div'); d.className = 'bound';
+      const v = document.createElement('div'); v.className = 'bound-v who';
+      appendSegs(v, [{ t: t.by + ', ' + t.date, u: t.u }]);
+      const tn = sub(''); appendSegs(tn, toSegs(t.note));
+      d.append(v, tn); cT.appendChild(d);
+    }
+    const boundCell = (list) => {
+      const td = document.createElement('td');
+      for (const it of list) {
+        const d = document.createElement('div'); d.className = 'bound';
+        const v = document.createElement('div'); v.className = 'bound-v'; htmlRich(v, (exact(s) ? '✅ ' : '') + it.v);
+        const bb = document.createElement('div'); bb.className = 'bound-b'; appendSegs(bb, it.b);
+        d.append(v, bb); td.appendChild(d);
+      }
+      return td;
+    };
+    const c4 = document.createElement('td'); c4.className = 'note'; c4.textContent = s.note;
+    tr.append(c1, c2, cT, boundCell(s.lower), boundCell(s.upper), c4);
+    tb.appendChild(tr);
+  }
+}
+</script>
+</body>
+</html>
