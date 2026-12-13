@@ -39,7 +39,7 @@ $`k = 0`$ である。
 2. 本稿は、この列の存在を表す $`\Sigma^1_2`$ 文 $`\mathsf S`$ をとり、$`\mathsf{ATR}_0 + \mathsf S`$ が 1-Y の整礎性を証明することを概略で示す。
 3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の超限再帰) を証明し、それで作る上端の述語と、名前 (項の値) の最初の隙間を使うと、選択公理なしに $`\mathsf S`$ を証明する。
 
-下界の詳しい定義と証明は [lower.md](lower.md)、上界の概略は [upper.md](upper.md) にある。
+下界の詳しい定義と証明は [lower.md](lower.md)、上界の概略は [upper.md](upper.md) にある。$`\Pi^2_0\text{-}\mathsf{CA}_0`$ の定義は [pi20-ca0-definition.md](pi20-ca0-definition.md) にある。
 
 ## 何が証明済みか
 
