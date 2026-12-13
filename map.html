@@ -147,7 +147,7 @@
     </ul>
     <h2>範囲について</h2>
     <ul>
-      <li><b>1-Y</b>: 下界は描いていない。上界 |1-Y| &lt; |ZFC| は Phyrion1343 の ZFC での証明 (紙の証明) による。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張している。これはより強い上界だが、軸の上の位置が分からないので図には描いていない。</li>
+      <li><b>1-Y</b>: 下界は描いていない。上界 |1-Y| &lt; |Π<sup>2</sup><sub>1</sub>-CA<sub>0</sub>| は koteitan の Lean での証明 (<a href="https://github.com/koteitan/1y-bounds" target="_blank" rel="noopener">1y-bounds</a>、仮定なし) による。これは Phyrion1343 の ZFC での証明 (紙の証明) による上界 |1-Y| &lt; |ZFC| より強い。hzyhhzy のリポジトリの論文は KP<sub>ω</sub> + 「非可算順序数が存在する」で整礎性を示すと主張しているが、軸の上の位置が分からないので図には描いていない。</li>
       <li><b>weak-magma ω-Y</b>: 下界の証明は公開された資料に見つからなかった。上界は hzyhhzy の比較 wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという論文の主張による (どちらも紙の証明)。ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れるので、図では ZFC まで描いた。</li>
       <li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>
     </ul>
@@ -225,6 +225,7 @@ const SRC = {
   kp4: HZY + 'proofs/paper/well-ordering.md',
   phyrion1y: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean',
   phyrionZfc: 'https://github.com/Phyrion1343/1Y-Well-Ordering-Lean/blob/main/research/1y-zfc-well-ordering-proof.md',
+  oneyBounds: 'https://github.com/koteitan/1y-bounds',
   phyrionWY: 'https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean',
   oyDone: 'https://twitter.com/Y_Y_Googology/status/1433046241881911309',
   oyProg: 'https://naruyoko.github.io/StudyAndExpandSequence/',
@@ -287,11 +288,12 @@ const SYSTEMS = [
     id: 'oney', name: '1-Y (Y数列)', short: '1-Y', date: '2020-07-22', dateText: '2020-07-22',
     def: { by: 'ゆきと', u: SRC.yBlog, note: '巨大数研究 Wiki のユーザーブログ「Y数列」' },
     term: [{ by: 'Phyrion1343', date: '2026-09-10', u: SRC.phyrion1y, note: 'Lean' }],
-    kind: 'range', lo: null, hi: ZFCV, sortV: Y(2, 0), rank: 1, labelV: 2.25, labelSide: 'left',
-    sub: '下界は描いていない、|ZFC| より下',
-    value: '|1-Y| < |ZFC| (証明されている範囲。下界は描いていない)',
+    kind: 'range', lo: null, hi: Y(2, 1), sortV: Y(2, 0), rank: 1, labelV: 1.25, labelSide: 'left',
+    sub: '下界は描いていない、|Π²₁-CA₀| より下',
+    value: '|1-Y| < |Π²₁-CA₀| (証明されている範囲。下界は描いていない)',
     lower: [{ v: '未確認', b: ['描いていない'] }],
     upper: [
+      { v: '< |Π²₁-CA₀|', b: [L('koteitan の Lean 証明', 'oneyBounds'), ' (仮定なし)'] },
       { v: '< |KPω + 非可算順序数|', b: [L('hzyhhzy の 4 体系の論文', 'kp4'), ' の主張'] },
       { v: '< |ZFC|', b: [L('Phyrion1343 の ZFC での証明', 'phyrionZfc'), ' (紙の証明)'] },
     ],
