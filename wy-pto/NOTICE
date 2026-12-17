@@ -1,0 +1,20 @@
+wy-pto
+
+WyPto/Official/ and WyPto/Official.lean are copied from koteitan/wy-wo-por
+(https://github.com/koteitan/wy-wo-por, revision 6db72e0372aa5af7d639f96efed1d483bd70372e, Apache-2.0),
+OmegaY/Official/ and OmegaY/Official.lean.  The only change is the module names:
+imports of OmegaY.Official.* are renamed to WyPto.Official.*.  The namespaces are unchanged.
+
+WyPto/Vendor/RowShadow.lean is copied from the same revision of koteitan/wy-wo-por,
+OmegaY/Canonical/RowShadow.lean, which is adapted from Phyrion, omega-Y-Well-Ordering-Lean
+(https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean, revision
+33c16a8ce8f7e01bb3794881f3ff9109474beaed, Apache-2.0).  Its module name is renamed.
+
+WyPto/Total/Dynamics.lean is adapted from Phyrion1343/WO-PTO-Lean
+(https://github.com/Phyrion1343/WO-PTO-Lean, revision e198ad45ffc3c8cc697eee354471cd58da20998b,
+Apache-2.0), OmegaY/Expansion/LegalDynamics.lean, OmegaY/Expansion/GeneratedWellOrder.lean and
+OneYTruth/OmegaPTO/Native.lean.  The weak-magma expansion is replaced by the official expansion,
+and the comparison with the expansion rank (rho_eq_officialRank and after) is new.
+
+The project depends on Phyrion1343/WO-PTO-Lean (https://github.com/Phyrion1343/WO-PTO-Lean,
+Apache-2.0) through Lake.

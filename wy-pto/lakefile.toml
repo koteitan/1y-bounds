@@ -1,0 +1,23 @@
+name = "WyPto"
+version = "0.0.1"
+defaultTargets = ["WyPto"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib is pinned here to v4.33.1 (the revision of koteitan/wy-wo-por, built for this toolchain);
+# the root requirement takes precedence over the Mathlib revision pinned by WO-PTO-Lean.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[require]]
+name = "OrdinalPTO"
+git = "https://github.com/Phyrion1343/WO-PTO-Lean.git"
+rev = "e198ad45ffc3c8cc697eee354471cd58da20998b"
+
+[[lean_lib]]
+name = "WyPto"
+globs = ["WyPto.+"]
