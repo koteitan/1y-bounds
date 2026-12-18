@@ -2,23 +2,28 @@
 
 # 공식 ω-Y의 순서형
 
-이 디렉터리는 공식 ω-Y 수열의 순서형 $`|\text{official ω-Y}|`$를 weak magma ω-Y 수열의 순서형 $`|\text{weak ω-Y}|`$와 비교한다. 후자는 [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)이 Lean으로 구했다. 다음 등식을 Lean으로 증명했다.
+## 주정리
+
+공식 ω-Y와 weak-magma ω-Y의 규칙으로 각각 생성한 수열을 사전식 순서로 정렬하면 두 순서형이 같다.
 
 ```math
-|\text{official ω-Y}| = |\text{weak ω-Y}| .
+\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
+= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
+= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
 ```
 
-## 현황
+[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)의 표기에서 $`F_{r,k}`$는 층이 $`r`$이고 키 길이가 $`k`$인 유한 띠 반사 공리이다. $`|T|_{\mathrm{WO}}`$는 이론 $`T`$가 정초성을 증명할 수 있는 계산 가능한 정렬 순서들의 순서형의 상한이다.
 
-- 종이 위의 증명: 완료. 작업 노트는 [notes/](notes/)(일본어만)에 있다. 증명 사슬의 개요는 [notes/24-status.md](notes/24-status.md), 그 재검토는 [notes/40-review.md](notes/40-review.md)에 있다.
-- Lean으로 [순서형의 등식](WyPto/Transfer/Cofinality.lean)을 추가 가정 없이 증명했다. `WyPto.omegaType_eq_weak`
-- 각 수열을 그대로 보내면 weak 순서에서 공식 순서로 가는 공종인 순서 매장이 된다. 두 계열의 시작 수열의 순위도 서로 공종이다. `WyPto.weakEmbedding_cofinal`, `WyPto.seeds_mutually_cofinal`
-- [marker 규칙과 weak 전개의 일치](notes/50-rmk-proof.md)를 보였다. [변의 세분](notes/51-subdivision.md)으로 전개 후의 부모 번호의 일치와 `HypRouteTotals`를 증명했다.
-- [틀 사이의 비교](notes/45-transfer-lean.md)에서 틀 자체에 대한 부모 열 번호의 식을 증명했다. 전개 후의 식은 [뿌리의 위치와 누적 개수](notes/46-frame-cuts.md)(`HypFrameCuts`)로 환원했다. [`omegaType_eq_weak_of_cells_cuts`](WyPto/Transfer/FrameCuts.lean)
-- 모든 높이와 열에 대해 [뿌리의 위치](notes/47-root-cases.md)를 증명했다. [`LinkedFrames.root_cases`](WyPto/Transfer/RootCases.lean)
-- 전개 후 부모 번호의 나열이 일치하는 것은 [부모별 삽입 개수가 일치하는 것](notes/48-parent-totals.md)과 동치이다. [`hypExpandedParents_iff_totals`](WyPto/Transfer/RouteTotals.lean)
-- [weak의 표식 표](notes/49-marker-bucket.md)를 써서 marker의 세 가지 판정을 바꾸어도 출력은 같다.
-- 위의 모든 정리는 공리 `propext`, `Classical.choice`, `Quot.sound`에만 의존한다.
+시작 수열 $`[1,D+2]`$의 공식 순서와 weak-magma 순서에서의 순위를 각각 $`a(D)`$와 $`b(D)`$라 하자. 두 순위의 족은 서로 공종이다.
+
+```math
+\begin{aligned}
+&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
+&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\end{aligned}
+```
+
+[Cofinality.lean](WyPto/Transfer/Cofinality.lean)의 `WyPto.omegaType_eq_weak`와 `WyPto.omegaType_eq_woPTO`가 두 등식을, `WyPto.seeds_mutually_cofinal`이 상호 공종성을 증명한다.
 
 ## 구성
 
@@ -27,7 +32,21 @@
 
 ## 빌드
 
-이 디렉터리에서 `lake build`를 실행한다. 툴체인은 [lean-toolchain](lean-toolchain)에 있다. Lake를 통해 Mathlib과 [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)에 의존한다.
+Git과 [elan](https://github.com/leanprover/elan)을 설치한 뒤 다음 명령으로 저장소를 복제하고 전체 프로젝트를 빌드한다.
+
+```sh
+git clone https://github.com/koteitan/1y-bounds.git
+cd 1y-bounds/wy-pto
+lake build
+```
+
+저장소를 이미 복제했다면 `wy-pto/`에서 `lake build`를 실행한다. 처음 빌드할 때는 [lean-toolchain](lean-toolchain)에 지정된 Lean 4.33.1과 [lake-manifest.json](lake-manifest.json)에 고정된 의존 패키지를 받기 위해 네트워크 연결이 필요하다.
+
+주정리와 그 의존 항목만 빌드하려면 `wy-pto/`에서 다음 명령을 실행한다.
+
+```sh
+lake build WyPto.Transfer.Cofinality
+```
 
 ## 라이선스
 

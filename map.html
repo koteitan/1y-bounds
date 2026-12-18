@@ -141,8 +141,6 @@
   <div class="notes">
     <h2 id="t-read-h"></h2>
     <ul id="t-read"></ul>
-    <h2 id="t-range-h"></h2>
-    <ul id="t-range"></ul>
   </div>
 
 </main>
@@ -186,6 +184,7 @@ const PI = (i, j) => `Π<sup>${i}</sup><sub>${j}</sub>-CA<sub>0</sub>`;
 const AL = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const CARNEIRO = 'https://github.com/digama0/lean-type-theory';
 const WOPTO = 'https://github.com/Phyrion1343/WO-PTO-Lean';
+const WY_PROOF = REPO_URL('en') + '/blob/main/wy-pto/WyPto/Transfer/Cofinality.lean';
 const HZY = 'https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/main/';
 const KP4 = HZY + 'proofs/paper/well-ordering.md'; // the well-foundedness of RWD in KPω + an uncountable ordinal
 const CMP = HZY + 'research/order-comparisons/README.md'; // hzyhhzy's comparisons, wY ≤ RWD among them
@@ -223,41 +222,39 @@ const UI = localize({
   read: T5(
     `<li>The vertical axis shows only the order. ${PI('i', 'j')} is placed at height (i−1) + 1 − 2<sup>−j</sup>. Heights are not proportional to the size of the ordinals.</li>
       <li>${PI('i', 0)} has the same ordinal as Z<sub>i</sub> (by the standard argument that extends a model of Z<sub>i</sub> by its definable classes). ${PI(1, 0)} is ACA<sub>0</sub>.</li>
-      <li>A filled circle is a value proved in Lean, an open circle is a value from a paper proof, and a band is the proven range. A line at an end of a band is a proven bound; a lower end without a line means that no lower bound has been proved. For the top of a band we used a proven upper bound that can be placed on the axis.</li>
-      <li>Between ${PI(2, 0)} and ${PI(2, 1)} there are four more ticks. Their order |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| is proved in Lean. Phyrion1343's ${AL(WOPTO, 'WO-PTO-Lean')} proves otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y), otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> and otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>. Goucher's ${AL(GOUCHER, 'z2_eq_bm4')} proves |Z<sub>2</sub>| = otp(BM4). Both use the BM4 order of BMS-Well-Ordering-Lean. koteitan's proof (${AL(REPO_URL('en'), '1y-bounds')}) proves |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|. Whether the two ≤ are strict is not proved. The dashed tick is otp(wY) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>, also from WO-PTO-Lean. It is known only to lie above |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>, since WO-PTO-Lean proves that the rank of [1,4] in weak-magma ω-Y is otp(1-Y), and below |ZFC|, by ${AL(CMP, "hzyhhzy's comparison")} wY ≤ RWD and ${AL(KP4, "a paper's claim")} that RWD is well-founded in KP<sub>ω</sub> + an uncountable ordinal (both paper proofs; a model of KP<sub>ω</sub> + an uncountable ordinal can be built in ZFC). Its order with |${PI(2, 0)}<sup>+</sup>| and the ticks above is not known, so it is drawn right above |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>. |T|<sub>WO</sub> is the WO-PTO of WO-PTO-Lean: over ACA<sub>0</sub> with program relation symbols, the supremum of the order types of the computable well-orders whose well-foundedness T proves. H<sub>d</sub> is a reflection axiom of depth d, F<sub>r</sub> is the root-indexed reflection axiom of layer r, and F<sub>r,k</sub> is the finite-band reflection axiom of layer r with key length k. ${PI(2, 0)}<sup>+</sup> is the third-order analogue of ACA<sub>0</sub><sup>+</sup>.</li>
+      <li>A filled circle marks a value proved in Lean and an open circle marks a value established by a paper proof.</li>
+      <li>Four additional ticks are drawn between ${PI(2, 0)} and ${PI(2, 1)}. Their order |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| is proved in Lean. Phyrion1343's ${AL(WOPTO, 'WO-PTO-Lean')} proves otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y), otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> and otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>. Goucher's ${AL(GOUCHER, 'z2_eq_bm4')} proves |Z<sub>2</sub>| = otp(BM4). Both use the BM4 order of BMS-Well-Ordering-Lean. koteitan's proof (${AL(REPO_URL('en'), '1y-bounds')}) proves |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|. Whether the two ≤ are strict is not proved.</li>
+      <li>WO-PTO-Lean gives otp(weak-magma ω-Y) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>. Koteitan's ${AL(WY_PROOF, 'Lean proof')} shows that official ω-Y has the same order type and that the two families of seed ranks are mutually cofinal. The dashed line and “?” mark uncertainty about this tick’s position relative to other theories. It lies above |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>, since WO-PTO-Lean proves that the rank of [1,4] in weak-magma ω-Y is otp(1-Y), and below |ZFC|, by ${AL(CMP, "hzyhhzy's comparison")} wY ≤ RWD and ${AL(KP4, "a paper's claim")} that RWD is well-founded in KP<sub>ω</sub> + an uncountable ordinal (both paper proofs; a model of KP<sub>ω</sub> + an uncountable ordinal can be built in ZFC). Its order with |${PI(2, 0)}<sup>+</sup>| and the ticks above is not known, so it is drawn right above |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>. |T|<sub>WO</sub> is the WO-PTO of WO-PTO-Lean: over ACA<sub>0</sub> with program relation symbols, the supremum of the order types of the computable well-orders whose well-foundedness T proves. H<sub>d</sub> is a reflection axiom of depth d, F<sub>r</sub> is the root-indexed reflection axiom of layer r, and F<sub>r,k</sub> is the finite-band reflection axiom of layer r with key length k. ${PI(2, 0)}<sup>+</sup> is the third-order analogue of ACA<sub>0</sub><sup>+</sup>.</li>
       <li>Above Z<sub>ω</sub> there are ticks for ZFC and for Lean's theory. Lean's theory can be interpreted in ZFC + countably many inaccessible cardinals (${AL(CARNEIRO, 'Carneiro')}). The ordinal of a system whose well-foundedness is proved in Lean is smaller than the ordinal of Lean's theory.</li>
       <li>The horizontal axis is the date of definition.</li>`,
     `<li>縦軸は順序だけを表す。${PI('i', 'j')} を高さ (i−1) + 1 − 2<sup>−j</sup> に置いた。順序数の大きさには比例しない。</li>
       <li>${PI('i', 0)} は Z<sub>i</sub> と同じ順序数を持つ (Z<sub>i</sub> のモデルを定義可能なクラスで拡張する標準的な議論による)。${PI(1, 0)} は ACA<sub>0</sub> である。</li>
-      <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値、帯は証明されている範囲である。帯の端の線は証明された境界で、線のない下端は下界の証明がないことを表す。帯の上端には、証明された上界のうち軸の上に置けるものを使った。</li>
-      <li>${PI(2, 0)} と ${PI(2, 1)} の間に目盛りを四つ足した。順序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| は Lean で証明されている。Phyrion1343 の ${AL(WOPTO, 'WO-PTO-Lean')} は otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub>、otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub> を証明している。Goucher の ${AL(GOUCHER, 'z2_eq_bm4')} は |Z<sub>2</sub>| = otp(BM4) を証明している。どちらも BMS-Well-Ordering-Lean の BM4 の順序を使う。koteitan の証明 (${AL(REPO_URL('ja'), '1y-bounds')}) は |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| を証明している。二つの ≤ が狭義かどうかは証明されていない。破線の目盛りは otp(wY) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub> で、これも WO-PTO-Lean による。分かっているのは、|ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> より上であること (WO-PTO-Lean は weak-magma ω-Y での [1,4] の順位が otp(1-Y) に等しいことを証明している) と、|ZFC| より下であること (${AL(CMP, 'hzyhhzy の比較')} wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという${AL(KP4, '論文の主張')}による。どちらも紙の証明で、ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れる) だけである。|${PI(2, 0)}<sup>+</sup>| やそれより上の目盛りとの順序は分かっていないので、|ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> のすぐ上に描いた。|T|<sub>WO</sub> は WO-PTO-Lean の WO-PTO で、プログラムの関係記号を持つ ACA<sub>0</sub> の上で、T が整礎性を証明する計算可能な整列順序の順序型の上限である。H<sub>d</sub> は深さ d の反射の公理、F<sub>r</sub> は層 r の根で添字づけた反射の公理、F<sub>r,k</sub> は層 r、鍵の長さ k の有限帯の反射の公理である。${PI(2, 0)}<sup>+</sup> は ACA<sub>0</sub><sup>+</sup> の 3 階の類似である。</li>
+      <li>塗りつぶした丸は Lean で証明された値、白抜きの丸は紙の証明による値を表す。</li>
+      <li>${PI(2, 0)} と ${PI(2, 1)} の間に目盛りを四つ足した。順序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| は Lean で証明されている。Phyrion1343 の ${AL(WOPTO, 'WO-PTO-Lean')} は otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub>、otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub> を証明している。Goucher の ${AL(GOUCHER, 'z2_eq_bm4')} は |Z<sub>2</sub>| = otp(BM4) を証明している。どちらも BMS-Well-Ordering-Lean の BM4 の順序を使う。koteitan の証明 (${AL(REPO_URL('ja'), '1y-bounds')}) は |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| を証明している。二つの ≤ が狭義かどうかは証明されていない。</li>
+      <li>WO-PTO-Lean により otp(weak-magma ω-Y) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub> が成り立つ。koteitan の${AL(WY_PROOF, 'Lean 証明')}により、公式の ω-Y も同じ順序型を持ち、両者の種の順位の族は互いに共終である。破線と「?」は他の理論との位置関係に未解決の部分があることを示す。この目盛りについて分かっているのは、|ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> より上であること (WO-PTO-Lean は weak-magma ω-Y での [1,4] の順位が otp(1-Y) に等しいことを証明している) と、|ZFC| より下であること (${AL(CMP, 'hzyhhzy の比較')} wY ≤ RWD と、RWD が KP<sub>ω</sub> + 非可算順序数 で整礎だという${AL(KP4, '論文の主張')}による。どちらも紙の証明で、ZFC の中で KP<sub>ω</sub> + 非可算順序数 のモデルが作れる) だけである。|${PI(2, 0)}<sup>+</sup>| やそれより上の目盛りとの順序は分かっていないので、|ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> のすぐ上に描いた。|T|<sub>WO</sub> は WO-PTO-Lean の WO-PTO で、プログラムの関係記号を持つ ACA<sub>0</sub> の上で、T が整礎性を証明する計算可能な整列順序の順序型の上限である。H<sub>d</sub> は深さ d の反射の公理、F<sub>r</sub> は層 r の根で添字づけた反射の公理、F<sub>r,k</sub> は層 r、鍵の長さ k の有限帯の反射の公理である。${PI(2, 0)}<sup>+</sup> は ACA<sub>0</sub><sup>+</sup> の 3 階の類似である。</li>
       <li>Z<sub>ω</sub> より上に ZFC と Lean の理論の目盛りを置いた。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (${AL(CARNEIRO, 'Carneiro')})。Lean で整礎性を証明した体系の順序数は、Lean の理論の順序数より小さい。</li>
       <li>横軸は定義の日付である。</li>`,
     `<li>纵轴只表示顺序。把 ${PI('i', 'j')} 放在高度 (i−1) + 1 − 2<sup>−j</sup> 处。高度与序数的大小不成比例。</li>
       <li>${PI('i', 0)} 与 Z<sub>i</sub> 具有相同的序数（依据用可定义类扩张 Z<sub>i</sub> 的模型的标准论证）。${PI(1, 0)} 就是 ACA<sub>0</sub>。</li>
-      <li>实心圆是在 Lean 中证明的值，空心圆是基于纸面证明的值，带状区域是已证明的范围。带端的线是已证明的边界，没有线的下端表示没有下界的证明。带的上端采用已证明的上界中能放在轴上的那个。</li>
-      <li>在 ${PI(2, 0)} 与 ${PI(2, 1)} 之间增加了四个刻度。顺序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中证明。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 证明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> 与 otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>。Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 证明了 |Z<sub>2</sub>| = otp(BM4)。两者都使用 BMS-Well-Ordering-Lean 的 BM4 序。koteitan 的证明（${AL(REPO_URL('zh-hans'), '1y-bounds')}）证明了 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|。两个 ≤ 是否严格尚未证明。虚线刻度是 otp(wY) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>，同样来自 WO-PTO-Lean。已知的只有：它高于 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>（WO-PTO-Lean 证明了 [1,4] 在 weak-magma ω-Y 中的秩等于 otp(1-Y)），且低于 |ZFC|（依据 ${AL(CMP, 'hzyhhzy 的比较')} wY ≤ RWD，以及${AL(KP4, '论文')}中 RWD 在 KP<sub>ω</sub> + 不可数序数 中良基的主张；两者都是纸面证明，且在 ZFC 中可以构造 KP<sub>ω</sub> + 不可数序数 的模型）。它与 |${PI(2, 0)}<sup>+</sup>| 及其上方刻度的顺序未知，因此画在 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 的正上方。|T|<sub>WO</sub> 是 WO-PTO-Lean 的 WO-PTO：在带程序关系符号的 ACA<sub>0</sub> 上，T 证明其良基性的可计算良序的序型的上确界。H<sub>d</sub> 是深度为 d 的反射公理，F<sub>r</sub> 是第 r 层以根为下标的反射公理，F<sub>r,k</sub> 是第 r 层、键长为 k 的有限带反射公理。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三阶类比。</li>
+      <li>实心圆表示在 Lean 中证明的值，空心圆表示由纸面证明得到的值。</li>
+      <li>在 ${PI(2, 0)} 与 ${PI(2, 1)} 之间增加了四个刻度。顺序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中证明。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 证明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> 与 otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>。Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 证明了 |Z<sub>2</sub>| = otp(BM4)。两者都使用 BMS-Well-Ordering-Lean 的 BM4 序。koteitan 的证明（${AL(REPO_URL('zh-hans'), '1y-bounds')}）证明了 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|。两个 ≤ 是否严格尚未证明。</li>
+      <li>WO-PTO-Lean 证明了 otp(weak-magma ω-Y) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>。koteitan 的 ${AL(WY_PROOF, 'Lean 证明')}表明，官方 ω-Y 具有相同的序型，且两族种子序列的秩互相共尾。虚线和“?”表示该刻度与其他理论的相对位置尚未完全确定。已知它高于 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>（WO-PTO-Lean 证明了 [1,4] 在 weak-magma ω-Y 中的秩等于 otp(1-Y)），且低于 |ZFC|（依据 ${AL(CMP, 'hzyhhzy 的比较')} wY ≤ RWD，以及${AL(KP4, '论文')}中 RWD 在 KP<sub>ω</sub> + 不可数序数 中良基的主张；两者都是纸面证明，且在 ZFC 中可以构造 KP<sub>ω</sub> + 不可数序数 的模型）。它与 |${PI(2, 0)}<sup>+</sup>| 及其上方刻度的顺序未知，因此画在 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 的正上方。|T|<sub>WO</sub> 是 WO-PTO-Lean 的 WO-PTO：在带程序关系符号的 ACA<sub>0</sub> 上，T 证明其良基性的可计算良序的序型的上确界。H<sub>d</sub> 是深度为 d 的反射公理，F<sub>r</sub> 是第 r 层以根为下标的反射公理，F<sub>r,k</sub> 是第 r 层、键长为 k 的有限带反射公理。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三阶类比。</li>
       <li>在 Z<sub>ω</sub> 之上放置了 ZFC 与 Lean 理论的刻度。Lean 的理论可以在 ZFC + 可数个不可达基数中解释（${AL(CARNEIRO, 'Carneiro')}）。在 Lean 中证明了良基性的体系，其序数小于 Lean 理论的序数。</li>
       <li>横轴是定义的日期。</li>`,
     `<li>縱軸只表示順序。把 ${PI('i', 'j')} 放在高度 (i−1) + 1 − 2<sup>−j</sup> 處。高度與序數的大小不成比例。</li>
       <li>${PI('i', 0)} 與 Z<sub>i</sub> 具有相同的序數（依據以可定義類擴張 Z<sub>i</sub> 之模型的標準論證）。${PI(1, 0)} 就是 ACA<sub>0</sub>。</li>
-      <li>實心圓是在 Lean 中證明的值，空心圓是依據紙本證明的值，帶狀區域是已證明的範圍。帶端的線是已證明的邊界，沒有線的下端表示沒有下界的證明。帶的上端採用已證明的上界中能放在軸上的那個。</li>
-      <li>在 ${PI(2, 0)} 與 ${PI(2, 1)} 之間增加了四個刻度。順序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中證明。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 證明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> 與 otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>。Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 證明了 |Z<sub>2</sub>| = otp(BM4)。兩者都使用 BMS-Well-Ordering-Lean 的 BM4 序。koteitan 的證明（${AL(REPO_URL('zh-hant'), '1y-bounds')}）證明了 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|。兩個 ≤ 是否嚴格尚未證明。虛線刻度是 otp(wY) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>，同樣來自 WO-PTO-Lean。已知的只有：它高於 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>（WO-PTO-Lean 證明了 [1,4] 在 weak-magma ω-Y 中的秩等於 otp(1-Y)），且低於 |ZFC|（依據 ${AL(CMP, 'hzyhhzy 的比較')} wY ≤ RWD，以及${AL(KP4, '論文')}中 RWD 在 KP<sub>ω</sub> + 不可數序數 中良基的主張；兩者都是紙本證明，且在 ZFC 中可以構造 KP<sub>ω</sub> + 不可數序數 的模型）。它與 |${PI(2, 0)}<sup>+</sup>| 及其上方刻度的順序未知，因此畫在 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 的正上方。|T|<sub>WO</sub> 是 WO-PTO-Lean 的 WO-PTO：在帶程式關係符號的 ACA<sub>0</sub> 上，T 證明其良基性的可計算良序的序型的上確界。H<sub>d</sub> 是深度為 d 的反射公理，F<sub>r</sub> 是第 r 層以根為下標的反射公理，F<sub>r,k</sub> 是第 r 層、鍵長為 k 的有限帶反射公理。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三階類比。</li>
+      <li>實心圓表示在 Lean 中證明的值，空心圓表示由紙本證明得到的值。</li>
+      <li>在 ${PI(2, 0)} 與 ${PI(2, 1)} 之間增加了四個刻度。順序 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}| 已在 Lean 中證明。Phyrion1343 的 ${AL(WOPTO, 'WO-PTO-Lean')} 證明了 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y)、otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub> 與 otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>。Goucher 的 ${AL(GOUCHER, 'z2_eq_bm4')} 證明了 |Z<sub>2</sub>| = otp(BM4)。兩者都使用 BMS-Well-Ordering-Lean 的 BM4 序。koteitan 的證明（${AL(REPO_URL('zh-hant'), '1y-bounds')}）證明了 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|。兩個 ≤ 是否嚴格尚未證明。</li>
+      <li>WO-PTO-Lean 證明了 otp(weak-magma ω-Y) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>。koteitan 的 ${AL(WY_PROOF, 'Lean 證明')}表明，官方 ω-Y 具有相同的序型，且兩族種子數列的秩互相共尾。虛線和「?」表示該刻度與其他理論的相對位置尚未完全確定。已知它高於 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>（WO-PTO-Lean 證明了 [1,4] 在 weak-magma ω-Y 中的秩等於 otp(1-Y)），且低於 |ZFC|（依據 ${AL(CMP, 'hzyhhzy 的比較')} wY ≤ RWD，以及${AL(KP4, '論文')}中 RWD 在 KP<sub>ω</sub> + 不可數序數 中良基的主張；兩者都是紙本證明，且在 ZFC 中可以構造 KP<sub>ω</sub> + 不可數序數 的模型）。它與 |${PI(2, 0)}<sup>+</sup>| 及其上方刻度的順序未知，因此畫在 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 的正上方。|T|<sub>WO</sub> 是 WO-PTO-Lean 的 WO-PTO：在帶程式關係符號的 ACA<sub>0</sub> 上，T 證明其良基性的可計算良序的序型的上確界。H<sub>d</sub> 是深度為 d 的反射公理，F<sub>r</sub> 是第 r 層以根為下標的反射公理，F<sub>r,k</sub> 是第 r 層、鍵長為 k 的有限帶反射公理。${PI(2, 0)}<sup>+</sup> 是 ACA<sub>0</sub><sup>+</sup> 的三階類比。</li>
       <li>在 Z<sub>ω</sub> 之上放置了 ZFC 與 Lean 理論的刻度。Lean 的理論可以在 ZFC + 可數個不可達基數中解釋（${AL(CARNEIRO, 'Carneiro')}）。在 Lean 中證明了良基性的體系，其序數小於 Lean 理論的序數。</li>
       <li>橫軸是定義的日期。</li>`,
     `<li>세로축은 순서만 나타낸다. ${PI('i', 'j')}를 높이 (i−1) + 1 − 2<sup>−j</sup>에 두었다. 높이는 순서수의 크기에 비례하지 않는다.</li>
       <li>${PI('i', 0)}은 Z<sub>i</sub>와 같은 순서수를 가진다 (Z<sub>i</sub>의 모델을 정의 가능한 클래스로 확장하는 표준적인 논증에 의한다). ${PI(1, 0)}은 ACA<sub>0</sub>이다.</li>
-      <li>채운 원은 Lean으로 증명된 값, 속이 빈 원은 종이 위의 증명에 의한 값, 띠는 증명된 범위이다. 띠 끝의 선은 증명된 경계이고, 선이 없는 아래 끝은 하한의 증명이 없음을 나타낸다. 띠의 위 끝에는 증명된 상한 중 축 위에 놓을 수 있는 것을 썼다.</li>
-      <li>${PI(2, 0)}과 ${PI(2, 1)} 사이에 눈금을 네 개 더 두었다. 순서 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|는 Lean으로 증명되었다. Phyrion1343의 ${AL(WOPTO, 'WO-PTO-Lean')}은 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y), otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub>, otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>를 증명한다. Goucher의 ${AL(GOUCHER, 'z2_eq_bm4')}는 |Z<sub>2</sub>| = otp(BM4)를 증명한다. 둘 다 BMS-Well-Ordering-Lean의 BM4 순서를 쓴다. koteitan의 증명 (${AL(REPO_URL('ko'), '1y-bounds')})은 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|를 증명한다. 두 ≤가 등호 없이 성립하는지는 증명되지 않았다. 점선 눈금은 otp(wY) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>이며, 이것도 WO-PTO-Lean에 의한다. 알려진 것은 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>보다 위라는 것 (WO-PTO-Lean은 weak-magma ω-Y에서 [1,4]의 순위가 otp(1-Y)와 같음을 증명한다)과, |ZFC|보다 아래라는 것 (${AL(CMP, 'hzyhhzy의 비교')} wY ≤ RWD와, RWD가 KP<sub>ω</sub> + 비가산 순서수에서 정초라는 ${AL(KP4, '논문의 주장')}에 의한다. 둘 다 종이 위의 증명이며, ZFC 안에서 KP<sub>ω</sub> + 비가산 순서수의 모델을 만들 수 있다)뿐이다. |${PI(2, 0)}<sup>+</sup>| 및 그 위의 눈금과의 순서는 알려져 있지 않으므로, |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 바로 위에 그렸다. |T|<sub>WO</sub>는 WO-PTO-Lean의 WO-PTO로, 프로그램 관계 기호를 가진 ACA<sub>0</sub> 위에서 T가 정초성을 증명하는 계산 가능한 정렬 순서의 순서형의 상한이다. H<sub>d</sub>는 깊이 d의 반사 공리, F<sub>r</sub>은 층 r의 뿌리로 첨자를 붙인 반사 공리, F<sub>r,k</sub>는 층 r, 키 길이 k의 유한 띠 반사 공리이다. ${PI(2, 0)}<sup>+</sup>는 ACA<sub>0</sub><sup>+</sup>의 3계 유사물이다.</li>
+      <li>채운 원은 Lean으로 증명된 값을, 빈 원은 종이 위의 증명으로 얻은 값을 나타낸다.</li>
+      <li>${PI(2, 0)}과 ${PI(2, 1)} 사이에 눈금을 네 개 더 두었다. 순서 |Z<sub>2</sub>| &lt; |ACA<sub>0</sub> + {H<sub>d</sub>}|<sub>WO</sub> &lt; |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|는 Lean으로 증명되었다. Phyrion1343의 ${AL(WOPTO, 'WO-PTO-Lean')}은 otp(BM4) &lt; otp(TBMS) &lt; otp(1-Y), otp(TBMS) = |ACA<sub>0</sub> + {H<sub>d</sub> : d ≥ 1}|<sub>WO</sub>, otp(1-Y) = |ACA<sub>0</sub> + {F<sub>r</sub> : r ≥ 1}|<sub>WO</sub>를 증명한다. Goucher의 ${AL(GOUCHER, 'z2_eq_bm4')}는 |Z<sub>2</sub>| = otp(BM4)를 증명한다. 둘 다 BMS-Well-Ordering-Lean의 BM4 순서를 쓴다. koteitan의 증명 (${AL(REPO_URL('ko'), '1y-bounds')})은 |1-Y| ≤ |${PI(2, 0)}<sup>+</sup>| ≤ |${PI(2, 1)}|를 증명한다. 두 ≤가 등호 없이 성립하는지는 증명되지 않았다.</li>
+      <li>WO-PTO-Lean은 otp(weak-magma ω-Y) = |ACA<sub>0</sub> + {F<sub>r,k</sub> : r ≥ 1, k ≥ 0}|<sub>WO</sub>를 증명했다. koteitan의 ${AL(WY_PROOF, 'Lean 증명')}에 따르면 공식 ω-Y도 같은 순서형을 가지며 두 시작 수열 계열의 순위는 서로 공종이다. 점선과 ‘?’는 이 눈금과 다른 이론의 상대적 위치가 아직 완전히 밝혀지지 않았음을 나타낸다. 알려진 것은 |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub>보다 위라는 것 (WO-PTO-Lean은 weak-magma ω-Y에서 [1,4]의 순위가 otp(1-Y)와 같음을 증명한다)과, |ZFC|보다 아래라는 것 (${AL(CMP, 'hzyhhzy의 비교')} wY ≤ RWD와, RWD가 KP<sub>ω</sub> + 비가산 순서수에서 정초라는 ${AL(KP4, '논문의 주장')}에 의한다. 둘 다 종이 위의 증명이며, ZFC 안에서 KP<sub>ω</sub> + 비가산 순서수의 모델을 만들 수 있다)뿐이다. |${PI(2, 0)}<sup>+</sup>| 및 그 위의 눈금과의 순서는 알려져 있지 않으므로, |ACA<sub>0</sub> + {F<sub>r</sub>}|<sub>WO</sub> 바로 위에 그렸다. |T|<sub>WO</sub>는 WO-PTO-Lean의 WO-PTO로, 프로그램 관계 기호를 가진 ACA<sub>0</sub> 위에서 T가 정초성을 증명하는 계산 가능한 정렬 순서의 순서형의 상한이다. H<sub>d</sub>는 깊이 d의 반사 공리, F<sub>r</sub>은 층 r의 뿌리로 첨자를 붙인 반사 공리, F<sub>r,k</sub>는 층 r, 키 길이 k의 유한 띠 반사 공리이다. ${PI(2, 0)}<sup>+</sup>는 ACA<sub>0</sub><sup>+</sup>의 3계 유사물이다.</li>
       <li>Z<sub>ω</sub> 위에 ZFC와 Lean 이론의 눈금을 두었다. Lean의 이론은 ZFC + 가산 개의 도달 불가능 기수로 해석할 수 있다 (${AL(CARNEIRO, 'Carneiro')}). Lean으로 정초성을 증명한 체계의 순서수는 Lean 이론의 순서수보다 작다.</li>
       <li>가로축은 정의 날짜이다.</li>`),
-  rangeH: T5('About the ranges', '範囲について', '关于范围', '關於範圍', '범위에 대하여'),
-  range: T5(
-    `<li><b>ω-Y (official)</b>: No proof of a lower bound was found in published sources. hzyhhzy also writes that the comparison with ω-Y is open. The only upper bound is |ω-Y| &lt; |Lean's theory|, from koteitan's proof of well-foundedness in Lean.</li>`,
-    `<li><b>ω-Y (公式)</b>: 下界の証明は公開された資料に見つからなかった。hzyhhzy も ω-Y との比較は未解決と書いている。上界は koteitan の Lean での整礎性の証明による |ω-Y| &lt; |Lean の理論| だけである。</li>`,
-    `<li><b>ω-Y（官方）</b>：在公开资料中没有找到下界的证明。hzyhhzy 也写道与 ω-Y 的比较尚未解决。上界只有基于 koteitan 在 Lean 中的良基性证明的 |ω-Y| &lt; |Lean 的理论|。</li>`,
-    `<li><b>ω-Y（官方）</b>：在公開資料中沒有找到下界的證明。hzyhhzy 也寫道與 ω-Y 的比較尚未解決。上界只有基於 koteitan 在 Lean 中的良基性證明的 |ω-Y| &lt; |Lean 的理論|。</li>`,
-    `<li><b>ω-Y (공식)</b>: 하한의 증명은 공개된 자료에서 찾지 못했다. hzyhhzy도 ω-Y와의 비교는 미해결이라고 쓰고 있다. 상한은 koteitan의 Lean 정초성 증명에 의한 |ω-Y| &lt; |Lean의 이론|뿐이다.</li>`),
   axisX: T5('Date of definition', '定義の日付', '定义日期', '定義日期', '정의 날짜'),
   leanTheory: T5("Lean's theory", 'Lean の理論', 'Lean 的理论', 'Lean 的理論', 'Lean의 이론'),
   def: T5('Definition', '定義', '定义', '定義', '정의'),
@@ -294,7 +291,6 @@ const menuButton = document.getElementById('menu-button');
   setText('t-table-h', UI.tableH); setText('t-table-sub', UI.tableSub);
   document.getElementById('t-thead').replaceChildren(...UI.thead.map((x) => { const th = document.createElement('th'); th.textContent = x; return th; }));
   setText('t-read-h', UI.readH); setHtml('t-read', UI.read);
-  setText('t-range-h', UI.rangeH); setHtml('t-range', UI.range);
   const sel = document.getElementById('opt-lang');
   for (const l of LANGS) { const o = document.createElement('option'); o.value = l; o.textContent = LANG_NAMES[l]; sel.appendChild(o); }
   sel.value = LANG;
@@ -331,8 +327,8 @@ const BREAK2 = 3.25;                  // second break, between Z_omega and set t
 const ZFCV = 3.4;                     // |ZFC|
 const TBMSV = 1.1;                    // |ACA₀ + {H_d}|_WO = otp(TBMS)
 const ONEYV = 1.2;                    // |ACA₀ + {F_r}|_WO = otp(1-Y)
-const WYV = 1.3;                      // |ACA₀ + {F_{r,k}}|_WO = otp(weak-magma ω-Y): only above ONEYV and below ZFC is proved
-const PLUSV = 1.4;                    // |Π²₀-CA₀⁺|; these four lie between Π²₀-CA₀ and Π²₁-CA₀ (the axis shows only the order)
+const WYV = 1.3;                      // |ACA₀ + {F_{r,k}}|_WO = otp(official ω-Y) = otp(weak-magma ω-Y)
+const PLUSV = 1.4;                    // |Π²₀-CA₀⁺|; its order relative to WYV is open
 const LEANV = 3.55;                   // |Lean's type theory| (interpretable in ZFC + countably many inaccessibles)
 
 const TICKS = [
@@ -374,8 +370,7 @@ const SRC = {
   oyDone: 'https://twitter.com/Y_Y_Googology/status/1433046241881911309',
   oyProg: 'https://naruyoko.github.io/StudyAndExpandSequence/',
   oyProof: 'https://github.com/koteitan/wy-wo-por',
-  hzyReadme: HZY + 'README.md',
-  carneiro: CARNEIRO,
+  wyPto: WY_PROOF,
   wbmDef: HZY + 'notations/WBM/definition.md',
   wbmLean: HZY + 'lean/WBM/README.md',
   wbmLower: HZY + 'proofs/paper/wbm/lower.md',
@@ -390,8 +385,25 @@ const PBOT_B = T5(
   [L('P進大好きbot (2018-11-11)', 'pbotPss'), '，到 Buchholz 的 ψ 的转换映射，纸面证明'],
   [L('P進大好きbot (2018-11-11)', 'pbotPss'), '，到 Buchholz 的 ψ 的轉換映射，紙本證明'],
   [L('P進大好きbot (2018-11-11)', 'pbotPss'), ', Buchholz의 ψ로의 변환 사상, 종이 위의 증명']);
-const UNKNOWN = T5('not established', '未確認', '未确认', '未確認', '미확인');
-const NOT_FOUND = T5(['not found in published sources'], ['公開された資料では見つからなかった'], ['在公开资料中没有找到'], ['在公開資料中沒有找到'], ['공개된 자료에서 찾지 못했다']);
+const WY_VALUE = '|ACA₀ + {F_{r,k} : r ≥ 1, k ≥ 0}|_{WO}';
+const WEAK_BOUND = [{ v: WY_VALUE, b: T5(
+  [L("Phyrion1343's WO-PTO-Lean", 'phyrionPto'), ' (Lean). F_{r,k} is the finite-band reflection axiom of layer r with key length k. |T|_WO is the ordinal of a theory T in WO-PTO-Lean'],
+  [L('Phyrion1343 の WO-PTO-Lean', 'phyrionPto'), ' (Lean)。F_{r,k} は層 r、鍵の長さ k の有限帯の反射の公理。|T|_WO は WO-PTO-Lean での理論 T の順序数'],
+  [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 层、键长为 k 的有限带反射公理。|T|_WO 是 WO-PTO-Lean 中理论 T 的序数'],
+  [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 層、鍵長為 k 的有限帶反射公理。|T|_WO 是 WO-PTO-Lean 中理論 T 的序數'],
+  [L('Phyrion1343의 WO-PTO-Lean', 'phyrionPto'), ' (Lean). F_{r,k}는 층 r, 키 길이 k의 유한 띠 반사 공리. |T|_WO는 WO-PTO-Lean에서의 이론 T의 순서수']) }];
+const OFFICIAL_BOUND = [{ v: WY_VALUE, b: T5(
+  [L("koteitan's wy-pto", 'wyPto'), ' (Lean) proves equality with weak-magma ω-Y using ', L('WO-PTO-Lean', 'phyrionPto')],
+  [L('koteitan の wy-pto', 'wyPto'), ' (Lean)。', L('WO-PTO-Lean', 'phyrionPto'), ' を使い weak-magma ω-Y との順序型の一致を証明'],
+  [L('koteitan 的 wy-pto', 'wyPto'), '（Lean）使用 ', L('WO-PTO-Lean', 'phyrionPto'), ' 证明与 weak-magma ω-Y 的序型相等'],
+  [L('koteitan 的 wy-pto', 'wyPto'), '（Lean）使用 ', L('WO-PTO-Lean', 'phyrionPto'), ' 證明與 weak-magma ω-Y 的序型相等'],
+  [L('koteitan의 wy-pto', 'wyPto'), ' (Lean). ', L('WO-PTO-Lean', 'phyrionPto'), '을 사용해 weak-magma ω-Y와 순서형이 같음을 증명']) }];
+const WY_NOTE = T5(
+  'Official and weak-magma ω-Y have the same order type. Their seed ranks are mutually cofinal.',
+  '公式と weak-magma の順序型は等しく、種の順位の族は互いに共終である。',
+  '官方与 weak-magma 的序型相等，两族种子序列的秩互相共尾。',
+  '官方與 weak-magma 的序型相等，兩族種子數列的秩互相共尾。',
+  '공식 ω-Y와 weak-magma ω-Y의 순서형은 같고 두 시작 수열 계열의 순위는 서로 공종이다.');
 
 // kind: 'lean' = value proved in Lean, 'paper' = value from a paper proof, 'range' = conjectured interval
 // def: author and date of the definition (date / dateText are the x position and its label)
@@ -489,21 +501,9 @@ const SYSTEMS = localize([
       ['宣布完成，並以 ', L('Naruyoko 的程式', 'oyProg'), ' 的 expand 作為定義（發表於 2021-07-17）'],
       ['완성을 선언하고, ', L('Naruyoko의 프로그램', 'oyProg'), '의 expand를 정의로 삼았다 (발표는 2021-07-17)']) },
     term: [{ by: 'koteitan', date: '2026-09-26', u: SRC.oyProof, note: T5('Lean (v0.1.38)', 'Lean (v0.1.38)', 'Lean（v0.1.38）', 'Lean（v0.1.38）', 'Lean (v0.1.38)') }],
-    kind: 'range', lo: null, hi: LEANV, sortV: WYV, rank: 3, labelV: 2.25, labelSide: 'right',
-    sub: T5("no proof of a lower bound, below Lean's theory", '下界の証明なし、Lean の理論より下', '无下界的证明，低于 Lean 的理论', '無下界的證明，低於 Lean 的理論', '하한의 증명 없음, Lean의 이론보다 아래'),
-    value: T5("|ω-Y| < |Lean's theory| (proven range; no proof of a lower bound)", '|ω-Y| < |Lean の理論| (証明されている範囲。下界の証明なし)', '|ω-Y| < |Lean 的理论|（已证明的范围。无下界的证明）', '|ω-Y| < |Lean 的理論|（已證明的範圍。無下界的證明）', '|ω-Y| < |Lean의 이론| (증명된 범위. 하한의 증명 없음)'),
-    lower: [{ v: UNKNOWN, b: NOT_FOUND }],
-    upper: [{ v: T5("< |Lean's theory|", '< |Lean の理論|', '< |Lean 的理论|', '< |Lean 的理論|', '< |Lean의 이론|'), b: T5(
-      [L("koteitan's Lean proof", 'oyProof'), ". Lean's theory can be interpreted in ZFC + countably many inaccessible cardinals (", L('Carneiro', 'carneiro'), '). ', L('hzyhhzy', 'hzyReadme'), ' also writes that the comparison with ω-Y is open'],
-      [L('koteitan の Lean 証明', 'oyProof'), '。Lean の理論は ZFC + 可算個の到達不能基数で解釈できる (', L('Carneiro', 'carneiro'), ')。', L('hzyhhzy', 'hzyReadme'), ' も ω-Y との比較は未解決と書く'],
-      [L('koteitan 的 Lean 证明', 'oyProof'), '。Lean 的理论可以在 ZFC + 可数个不可达基数中解释（', L('Carneiro', 'carneiro'), '）。', L('hzyhhzy', 'hzyReadme'), ' 也写道与 ω-Y 的比较尚未解决'],
-      [L('koteitan 的 Lean 證明', 'oyProof'), '。Lean 的理論可以在 ZFC + 可數個不可達基數中解釋（', L('Carneiro', 'carneiro'), '）。', L('hzyhhzy', 'hzyReadme'), ' 也寫道與 ω-Y 的比較尚未解決'],
-      [L('koteitan의 Lean 증명', 'oyProof'), '. Lean의 이론은 ZFC + 가산 개의 도달 불가능 기수로 해석할 수 있다 (', L('Carneiro', 'carneiro'), '). ', L('hzyhhzy', 'hzyReadme'), '도 ω-Y와의 비교는 미해결이라고 쓴다']) }],
-    note: T5('A different system from weak-magma ω-Y. The community believes it is larger than weak-magma ω-Y, so the table lists it right after weak-magma ω-Y (not proved)',
-      'weak-magma ω-Y とは別の体系。コミュニティではそれより大きいと信じられているので、表では weak-magma ω-Y のすぐ下に置いた (証明はない)',
-      '与 weak-magma ω-Y 是不同的体系。社区相信它比 weak-magma ω-Y 大，因此表中把它放在 weak-magma ω-Y 的正下方（未经证明）',
-      '與 weak-magma ω-Y 是不同的體系。社群相信它比 weak-magma ω-Y 大，因此表中把它放在 weak-magma ω-Y 的正下方（未經證明）',
-      'weak-magma ω-Y와는 다른 체계. 커뮤니티에서는 그보다 크다고 믿어지므로, 표에서는 weak-magma ω-Y 바로 아래에 두었다 (증명은 없다)'),
+    kind: 'lean', v: WYV, value: WY_VALUE,
+    lower: OFFICIAL_BOUND, upper: OFFICIAL_BOUND,
+    note: WY_NOTE,
   },
   {
     id: 'wy', name: 'weak-magma ω-Y', short: 'weak-magma ω-Y', date: '2026-09-14', dateText: '2026-09-14',
@@ -514,23 +514,9 @@ const SYSTEMS = localize([
       '在 Lean 儲存庫中公開了展開規則。README 稱該規則為「supplied」，沒有寫出規則的作者',
       'Lean 저장소에서 전개 규칙을 공개. README는 규칙을 "supplied"라 하고, 규칙의 작자를 쓰지 않았다') },
     term: [{ by: 'Phyrion1343', date: '2026-09-14', u: SRC.phyrionWY, note: 'Lean' }],
-    kind: 'lean', v: WYV, value: '|ACA₀ + {F_{r,k} : r ≥ 1, k ≥ 0}|_{WO}',
-    lower: [
-      { v: '|ACA₀ + {F_{r,k} : r ≥ 1, k ≥ 0}|_{WO}', b: T5(
-        [L("Phyrion1343's WO-PTO-Lean", 'phyrionPto'), ' (Lean). F_{r,k} is the finite-band reflection axiom of layer r with key length k. |T|_WO is the ordinal of a theory T in WO-PTO-Lean'],
-        [L('Phyrion1343 の WO-PTO-Lean', 'phyrionPto'), ' (Lean)。F_{r,k} は層 r、鍵の長さ k の有限帯の反射の公理。|T|_WO は WO-PTO-Lean での理論 T の順序数'],
-        [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 层、键长为 k 的有限带反射公理。|T|_WO 是 WO-PTO-Lean 中理论 T 的序数'],
-        [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 層、鍵長為 k 的有限帶反射公理。|T|_WO 是 WO-PTO-Lean 中理論 T 的序數'],
-        [L('Phyrion1343의 WO-PTO-Lean', 'phyrionPto'), ' (Lean). F_{r,k}는 층 r, 키 길이 k의 유한 띠 반사 공리. |T|_WO는 WO-PTO-Lean에서의 이론 T의 순서수']) }],
-    upper: [
-      { v: '|ACA₀ + {F_{r,k} : r ≥ 1, k ≥ 0}|_{WO}', b: T5(
-        [L("Phyrion1343's WO-PTO-Lean", 'phyrionPto'), ' (Lean). F_{r,k} is the finite-band reflection axiom of layer r with key length k. |T|_WO is the ordinal of a theory T in WO-PTO-Lean'],
-        [L('Phyrion1343 の WO-PTO-Lean', 'phyrionPto'), ' (Lean)。F_{r,k} は層 r、鍵の長さ k の有限帯の反射の公理。|T|_WO は WO-PTO-Lean での理論 T の順序数'],
-        [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 层、键长为 k 的有限带反射公理。|T|_WO 是 WO-PTO-Lean 中理论 T 的序数'],
-        [L('Phyrion1343 的 WO-PTO-Lean', 'phyrionPto'), '（Lean）。F_{r,k} 是第 r 層、鍵長為 k 的有限帶反射公理。|T|_WO 是 WO-PTO-Lean 中理論 T 的序數'],
-        [L('Phyrion1343의 WO-PTO-Lean', 'phyrionPto'), ' (Lean). F_{r,k}는 층 r, 키 길이 k의 유한 띠 반사 공리. |T|_WO는 WO-PTO-Lean에서의 이론 T의 순서수']) },
-    ],
-    note: '',
+    kind: 'lean', v: WYV, value: WY_VALUE,
+    lower: WEAK_BOUND, upper: WEAK_BOUND,
+    note: WY_NOTE,
   },
   {
     id: 'tbms', name: T5('TBMS (Transfinite Bashicu Matrix System)', 'TBMS (超限バシク行列)', 'TBMS（Transfinite Bashicu Matrix System）', 'TBMS（Transfinite Bashicu Matrix System）', 'TBMS (Transfinite Bashicu Matrix System)'), short: 'TBMS', date: '2019-08-26', dateText: '2019-08-26',
@@ -753,7 +739,7 @@ for (const s of SYSTEMS.filter((s) => s.kind === 'range')) {
 }
 
 // points
-const LABEL_SIDE = { prss: 'right', pss: 'right', tss: 'right', bms: 'below', oney: 'upleft', tbms: 'below', wy: 'left', wbm: 'right' };
+const LABEL_SIDE = { prss: 'right', pss: 'right', tss: 'right', bms: 'below', oney: 'left', oy: 'upleft', tbms: 'below', wy: 'left', wbm: 'right' };
 for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
   const g = el('g', { class: 'mark' });
   const x = px(s.date), y = py(s.v);
@@ -783,6 +769,7 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
     { svg: '<circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--s1)" stroke-width="2.5"/>', t: UI.legend[1] },
     { svg: '<rect x="1" y="0" width="12" height="14" fill="var(--s2)" fill-opacity="0.3"/><line x1="0" x2="14" y1="1" y2="1" stroke="var(--s2)" stroke-width="2.5"/>', t: UI.legend[2] },
   ];
+  if (!SYSTEMS.some((s) => s.kind === 'range')) items.pop();
   for (const it of items) {
     const span = document.createElement('span');
     const s = document.createElementNS(NS, 'svg');
@@ -798,9 +785,7 @@ for (const s of SYSTEMS.filter((s) => s.kind !== 'range')) {
 {
   const tb = document.querySelector('#table tbody');
   const sub = (text) => { const d = document.createElement('div'); d.className = 'bound-b'; d.textContent = text; return d; };
-  // rows in order of strength: a theory comes before the notations at the same height, a range after its sortV
-  // (its lower end, or for ω-Y (official), which has no proven lower bound, the place the community believes in),
-  // and ranges with the same sortV in the order of rank
+  // At equal strength, show the theory first and sort systems by definition date.
   const rows = [
     ...TICKS.map((t) => ({ key: t.v - 1e-6, theory: t })),
     ...SYSTEMS.map((s) => ({ key: s.kind === 'range' ? s.sortV + s.rank * 1e-6 : s.v, sys: s })),

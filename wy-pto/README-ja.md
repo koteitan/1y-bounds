@@ -2,23 +2,28 @@
 
 # 公式の ω-Y の順序型
 
-このディレクトリでは、公式の ω-Y 数列の順序型 $`|\text{official ω-Y}|`$ を、weak magma の ω-Y 数列の順序型 $`|\text{weak ω-Y}|`$ と比べる。後者は [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) が Lean で求めた。次の等式を Lean で証明した。
+## 主定理
+
+公式の ω-Y 数列と weak-magma ω-Y 数列は、それぞれの規則で生成した数列を辞書式順序で並べると、同じ順序型を持つ。
 
 ```math
-|\text{official ω-Y}| = |\text{weak ω-Y}| .
+\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
+= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
+= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
 ```
 
-## 状況
+[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) の記法で、$`F_{r,k}`$ は層 $`r`$、鍵の長さ $`k`$ の有限帯の反射公理を表す。$`|T|_{\mathrm{WO}}`$ は理論 $`T`$ が整礎性を証明できる計算可能な整列順序の順序型の上限である。
 
-- 紙の証明：完了。作業ノートは [notes/](notes/)（日本語のみ）にある。証明の鎖の概要は [notes/24-status.md](notes/24-status.md)、その見直しは [notes/40-review.md](notes/40-review.md) にある。
-- Lean で[順序型の等式](WyPto/Transfer/Cofinality.lean)を追加仮定なしで証明した。 `WyPto.omegaType_eq_weak`
-- 数列をそのまま写すと、weak から公式への共終な順序埋め込みになる。種の順位の族も互いに共終である。 `WyPto.weakEmbedding_cofinal`, `WyPto.seeds_mutually_cofinal`
-- [marker 規則と weak 展開の一致](notes/50-rmk-proof.md)を示した。[辺の細分](notes/51-subdivision.md)により展開後の親番号の一致と `HypRouteTotals` を証明した。
-- [枠の間の比較](notes/45-transfer-lean.md)のうち、枠そのものの親番号の式を証明した。展開後の式は[根の位置と累積個数](notes/46-frame-cuts.md)（`HypFrameCuts`）に帰着した。 [`omegaType_eq_weak_of_cells_cuts`](WyPto/Transfer/FrameCuts.lean)
-- [根の位置](notes/47-root-cases.md)をすべての高さと列について証明した。 [`LinkedFrames.root_cases`](WyPto/Transfer/RootCases.lean)
-- 展開後の親番号列の一致は、[親ごとの挿入数の一致](notes/48-parent-totals.md)と同値である。 [`hypExpandedParents_iff_totals`](WyPto/Transfer/RouteTotals.lean)
-- [weak の印の表](notes/49-marker-bucket.md)で marker の 3 つの判定を置き換えても出力は同じである。
-- 上の定理はどれも、公理 `propext`、`Classical.choice`、`Quot.sound` だけに依存する。
+種 $`[1,D+2]`$ の公式での順位を $`a(D)`$、weak-magma での順位を $`b(D)`$ とする。この二つの順位の族は互いに共終である。
+
+```math
+\begin{aligned}
+&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
+&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\end{aligned}
+```
+
+[Cofinality.lean](WyPto/Transfer/Cofinality.lean) の `WyPto.omegaType_eq_weak` と `WyPto.omegaType_eq_woPTO` が二つの等式を、`WyPto.seeds_mutually_cofinal` が相互共終性を証明する。
 
 ## 構成
 
@@ -27,7 +32,21 @@
 
 ## ビルド
 
-このディレクトリで `lake build` を実行する。ツールチェーンは [lean-toolchain](lean-toolchain) にある。Mathlib と [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) に Lake で依存する。
+Git と [elan](https://github.com/leanprover/elan) をインストールする。リポジトリの取得から全体のビルドまで、次のコマンドで実行できる。
+
+```sh
+git clone https://github.com/koteitan/1y-bounds.git
+cd 1y-bounds/wy-pto
+lake build
+```
+
+リポジトリを取得済みなら、`wy-pto/` で `lake build` を実行する。初回は [lean-toolchain](lean-toolchain) で指定した Lean 4.33.1 と [lake-manifest.json](lake-manifest.json) に記録した依存パッケージを取得するため、ネットワーク接続が必要になる。
+
+主定理とその依存先だけをビルドする場合は、`wy-pto/` で次を実行する。
+
+```sh
+lake build WyPto.Transfer.Cofinality
+```
 
 ## ライセンス
 

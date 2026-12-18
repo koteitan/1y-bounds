@@ -2,23 +2,28 @@
 
 # 官方 ω-Y 的序型
 
-本目錄比較官方 ω-Y 數列的序型 $`|\text{official ω-Y}|`$ 與 weak magma ω-Y 數列的序型 $`|\text{weak ω-Y}|`$。後者由 [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) 在 Lean 中求得。我們在 Lean 中證明了以下等式。
+## 主定理
+
+將官方 ω-Y 和 weak-magma ω-Y 各自生成的數列按字典序排列，所得的兩個良序具有相同的序型。
 
 ```math
-|\text{official ω-Y}| = |\text{weak ω-Y}| .
+\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
+= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
+= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
 ```
 
-## 現況
+沿用 [WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) 的記號，$`F_{r,k}`$ 表示第 $`r`$ 層、鍵長為 $`k`$ 的有限帶反射公理。$`|T|_{\mathrm{WO}}`$ 是理論 $`T`$ 能證明其良基性的可計算良序的序型的上確界。
 
-- 紙上證明：已完成。工作筆記在 [notes/](notes/)（僅日語）。證明鏈的概覽見 [notes/24-status.md](notes/24-status.md)，其複查見 [notes/40-review.md](notes/40-review.md)。
-- 已在 Lean 中無附加假設地證明[序型相等](WyPto/Transfer/Cofinality.lean)。 `WyPto.omegaType_eq_weak`
-- 保持數列不變的映射給出了從 weak 到官方的共尾序嵌入。兩族種子數列的秩也互相共尾。 `WyPto.weakEmbedding_cofinal`, `WyPto.seeds_mutually_cofinal`
-- 已證明 [marker 規則與 weak 展開一致](notes/50-rmk-proof.md)。透過[細分邊](notes/51-subdivision.md)證明了展開後父編號的一致性及 `HypRouteTotals`。
-- 在[框架間的比較](notes/45-transfer-lean.md)中，已證明框架本身的父節點欄號公式。展開後的公式已歸約為[根的位置和累計個數](notes/46-frame-cuts.md)（`HypFrameCuts`）。 [`omegaType_eq_weak_of_cells_cuts`](WyPto/Transfer/FrameCuts.lean)
-- 已對所有高度和欄證明了[根的位置](notes/47-root-cases.md)。 [`LinkedFrames.root_cases`](WyPto/Transfer/RootCases.lean)
-- 展開後的父節點編號序列相等，等價於[按父節點所在欄統計的插入數相等](notes/48-parent-totals.md)。 [`hypExpandedParents_iff_totals`](WyPto/Transfer/RouteTotals.lean)
-- 用 [weak 的標記表](notes/49-marker-bucket.md)替換 marker 的三項判定後，輸出保持不變。
-- 以上每個定理只依賴公理 `propext`、`Classical.choice` 和 `Quot.sound`。
+設種子 $`[1,D+2]`$ 在官方和 weak-magma 兩種順序中的秩分別為 $`a(D)`$ 和 $`b(D)`$。這兩族秩互相共尾。
+
+```math
+\begin{aligned}
+&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
+&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\end{aligned}
+```
+
+[Cofinality.lean](WyPto/Transfer/Cofinality.lean) 中的 `WyPto.omegaType_eq_weak` 和 `WyPto.omegaType_eq_woPTO` 證明了上述兩個等式，`WyPto.seeds_mutually_cofinal` 證明了相互共尾性。
 
 ## 結構
 
@@ -27,7 +32,21 @@
 
 ## 建置
 
-在本目錄中執行 `lake build`。工具鏈見 [lean-toolchain](lean-toolchain)。本專案透過 Lake 依賴 Mathlib 和 [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)。
+安裝 Git 和 [elan](https://github.com/leanprover/elan) 後，執行以下指令複製儲存庫並建置整個專案。
+
+```sh
+git clone https://github.com/koteitan/1y-bounds.git
+cd 1y-bounds/wy-pto
+lake build
+```
+
+如果已有儲存庫副本，在 `wy-pto/` 中執行 `lake build` 即可。首次建置需要連網取得 [lean-toolchain](lean-toolchain) 指定的 Lean 4.33.1 和 [lake-manifest.json](lake-manifest.json) 鎖定的相依套件。
+
+若只建置主定理及其相依項目，在 `wy-pto/` 中執行以下指令。
+
+```sh
+lake build WyPto.Transfer.Cofinality
+```
 
 ## 授權
 
