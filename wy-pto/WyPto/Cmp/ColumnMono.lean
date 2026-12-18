@@ -384,10 +384,28 @@ private theorem leftLeAt_push {L : Mountain} {col : Column} {r : Ref} (hr : r.co
   rw [cellAt_push_left (Nat.lt_trans hlt hr)] at hlc
   exact hrow lc hlc
 
-private theorem colLt_of_top {L : Mountain} {fuel' : Nat} {col col' c' : Column} {child' : Cell}
+/-- On canonical columns, even a strict difference in rows at the first
+disagreement comes with a strict difference in parent columns. -/
+def ParentLt (a b : Column) : Prop :=
+  ∃ k : Nat, (∀ j : Nat, j < k → (a[j]?).map RL = (b[j]?).map RL) ∧
+    ((a[k]? = none ∧ ∃ y, b[k]? = some y) ∨
+     ∃ (x y : Cell) (p q : Ref), a[k]? = some x ∧ b[k]? = some y ∧
+       x.left = some p ∧ y.left = some q ∧ p.column < q.column ∧ y.row ≤ x.row)
+
+theorem ParentLt.colLt {a b : Column} (h : ParentLt a b) : ColLt a b := by
+  obtain ⟨k, heq, hd⟩ := h
+  refine ⟨k, heq, ?_⟩
+  rcases hd with h | ⟨x, y, p, q, hx, hy, hp, hq, hlt, hr⟩
+  · exact Or.inl h
+  refine Or.inr ⟨x, y, hx, hy, ?_⟩
+  rcases lt_or_eq_of_le hr with h | h
+  · exact Or.inl h
+  · exact Or.inr ⟨h.symm, p, q, hp, hq, hlt⟩
+
+private theorem parentLt_of_top {L : Mountain} {fuel' : Nat} {col col' c' : Column} {child' : Cell}
     (hc' : growColumn L fuel' col' = .ok c') (hsz : col.size = col'.size)
     (hRL : ∀ j : Nat, (col[j]?).map RL = (col'[j]?).map RL)
-    (ht' : col'.back? = some child') (h1 : child'.value ≠ 1) : ColLt col c' := by
+    (ht' : col'.back? = some child') (h1 : child'.value ≠ 1) : ParentLt col c' := by
   have hgrow := growColumn_grows hc' ht' h1
   obtain ⟨_, hpre⟩ := growColumn_prefix hc'
   refine ⟨col.size, fun j hj => ?_, Or.inl ⟨by simp, ?_⟩⟩
@@ -398,7 +416,7 @@ private theorem colLt_of_top {L : Mountain} {fuel' : Nat} {col col' c' : Column}
 /-- **Canonical growth is monotone in the value.** Two growths on the same left mountain from
 columns with the same rows and left endpoints, whose top values are `v < v'`, end in columns
 `c ◁ c'`. -/
-theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size → LeftOK L r) :
+theorem growColumn_parentLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size → LeftOK L r) :
     ∀ (fuel : Nat) {fuel' : Nat} {col col' c c' : Column} {child child' : Cell},
     growColumn L fuel col = .ok c → growColumn L fuel' col' = .ok c' →
     col.size = col'.size → (∀ j : Nat, (col[j]?).map RL = (col'[j]?).map RL) →
@@ -406,7 +424,7 @@ theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size →
     0 < child.value → child.value < child'.value →
     (∀ l, child.left = some l → l.column < L.size ∧
       ∀ lc, cellAt L l = .ok lc → lc.row ≤ child.row) →
-    ColLt c c' := by
+    ParentLt c c' := by
   intro fuel
   induction fuel with
   | zero =>
@@ -414,7 +432,7 @@ theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size →
     by_cases ho : child.value = 1
     · rw [growColumn_top _ ht ho, Except.ok.injEq] at hc
       subst hc
-      exact colLt_of_top hc' hsz hRL ht' (by omega)
+      exact parentLt_of_top hc' hsz hRL ht' (by omega)
     · rw [growColumn] at hc
       simp [ht, ho, show child.value ≠ 0 by omega] at hc
   | succ f ih =>
@@ -422,7 +440,7 @@ theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size →
     by_cases ho : child.value = 1
     · rw [growColumn_top _ ht ho, Except.ok.injEq] at hc
       subst hc
-      exact colLt_of_top hc' hsz hRL ht' (by omega)
+      exact parentLt_of_top hc' hsz hRL ht' (by omega)
     have hz : child.value ≠ 0 := by omega
     have ho' : child'.value ≠ 1 := by omega
     have hz' : child'.value ≠ 0 := by omega
@@ -543,21 +561,25 @@ theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size →
           Array.getElem?_push, if_neg (by omega), if_neg (by omega)]
         exact hRL j
       · refine ⟨⟨Row.B child.row parent.row, child.value - parent.value, some p⟩,
-          ⟨Row.B child'.row parent'.row, child'.value - parent'.value, some p'⟩, ?_, ?_, ?_⟩
+          ⟨Row.B child'.row parent'.row, child'.value - parent'.value, some p'⟩, p, p', ?_, ?_, rfl, rfl, hcolLt, ?_⟩
         · rw [hpref col.size (by simp)]
           simp
         · rw [hpref' col.size (by simp; omega), hsz]
           simp
-        · rcases lt_or_eq_of_le hB with hB | hB
-          · left
-            show Row.B child'.row parent'.row < Row.B child.row parent.row
-            rw [← hrowEq]
-            exact hB
-          · right
-            refine ⟨?_, p, p', rfl, rfl, hcolLt⟩
-            show Row.B child.row parent.row = Row.B child'.row parent'.row
-            rw [← hrowEq]
-            exact hB.symm
+        · show Row.B child'.row parent'.row ≤ Row.B child.row parent.row
+          rwa [← hrowEq]
+
+theorem growColumn_colLt {L : Mountain} (hL : ∀ r : Ref, r.column < L.size → LeftOK L r) :
+    ∀ (fuel : Nat) {fuel' : Nat} {col col' c c' : Column} {child child' : Cell},
+    growColumn L fuel col = .ok c → growColumn L fuel' col' = .ok c' →
+    col.size = col'.size → (∀ j : Nat, (col[j]?).map RL = (col'[j]?).map RL) →
+    col.back? = some child → col'.back? = some child' →
+    0 < child.value → child.value < child'.value →
+    (∀ l, child.left = some l → l.column < L.size ∧
+      ∀ lc, cellAt L l = .ok lc → lc.row ≤ child.row) →
+    ColLt c c' := by
+  intro fuel fuel' col col' c c' child child' hc hc' hsz hr ht ht' hp hlt hl
+  exact (growColumn_parentLt hL fuel hc hc' hsz hr ht ht' hp hlt hl).colLt
 
 /-! ## Built mountains -/
 
@@ -671,9 +693,9 @@ theorem BuiltInv.empty : BuiltInv #[] :=
   ⟨fun r hr => by simp at hr, fun c hc => by simp at hc⟩
 
 /-- **(H1), one column.** On a built left mountain, a smaller value gives a `◁`-smaller column. -/
-theorem buildColumn_colLt {L : Mountain} (hI : BuiltInv L) {v v' : Nat} {c c' : Column}
+theorem buildColumn_parentLt {L : Mountain} (hI : BuiltInv L) {v v' : Nat} {c c' : Column}
     (h : buildColumn L v = .ok c) (h' : buildColumn L v' = .ok c') (hlt : v < v') :
-    ColLt c c' := by
+    ParentLt c c' := by
   have hv : v ≠ 0 := by
     intro hv; unfold buildColumn at h; simp [hv] at h
   have hv' : v' ≠ 0 := by omega
@@ -682,7 +704,7 @@ theorem buildColumn_colLt {L : Mountain} (hI : BuiltInv L) {v v' : Nat} {c c' : 
   simp only [hv, hv', if_false] at h h'
   have hback : ∀ w : Nat, (initialColumn L.size w).back? =
       some ⟨1, w, if L.size = 0 then none else some ⟨L.size - 1, 0⟩⟩ := fun w => rfl
-  refine growColumn_colLt hI.1 (v - 1) h h' rfl ?_ (hback v) (hback v') hvpos hlt ?_
+  refine growColumn_parentLt hI.1 (v - 1) h h' rfl ?_ (hback v) (hback v') hvpos hlt ?_
   · intro j
     rcases j with _ | _ | j <;> simp [initialColumn, RL]
   · intro l hl
@@ -696,12 +718,17 @@ theorem buildColumn_colLt {L : Mountain} (hI : BuiltInv L) {v v' : Nat} {c c' : 
       subst hlc
       exact Row.zero_le _
 
+theorem buildColumn_colLt {L : Mountain} (hI : BuiltInv L) {v v' : Nat} {c c' : Column}
+    (h : buildColumn L v = .ok c) (h' : buildColumn L v' = .ok c') (hlt : v < v') :
+    ColLt c c' := by
+  exact (buildColumn_parentLt hI h h' hlt).colLt
+
 /-- **(H1).** Two built mountains with the same values left of column `n` and values `v < v'` at
 column `n` have columns `c ◁ c'` there. -/
-theorem build_colLt {front tl tl' : List Nat} {v v' : Nat} {R R' : Mountain}
+theorem build_parentLt {front tl tl' : List Nat} {v v' : Nat} {R R' : Mountain}
     (h : build (front ++ v :: tl) = .ok R) (h' : build (front ++ v' :: tl') = .ok R')
     (hlt : v < v') :
-    ∃ c c', R[front.length]? = some c ∧ R'[front.length]? = some c' ∧ ColLt c c' := by
+    ∃ c c', R[front.length]? = some c ∧ R'[front.length]? = some c' ∧ ParentLt c c' := by
   obtain ⟨M, hM, hR⟩ := buildFrom_append_success_iff.mp (buildFrom_of_build h)
   obtain ⟨M', hM', hR'⟩ := buildFrom_append_success_iff.mp (buildFrom_of_build h')
   rw [hM, Except.ok.injEq] at hM'
@@ -715,10 +742,17 @@ theorem build_colLt {front tl tl' : List Nat} {v v' : Nat} {R R' : Mountain}
   | error e => simp [buildFrom, hb'] at hR'
   | ok col' =>
   simp only [buildFrom, hb, hb', except_bind_ok] at hR hR'
-  refine ⟨col, col', ?_, ?_, buildColumn_colLt hI hb hb' hlt⟩
+  refine ⟨col, col', ?_, ?_, buildColumn_parentLt hI hb hb' hlt⟩
   · rw [← hsz, buildFrom_preserves_columns hR (by simp)]
     simp
   · rw [← hsz, buildFrom_preserves_columns hR' (by simp)]
     simp
+
+theorem build_colLt {front tl tl' : List Nat} {v v' : Nat} {R R' : Mountain}
+    (h : build (front ++ v :: tl) = .ok R) (h' : build (front ++ v' :: tl') = .ok R')
+    (hlt : v < v') :
+    ∃ c c', R[front.length]? = some c ∧ R'[front.length]? = some c' ∧ ColLt c c' := by
+  obtain ⟨c, c', hc, hc', hlt'⟩ := build_parentLt h h' hlt
+  exact ⟨c, c', hc, hc', hlt'.colLt⟩
 
 end WyPto.Cmp

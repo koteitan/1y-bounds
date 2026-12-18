@@ -88,7 +88,7 @@ theorem root_record_eq (hLast : 1 < last) {copies : Nat}
       F.height execution.source < F.height upper := by
     simpa only [hRootFront] using hRootSpec.2.2.2.2
   have tail : ParentPath F root packet.blocker := hBlocker ▸ ParentPath.refl _
-  obtain ⟨boundary, z', hCut', hBC, hBF, hBz, hPz, hPar, hValue, hle, hE, hN⟩ :=
+  obtain ⟨boundary, z', hCut', hBC, hBF, _, hBz, hPz, hPar, hValue, hle, hE, hN⟩ :=
     execution.fixed_root_crossing_eq hLast hCopies hRun packet hFixed hPacketRight hRootReal
       hRootColumn hPath' tail (hRootLow.trans execution.copy.read.source_row_le_output)
       (fun upper hUpper => execution.copy.row_lt_root_height hLast

@@ -4,7 +4,7 @@ import WyPto.Total.EqAtFrame
 import OmegaY.Expansion.FinalPhysicalMarkerRecognition
 
 /-!
-# (γ) for the copies of markers: no equality in the source ⇒ none in the copy
+# Preservation of equality searches at physical copies of markers
 
 For a real marker `μ` of the source with no equality, its physical copy `φ(μ)` has none either
 (paper 13-tie (T2)). If the source search ends at once (`Q(μ) = P(μ)`), so does the copy's.
@@ -13,12 +13,30 @@ the last record `z`; Phyrion's `compare_effective_all` turns `v(φ(μ)) < v(φ(z
 comparison of the effective copies `ψ(μ)`, `ψ(z)`, which is (C) (`CopiedStrict.lean`).
 The two step lemmas are copies of Phyrion's `recognize_direct_all`
 (`ActualLowPhysicalCases.lean`) and `physical_comparison_criterion_all`
-(`PhysicalRootNondirect.lean`) with "no equality" as the conclusion.
+(`PhysicalRootNondirect.lean`) with the last record and its column tracked for both strict and equal values.
 -/
 
 namespace OmegaY.Expansion
 
 open Canonical Geometry Frame
+
+/-- The search at threshold v+1 finds the value v in column k. -/
+def Lands (A : Mountain) (u : (Frame.ofMountain A).Node) (k : Nat) : Prop :=
+  ∃ r c, findParentAux A ((Frame.ofMountain A).value u + 1) u.1.val (Frame.ref u) = .ok r ∧
+    cellAt A r = .ok c ∧ c.value = (Frame.ofMountain A).value u ∧ r.column = k
+
+theorem PreservesColumns.lands {A R : Mountain} (h : PreservesColumns A R)
+    {u : (Frame.ofMountain A).Node} {k : Nat} (hl : Lands A u k) :
+    Lands R (h.mapNode u) k := by
+  obtain ⟨r, c, hf, hc, hv, hr⟩ := hl
+  have hu : (Frame.ref u).column < A.size := u.1.isLt
+  obtain ⟨nodes, hn, _⟩ := cellAt_ok_iff.mp hc
+  have hval : (Frame.ofMountain R).value (h.mapNode u) = (Frame.ofMountain A).value u :=
+    congrArg Cell.value (h.mapNode_cell u)
+  refine ⟨r, c, ?_, (h.cellAt (Array.getElem?_eq_some_iff.mp hn).1).trans hc, hv.trans hval.symm, hr⟩
+  rw [hval, h.mapNode_ref, h.mapNode_column]
+  exact (findParentAux_eq_of_left_columns (cellAt_eq_of_column_eq (h _ hu))
+    (fun i hi => h i (hi.trans hu)) _ _).trans hf
 
 /-- No equality is kept by complete column preservation. -/
 theorem PreservesColumns.noEqAt {A R : Mountain} (h : PreservesColumns A R)
@@ -103,8 +121,8 @@ variable {front : List Nat} {last : Nat} {p : Preparation front last}
   {source parent : (Frame.ofMountain p.reduced).Node}
   (packet : AnySourceBlockerPacket p block start references source parent ambient)
 
-/-- **The physical copy has no equality when the effective copies keep `<`.** -/
-theorem physical_noEq_criterion_all
+/-- **The last record of a physical copy, for both comparison outcomes.** -/
+theorem physical_record_all
     {next copies : Nat} (s : DynamicBlockState p block start references next ambient)
     (history : CopyRunHistory p block start references next ambient) (hLast : 1 < last)
     (hStartRun : (forIn (List.range copies) p.reduced (fun block mountain => do
@@ -118,8 +136,11 @@ theorem physical_noEq_criterion_all
       node.1.val < physical.outputRef.column → Real node →
       (Frame.ofMountain ambient).rawParent node = some father →
         (Frame.ofMountain ambient).P node = some father) :
-    (Frame.ofMountain ambient).value packet.pair.u < (Frame.ofMountain ambient).value packet.pair.z →
-      ∃ u : (Frame.ofMountain ambient).Node, Frame.ref u = physical.outputRef ∧ NoEqAt ambient u := by
+    ∃ u : (Frame.ofMountain ambient).Node, Frame.ref u = physical.outputRef ∧
+      ((Frame.ofMountain ambient).value packet.pair.u < (Frame.ofMountain ambient).value packet.pair.z →
+        NoEqAt ambient u) ∧
+      ((Frame.ofMountain ambient).value packet.pair.u = (Frame.ofMountain ambient).value packet.pair.z →
+        Lands ambient u (packet.blocker.1.val + block * (p.reduced.size - 1 - p.root.column))) := by
   let F := Frame.ofMountain p.reduced
   let G := Frame.ofMountain ambient
   have hNormal := build_normal_of_success p.reduced_build
@@ -201,21 +222,50 @@ theorem physical_noEq_criterion_all
   obtain ⟨actual, hActual, _, _, hSmall, _⟩ := hSums.rawParent_upper s.ambient_valid hUReal hUpper
   have he : actual = uParent := Option.some.inj (hActual.symm.trans hRawU)
   subst actual
-  intro hStrict
-  have hEffective : packet.pair.uCopy.read.outputCell.value < zCopy.read.outputCell.value := by
-    change (G.cell packet.pair.u).value < (G.cell packet.pair.z).value at hStrict
-    rw [packet.pair.u_cell, hZEffectiveCell] at hStrict
-    exact hStrict
-  have hPhysical := ((physical.compare_effective_all zPhysical hLast s.ambient_valid hSums
-    packet.source_parent packet.source_last_parent hMarked hZMarked hParentBound).2).mpr hEffective
-  have hValues : G.value u < G.value z := by
-    change (G.cell u).value < (G.cell z).value
-    rw [hUCell, hZCell]
-    exact hPhysical
-  have hP := Frame.P_of_record_barrier s.ambient_valid.toOrdered hQ path hZP hValues.le hSmall
-  refine ⟨u, hURef, ?_⟩
-  intro r rc hf hrc
-  exact WyPto.Chain.no_eq_of_record s.ambient_valid.toOrdered hUReal hP hQ path hZP hValues hf hrc
+  have hcmp := physical.compare_effective_all zPhysical hLast s.ambient_valid hSums
+    packet.source_parent packet.source_last_parent hMarked hZMarked hParentBound
+  have hc : (G.value u ≤ G.value z ↔ G.value packet.pair.u ≤ G.value packet.pair.z) ∧
+      (G.value u < G.value z ↔ G.value packet.pair.u < G.value packet.pair.z) := by
+    simp only [Frame.value, hUCell, hZEffectiveCell]
+    rw [hZCell, packet.pair.u_cell]
+    exact hcmp
+  refine ⟨u, hURef, ?_, ?_⟩
+  · intro hStrict
+    have hValues := hc.2.mpr hStrict
+    have hP := Frame.P_of_record_barrier s.ambient_valid.toOrdered hQ path hZP hValues.le hSmall
+    intro r rc hf hrc
+    exact WyPto.Chain.no_eq_of_record s.ambient_valid.toOrdered hUReal hP hQ path hZP hValues hf hrc
+  · intro hEq
+    have hValues : G.value u = G.value z :=
+      le_antisymm (hc.1.mpr hEq.le) (le_of_not_gt fun h => (hc.2.mp h).ne hEq)
+    have hP := Frame.P_of_record_barrier s.ambient_valid.toOrdered hQ path hZP hValues.le hSmall
+    refine ⟨Frame.ref z, G.cell z,
+      WyPto.Chain.search_succ_of_record s.ambient_valid.toOrdered hP hQ path hZP hValues.symm,
+      Canonical.cellAt_of_frame_node ambient z, hValues.symm, ?_⟩
+    rw [hZRef]
+    exact zCopy.data.destination.symm
+
+/-- **The physical copy has no equality when the effective copies keep `<`.** -/
+theorem physical_noEq_criterion_all
+    {next copies : Nat} (s : DynamicBlockState p block start references next ambient)
+    (history : CopyRunHistory p block start references next ambient) (hLast : 1 < last)
+    (hStartRun : (forIn (List.range copies) p.reduced (fun block mountain => do
+      let next ← copyBlock mountain p.marked p.boundaries p.root.column
+        (p.initial.size - 1 - p.root.column) (block + 1)
+      pure (.yield next)) : Result Mountain) = .ok start)
+    (physical : PhysicalMarkerRead packet.pair.uCopy)
+    (hMarked : BucketMem p.marked source.1.val (Frame.ref source))
+    (hBefore : source.1.val < next)
+    (hLeft : ∀ (node father : (Frame.ofMountain ambient).Node),
+      node.1.val < physical.outputRef.column → Real node →
+      (Frame.ofMountain ambient).rawParent node = some father →
+        (Frame.ofMountain ambient).P node = some father) :
+    (Frame.ofMountain ambient).value packet.pair.u < (Frame.ofMountain ambient).value packet.pair.z →
+      ∃ u : (Frame.ofMountain ambient).Node, Frame.ref u = physical.outputRef ∧ NoEqAt ambient u := by
+  intro h
+  obtain ⟨u, hu, hn, _⟩ := packet.physical_record_all s history hLast hStartRun physical
+    hMarked hBefore hLeft
+  exact ⟨u, hu, hn h⟩
 
 end AnySourceBlockerPacket
 
@@ -225,14 +275,15 @@ variable {front : List Nat} {last : Nat} {p : Preparation front last} {result : 
   {node : (Frame.ofMountain result).Node} {origin : CopiedNodeOrigin p result node}
 
 /-- **(T2): the physical copy of a real marker without equality has no equality.** -/
-theorem physical_noeq (execution : ExecutedNodeCopy origin) (hLast : 1 < last) {copies : Nat}
+theorem physical_tie (execution : ExecutedNodeCopy origin) (hLast : 1 < last) {copies : Nat}
     (hRun : expandDiagram (front ++ [last]) copies = .ok result)
     (physical : PhysicalMarkerRead execution.copy)
     (hSourceReal : Real execution.source)
     (hMarked : BucketMem p.marked execution.source.1.val (Frame.ref execution.source))
     (hRef : Frame.ref node = physical.outputRef)
-    (hNo : NoEqAt p.reduced execution.source) :
-    NoEqAt result node := by
+    : (NoEqAt p.reduced execution.source → NoEqAt result node) ∧
+      ∀ k, Lands p.reduced execution.source k → p.root.column < k ∧
+        Lands result node (k + origin.block * (p.reduced.size - 1 - p.root.column)) := by
   let F := Frame.ofMountain p.reduced
   let G := Frame.ofMountain result
   have hLegal := build_success_legal p.initial_build
@@ -241,7 +292,9 @@ theorem physical_noeq (execution : ExecutedNodeCopy origin) (hLast : 1 < last) {
   have hF := hNormal.toOrdered
   obtain ⟨parent, hParent, hParentBound, _⟩ := p.real_marker_parent hSourceReal hMarked
   by_cases hDirect : F.Q execution.source = some parent
-  · exact physical.direct_noEq hLast hRun hMarked hParent hDirect hRef
+  · refine ⟨fun _ => physical.direct_noEq hLast hRun hMarked hParent hDirect hRef, ?_⟩
+    rintro k ⟨r, c, hf, hc, hv, _⟩
+    exact False.elim (noEqAt_of_Q_eq_P hF hDirect hParent r c hf hc hv)
   have hRaw : ∀ (current father : G.Node), Frame.Real current →
       G.rawParent current = some father → G.P current = some father := by
     intro current father hReal h
@@ -274,26 +327,46 @@ theorem physical_noeq (execution : ExecutedNodeCopy origin) (hLast : 1 < last) {
     rw [origin.preserved.mapNode_ref, origin.preserved.mapNode_ref,
       origin.preserved.findParent current.1.isLt] at hFind
     exact (Executable.findParent_ref_iff origin.after_state.ambient_valid.toOrdered current father).mp hFind
-  have hCrit := comparison.physical_noEq_criterion_all origin.after_state origin.after_history hLast
+  obtain ⟨uA, huA, hNeg, hPos⟩ := comparison.physical_record_all origin.after_state origin.after_history hLast
     origin.start_run localPhysical hMarked hBefore hLocalLeft
   have hBlockerRight : p.root.column < comparison.blocker.1.val :=
     hParentBound.trans_lt (Frame.P_column_lt hF comparison.source_last_parent)
-  obtain ⟨_, hCmpLt⟩ := origin.after_state.preserved_copied_blocker_comparison origin.after_history
+  obtain ⟨hCmpEq, hCmpLt⟩ := origin.after_state.preserved_copied_blocker_comparison origin.after_history
     hLast origin.start_run comparison hBefore origin.preserved hLegal hRun
     (fun current father _ hReal h => hRaw current father hReal h)
     (fun current father _ _ hReal h => hRaw current father hReal h) hBlockerRight
-  have hSrcLt : F.value execution.source < F.value comparison.blocker :=
-    lt_of_le_of_ne comparison.source_value (fun h => ne_of_noEqAt hF hNo hParent
-      comparison.source_candidate comparison.source_path comparison.source_last_parent h.symm)
-  have hFinalLt := hCmpLt.mpr hSrcLt
-  rw [(comparison.extend_values origin.preserved).1, (comparison.extend_values origin.preserved).2]
-    at hFinalLt
-  obtain ⟨uA, huA, hNoA⟩ := hCrit hFinalLt
-  have hMap := origin.preserved.noEqAt origin.after_state.ambient_valid.toOrdered hNoA
   have hEqNode : origin.preserved.mapNode uA = node := Executable.ref_injective _ (by
     rw [origin.preserved.mapNode_ref, huA, hPhysicalRef, hRef])
-  rw [hEqNode] at hMap
-  exact hMap
+  rw [(comparison.extend_values origin.preserved).1, (comparison.extend_values origin.preserved).2]
+    at hCmpEq hCmpLt
+  constructor
+  · intro hNo
+    have hSrcLt : F.value execution.source < F.value comparison.blocker :=
+      lt_of_le_of_ne comparison.source_value (fun h => ne_of_noEqAt hF hNo hParent
+        comparison.source_candidate comparison.source_path comparison.source_last_parent h.symm)
+    rw [← hEqNode]
+    exact origin.preserved.noEqAt origin.after_state.ambient_valid.toOrdered (hNeg (hCmpLt.mpr hSrcLt))
+  · rintro k ⟨r, c, hf, hc, hv, rfl⟩
+    obtain ⟨q, z, hQ, hp, hz, hval, hPz⟩ :=
+      WyPto.Chain.eqAt_frame_path hF _ _ hParent hf hc hv
+    have heq : q = comparison.candidate := Option.some.inj (hQ.symm.trans comparison.source_candidate)
+    subst q
+    have he := WyPto.Chain.chain_same_parent hF hp comparison.source_path hPz comparison.source_last_parent
+    subst z
+    rw [← hz]
+    have ht := origin.preserved.lands (hPos (hCmpEq.mpr hval.symm))
+    rw [hEqNode] at ht
+    exact ⟨hBlockerRight, ht⟩
+
+theorem physical_noeq (execution : ExecutedNodeCopy origin) (hLast : 1 < last) {copies : Nat}
+    (hRun : expandDiagram (front ++ [last]) copies = .ok result)
+    (physical : PhysicalMarkerRead execution.copy)
+    (hSourceReal : Real execution.source)
+    (hMarked : BucketMem p.marked execution.source.1.val (Frame.ref execution.source))
+    (hRef : Frame.ref node = physical.outputRef)
+    (hNo : NoEqAt p.reduced execution.source) :
+    NoEqAt result node := by
+  exact (execution.physical_tie hLast hRun physical hSourceReal hMarked hRef).1 hNo
 
 end ExecutedNodeCopy
 
@@ -303,3 +376,5 @@ end OmegaY.Expansion
 #print axioms OmegaY.Expansion.PhysicalMarkerRead.direct_noEq
 #print axioms OmegaY.Expansion.AnySourceBlockerPacket.physical_noEq_criterion_all
 #print axioms OmegaY.Expansion.ExecutedNodeCopy.physical_noeq
+
+#print axioms OmegaY.Expansion.ExecutedNodeCopy.physical_tie

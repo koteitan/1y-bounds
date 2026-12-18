@@ -2,7 +2,7 @@
 
 # 公式の ω-Y の順序型
 
-このディレクトリでは、公式の ω-Y 数列の順序型 $`|\text{official ω-Y}|`$ を、weak magma の ω-Y 数列の順序型 $`|\text{weak ω-Y}|`$ と比べる。後者は [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) が Lean で求めた。目標は次の等式である。
+このディレクトリでは、公式の ω-Y 数列の順序型 $`|\text{official ω-Y}|`$ を、weak magma の ω-Y 数列の順序型 $`|\text{weak ω-Y}|`$ と比べる。後者は [Phyrion1343/WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) が Lean で求めた。次の等式を Lean で証明した。
 
 ```math
 |\text{official ω-Y}| = |\text{weak ω-Y}| .
@@ -11,10 +11,13 @@
 ## 状況
 
 - 紙の証明：完了。作業ノートは [notes/](notes/)（日本語のみ）にある。証明の鎖の概要は [notes/24-status.md](notes/24-status.md)、その見直しは [notes/40-review.md](notes/40-review.md) にある。
-- Lean で示したこと：$`|\text{official ω-Y}| \le |\text{weak ω-Y}|`$（[WyPto/Total/Dynamics.lean](WyPto/Total/Dynamics.lean) の `WyPto.Dyn.omegaType_le_weak`）。
-- Lean での等式：[WyPto/Cmp/RmkCells.lean](WyPto/Cmp/RmkCells.lean) の `WyPto.Cmp.omegaType_eq_weak_of_Cells_TR` が、次の 2 つの仮定から等式を示す。どちらも紙では示したが、Lean ではまだである。
-  - `HypRmkCells`：写した列のそれぞれで、weak の規則と marker の規則は同じ節点を置く（[notes/12-leaves.md](notes/12-leaves.md) の命題 10.27。計画は [notes/44-rmk-lean.md](notes/44-rmk-lean.md)）。
-  - `HypTRw`：枠 $`W_k`$ の性質 (TR⁺)（命題 10.68。計画は [notes/41-lean.md](notes/41-lean.md) §7）。
+- Lean で[順序型の等式](WyPto/Transfer/Cofinality.lean)を追加仮定なしで証明した。 `WyPto.omegaType_eq_weak`
+- 数列をそのまま写すと、weak から公式への共終な順序埋め込みになる。種の順位の族も互いに共終である。 `WyPto.weakEmbedding_cofinal`, `WyPto.seeds_mutually_cofinal`
+- [marker 規則と weak 展開の一致](notes/50-rmk-proof.md)を示した。[辺の細分](notes/51-subdivision.md)により展開後の親番号の一致と `HypRouteTotals` を証明した。
+- [枠の間の比較](notes/45-transfer-lean.md)のうち、枠そのものの親番号の式を証明した。展開後の式は[根の位置と累積個数](notes/46-frame-cuts.md)（`HypFrameCuts`）に帰着した。 [`omegaType_eq_weak_of_cells_cuts`](WyPto/Transfer/FrameCuts.lean)
+- [根の位置](notes/47-root-cases.md)をすべての高さと列について証明した。 [`LinkedFrames.root_cases`](WyPto/Transfer/RootCases.lean)
+- 展開後の親番号列の一致は、[親ごとの挿入数の一致](notes/48-parent-totals.md)と同値である。 [`hypExpandedParents_iff_totals`](WyPto/Transfer/RouteTotals.lean)
+- [weak の印の表](notes/49-marker-bucket.md)で marker の 3 つの判定を置き換えても出力は同じである。
 - 上の定理はどれも、公理 `propext`、`Classical.choice`、`Quot.sound` だけに依存する。
 
 ## 構成

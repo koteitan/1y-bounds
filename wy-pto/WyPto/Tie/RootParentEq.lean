@@ -76,16 +76,19 @@ namespace ExecutedNodeCopy
 variable {front : List Nat} {last : Nat} {p : Preparation front last} {result : Mountain}
   {node : (Frame.ofMountain result).Node} {origin : CopiedNodeOrigin p result node}
 
-/-- **(TIE) for an unmarked nondirect source whose father lies in the root column.** -/
-theorem nonmarker_root_eq (execution : ExecutedNodeCopy origin) (hLast : 1 < last)
+/-- **(TIE) for an unmarked nondirect source whose father lies at or right of the root column.** -/
+theorem nonmarker_parent_ge (execution : ExecutedNodeCopy origin) (hLast : 1 < last)
     {copies : Nat} (hRun : expandDiagram (front ++ [last]) copies = .ok result)
     {parent : (Frame.ofMountain p.reduced).Node}
     (hParent : (Frame.ofMountain p.reduced).P execution.source = some parent)
     (hNondirect : (Frame.ofMountain p.reduced).Q execution.source ≠ some parent)
-    (hParentRoot : parent.1.val = p.root.column)
+    (hParentRoot : p.root.column ≤ parent.1.val)
     (hUnmarked : ¬ BucketMem p.marked execution.source.1.val (Frame.ref execution.source))
     (hRef : Frame.ref node = execution.copy.outputRef) :
     ∃ (blocker : (Frame.ofMountain p.reduced).Node) (z : (Frame.ofMountain result).Node),
+      z.1.val = blocker.1.val + origin.block * (p.reduced.size - 1 - p.root.column) ∧
+      ((Frame.ofMountain result).value node = (Frame.ofMountain result).value z ↔
+        (Frame.ofMountain p.reduced).value execution.source = (Frame.ofMountain p.reduced).value blocker) ∧
       (∃ q, (Frame.ofMountain p.reduced).Q execution.source = some q ∧
         Frame.ParentPath (Frame.ofMountain p.reduced) q blocker) ∧
       (Frame.ofMountain p.reduced).P blocker = some parent ∧
@@ -121,7 +124,7 @@ theorem nonmarker_root_eq (execution : ExecutedNodeCopy origin) (hLast : 1 < las
   have hCurrent : comparison.pair.u = node := Executable.ref_injective _
     (comparison.pair.u_ref.trans ((comparison.pair.uCopy.unique execution.copy).1.trans hRef.symm))
   have hZRight : p.root.column < packet.blocker.1.val :=
-    hParentRoot ▸ Frame.P_column_lt hNormal.toOrdered packet.source_last_parent
+    hParentRoot.trans_lt (Frame.P_column_lt hNormal.toOrdered packet.source_last_parent)
   have hQRight : p.root.column < packet.candidate.1.val :=
     hZRight.trans_le (packet.source_path.column_le hNormal.toOrdered)
   have hQBefore := (Frame.Q_column_lt hNormal.toOrdered packet.source_candidate).trans hBefore
@@ -148,7 +151,7 @@ theorem nonmarker_root_eq (execution : ExecutedNodeCopy origin) (hLast : 1 < las
   obtain ⟨actual, candidate, hActualRef, hCandidateRef, hQ, _⟩ :=
     comparison.pair.uCopy.candidate_eq_nondirect_nonmarker_of_parent_ge hLast hValid
       (execution.unmarked_indices hUnmarked) (candidateCopy.extend origin.preserved)
-      packet.source_parent packet.source_candidate hParentRoot.ge hDistinct
+      packet.source_parent packet.source_candidate hParentRoot hDistinct
   have hActual : actual = comparison.pair.u := Executable.ref_injective _
     (hActualRef.trans comparison.pair.u_ref.symm)
   subst actual
@@ -169,9 +172,42 @@ theorem nonmarker_root_eq (execution : ExecutedNodeCopy origin) (hLast : 1 < las
   obtain ⟨hE, hN⟩ := WyPto.Tie.eqAt_of_pair hValid.toOrdered comparison.pair.u_real hPu hPz hQ
     path hle
   rw [hCurrent] at hE hN hCmpEq
-  exact ⟨packet.blocker, comparison.pair.z, ⟨_, packet.source_candidate, packet.source_path⟩,
+  have hColumn : comparison.pair.z.1.val =
+      packet.blocker.1.val + origin.block * (p.reduced.size - 1 - p.root.column) :=
+    (congrArg Ref.column hZRef).trans zCopy.data.destination.symm
+  exact ⟨packet.blocker, comparison.pair.z, hColumn, hCmpEq,
+    ⟨_, packet.source_candidate, packet.source_path⟩,
     packet.source_last_parent, packet.source_value,
     fun h => hE (hCmpEq.mpr h), fun h => hN (fun h' => h (hCmpEq.mp h'))⟩
+
+/-- **(TIE) for an unmarked nondirect source whose father lies in the root column.** -/
+theorem nonmarker_root_eq (execution : ExecutedNodeCopy origin) (hLast : 1 < last)
+    {copies : Nat} (hRun : expandDiagram (front ++ [last]) copies = .ok result)
+    {parent : (Frame.ofMountain p.reduced).Node}
+    (hParent : (Frame.ofMountain p.reduced).P execution.source = some parent)
+    (hNondirect : (Frame.ofMountain p.reduced).Q execution.source ≠ some parent)
+    (hParentRoot : parent.1.val = p.root.column)
+    (hUnmarked : ¬ BucketMem p.marked execution.source.1.val (Frame.ref execution.source))
+    (hRef : Frame.ref node = execution.copy.outputRef) :
+    ∃ (blocker : (Frame.ofMountain p.reduced).Node) (z : (Frame.ofMountain result).Node),
+      (∃ q, (Frame.ofMountain p.reduced).Q execution.source = some q ∧
+        Frame.ParentPath (Frame.ofMountain p.reduced) q blocker) ∧
+      (Frame.ofMountain p.reduced).P blocker = some parent ∧
+      (Frame.ofMountain p.reduced).value execution.source ≤
+        (Frame.ofMountain p.reduced).value blocker ∧
+      ((Frame.ofMountain p.reduced).value execution.source =
+          (Frame.ofMountain p.reduced).value blocker →
+        findParentAux result ((Frame.ofMountain result).value node + 1) node.1.val
+          (Frame.ref node) = .ok (Frame.ref z)) ∧
+      ((Frame.ofMountain p.reduced).value execution.source ≠
+          (Frame.ofMountain p.reduced).value blocker →
+        ∀ (r : Ref) (rc : Cell),
+          findParentAux result ((Frame.ofMountain result).value node + 1) node.1.val
+            (Frame.ref node) = .ok r →
+          cellAt result r = .ok rc → rc.value ≠ (Frame.ofMountain result).value node) := by
+  obtain ⟨u, z, _, _, h⟩ :=
+    execution.nonmarker_parent_ge hLast hRun hParent hNondirect hParentRoot.ge hUnmarked hRef
+  exact ⟨u, z, h⟩
 
 end ExecutedNodeCopy
 end OmegaY.Expansion

@@ -9,7 +9,7 @@ Phyrion's `recognize_of_root_boundary_path`, with the last record kept: the copy
 from its first candidate to the boundary node of column `x₀` and on to a last record `z'` whose
 father is the copy's father. The copy keeps the source value (fixed father), and
 `v(blocker) ≤ v(z')`. At the highest root with `root = blocker`, `z'` is Phyrion's new last
-record at the cut.
+record at the cut. In the other cases the last record keeps its original reference.
 -/
 
 namespace OmegaY.Expansion
@@ -53,6 +53,7 @@ theorem root_boundary_eq
         packet.pair.u_real) boundary.1 = boundary)
     (path : ParentPath (Frame.ofMountain result) q (preserved.mapNode boundary)) :
     ∃ z' : (Frame.ofMountain result).Node,
+      (root = packet.blocker ∨ Frame.ref z' = Frame.ref packet.blocker) ∧
       ParentPath (Frame.ofMountain result) (preserved.mapNode boundary) z' ∧
       (Frame.ofMountain result).P z' = some packet.pair.parent ∧
       (Frame.ofMountain result).value packet.pair.u = (Frame.ofMountain p.reduced).value source ∧
@@ -102,9 +103,11 @@ theorem root_boundary_eq
     (congrArg Cell.value packet.pair.u_cell).trans
       (packet.pair.uCopy.value_of_fixed_parent_expansion hLast hLegal hRun packet.source_parent
         hParentFixed)
-  have finish : ∀ z' : G.Node, ParentPath G (preserved.mapNode boundary) z' →
+  have finish : ∀ z' : G.Node, (root = packet.blocker ∨ Frame.ref z' = Frame.ref packet.blocker) →
+      ParentPath G (preserved.mapNode boundary) z' →
       G.P z' = some packet.pair.parent → F.value packet.blocker ≤ G.value z' →
-      ∃ z' : G.Node, ParentPath G (preserved.mapNode boundary) z' ∧
+      ∃ z' : G.Node, (root = packet.blocker ∨ Frame.ref z' = Frame.ref packet.blocker) ∧
+        ParentPath G (preserved.mapNode boundary) z' ∧
         G.P z' = some packet.pair.parent ∧ G.value packet.pair.u = F.value source ∧
         F.value packet.blocker ≤ G.value z' ∧
         (G.value packet.pair.u = G.value z' →
@@ -115,12 +118,12 @@ theorem root_boundary_eq
             findParentAux result (G.value packet.pair.u + 1) packet.pair.u.1.val
               (Frame.ref packet.pair.u) = .ok r →
             cellAt result r = .ok rc → rc.value ≠ G.value packet.pair.u) := by
-    intro z' hBz hPz hle
+    intro z' hSameRef hBz hPz hle
     have hle' : G.value packet.pair.u ≤ G.value z' := by
       rw [hValue]; exact packet.source_value.trans hle
     obtain ⟨hE, hN⟩ := WyPto.Tie.eqAt_of_pair hValid.toOrdered packet.pair.u_real hPu hPz hQ
       (path.trans hBz) hle'
-    exact ⟨z', hBz, hPz, hValue, hle, hE, hN⟩
+    exact ⟨z', hSameRef, hBz, hPz, hValue, hle, hE, hN⟩
   have hBoundaryEq : frontierAt hStartValid.toOrdered (G.height packet.pair.u) hCut
       ⟨start.size - 1, by change start.size - 1 < start.size; omega⟩ = boundary := by
     have hc : (⟨start.size - 1, by change start.size - 1 < start.size; omega⟩ :
@@ -141,7 +144,7 @@ theorem root_boundary_eq
     rw [heZ] at hTailMapped
     have hLastP := hSourcePreserved.mapNode_P hNormal.toOrdered hValid.toOrdered packet.source_last_parent
     rw [heZ, heParent] at hLastP
-    refine finish _ (hMapped.trans hTailMapped) hLastP ?_
+    refine finish _ (.inr hZRef) (hMapped.trans hTailMapped) hLastP ?_
     rw [← heZ, show G.value (hSourcePreserved.mapNode packet.blocker) = F.value packet.blocker from
       congrArg Cell.value (hSourcePreserved.mapNode_cell packet.blocker)]
   · have hAt : root.2.val = p.root.index := by
@@ -177,7 +180,7 @@ theorem root_boundary_eq
         rw [hValue, show G.value (preserved.mapNode z) = (Frame.ofMountain start).value z from
           congrArg Cell.value (preserved.mapNode_cell z)]
         exact packet.source_value.trans (hSame ▸ hBarrier)
-      refine finish _ hMapped hLastMapped ?_
+      refine finish _ (.inl hSame) hMapped hLastMapped ?_
       rw [show G.value (preserved.mapNode z) = (Frame.ofMountain start).value z from
         congrArg Cell.value (preserved.mapNode_cell z)]
       exact hSame ▸ hBarrier
@@ -191,7 +194,7 @@ theorem root_boundary_eq
       rw [heZ] at hTailMapped
       have hLastP := hSourcePreserved.mapNode_P hNormal.toOrdered hValid.toOrdered packet.source_last_parent
       rw [heZ, heParent] at hLastP
-      refine finish _ (hMapped.trans (.cons hLastMapped hTailMapped)) hLastP ?_
+      refine finish _ (.inr hZRef) (hMapped.trans (.cons hLastMapped hTailMapped)) hLastP ?_
       rw [← heZ, show G.value (hSourcePreserved.mapNode packet.blocker) = F.value packet.blocker from
         congrArg Cell.value (hSourcePreserved.mapNode_cell packet.blocker)]
 
@@ -227,6 +230,7 @@ theorem fixed_root_crossing_eq (hLast : 1 < last) {copies : Nat}
       boundary.1.val = origin.start.size - 1 ∧
       frontierAt origin.state.start_valid.toOrdered
         ((Frame.ofMountain result).height node) hCut boundary.1 = boundary ∧
+      (root = packet.blocker ∨ Frame.ref z' = Frame.ref packet.blocker) ∧
       ParentPath (Frame.ofMountain result) (preserved.mapNode boundary) z' ∧
       (Frame.ofMountain result).P z' = (Frame.ofMountain result).P node ∧
       (∃ par' : (Frame.ofMountain result).Node, (Frame.ofMountain result).P node = some par' ∧
@@ -269,7 +273,7 @@ theorem fixed_root_crossing_eq (hLast : 1 < last) {copies : Nat}
   have hWidth : 0 < origin.start.size := by
     have hSize := origin.state.start_size
     omega
-  obtain ⟨z', hBz, hPz, hValue, hle, hE, hN⟩ := comparison.root_boundary_eq hLast hCopies hRun
+  obtain ⟨z', hSameRef, hBz, hPz, hValue, hle, hE, hN⟩ := comparison.root_boundary_eq hLast hCopies hRun
     origin.start_run preserved origin.state.start_valid hWidth hRootReal hRootColumn tail
     (by simpa only [hCurrent, hRow] using hRootLow)
     (by simpa only [hCurrent, hRow] using hRootHigh)
@@ -285,7 +289,7 @@ theorem fixed_root_crossing_eq (hLast : 1 < last) {copies : Nat}
     · exact False.elim (ne_of_lt hFixed hRoot)
     · exact False.elim (not_lt_of_ge hFixed.le hRight)
   rw [hCurrent] at hValue hE hN hPu
-  refine ⟨boundary, z', hCut, hBoundaryColumn, hBoundaryFront, hBz, hPz.trans hPu.symm,
+  refine ⟨boundary, z', hCut, hBoundaryColumn, hBoundaryFront, hSameRef, hBz, hPz.trans hPu.symm,
     ⟨_, hPu, hParentRef⟩, hValue, hle, hE, hN⟩
 
 end ExecutedNodeCopy

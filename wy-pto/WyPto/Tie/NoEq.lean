@@ -157,7 +157,7 @@ theorem nonmarker_noeq (execution : ExecutedNodeCopy origin) (hLast : 1 < last) 
       have hRootHigh : ∀ upper, F.upper exited = some upper →
           F.height execution.source < F.height upper := by
         simpa only [hRootFront] using hRootSpec.2.2.2.2
-      obtain ⟨_, z', _, _, _, _, _, _, hValue, hle, _, hN⟩ :=
+      obtain ⟨_, z', _, _, _, _, _, _, _, hValue, hle, _, hN⟩ :=
         execution.fixed_root_crossing_eq hLast hCopies hRun packet hFixed hPacketRight hRootReal
           hRootColumn rootPath tail (hRootLow.trans execution.copy.read.source_row_le_output)
           (fun upper hUpper => execution.copy.row_lt_root_height hLast

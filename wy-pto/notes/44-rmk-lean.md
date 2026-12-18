@@ -78,3 +78,6 @@ weak の側の行の形（補題 10.20 (a)、(b)）は WyPto/Mountain/ にある
 - `hypRmkCol_of_cells`：`HypRmkCol` ⇐ `HypRmkCells`（`Mountain.finish_congr`：行が重ならなければ、`finish` は入力の並べ替えで変わらない）。
 
 頂上の定理は `omegaType_eq_weak_of_Cells_TR`（公理は標準の 3 つだけ）で、葉は `HypRmkCells` と `HypTRw` である。`HypRmkCells` は紙の証明の「行と父の列の組の集まりが同じ」の部分で、(R1)〜(R4) はこの節点の比較になる。
+
+[49-marker-bucket.md](49-marker-bucket.md) で印の対応を証明し、
+`HypRmkCells` を行と親の列番号の比較 `HypBucketPairs` に帰着した。
