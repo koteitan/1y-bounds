@@ -111,86 +111,109 @@ The main theorem for the upper bound is [`OneYBounds.upperBound`](lean/OneYBound
    - The solution side is `OneYBounds.Main`. The permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
    - The result was "Lean default kernel accepts the solution".
    - As controls, we also ran a challenge whose statement was changed to `pto₃ 0` (rejected because the statements did not match) and a configuration that does not permit `Classical.choice` (rejected for an axiom violation).
-3. **Numerical comparison of expand.** We compiled `OneY.Numeric.expandValues` of 1y-wo-por into a Lean executable and compared it with `expand` of naruyoko's [YNySequence](https://naruyoko.github.io/YNySequence/) (Version 1 (+0.1.1)-a) (script.js run with Node.js).
-   - The inputs were standard sequences obtained by expansion from seeds $`(1,m)`$. First we ran the following two sets with JS alone (171,000 cases in total, including duplicates).
+3. **Numerical comparison of expand.** We compiled [`OneY.Numeric.expandValues`](https://github.com/koteitan/1y-wo-por/blob/e3bf087c937ec02171b761cf9cdf4f73e92b4e62/OneY/Expansion.lean#L51) of 1y-wo-por into a Lean executable and compared it with `expand` of naruyoko's [YNySequence](https://naruyoko.github.io/YNySequence/) (Version 1 (+0.1.1)-a) (script.js run with Node.js). **Lean and JS produced identical outputs in all 4,549 cases (549 initial cases and 4,000 additional cases).**
+   - **Initial comparison.** We used standard sequences obtained by expanding seeds $`(1,m)`$. We first ran two sets of tests in JS alone (171,000 cases in total, including duplicates).
      - the 1,689 standard sequences with values at most 40 and length at most 14 that are obtained by at most 9 expansions from the seeds $`(1,2), \dots, (1,8)`$, paired with $`N = 0,1,2,3`$: 6,756 cases
      - the 27,374 standard sequences with values at most 10 and length at most 12 that are obtained by at most 40 expansions from the seeds $`(1,2), \dots, (1,10)`$, paired with $`N = 0, \dots, 5`$: 164,244 cases
    - Using V8 coverage, we determined the parts of script.js that are executed at least once in these 171,000 cases. The following 549 cases execute all of those parts.
      - 540 cases of sequences with values at most 5
      - 7 cases chosen from sequences with values at most 8
      - $`(1,3,6,8,11)`$ with $`N = 0`$ and $`(1,3,7,15)`$ with $`N = 1`$
-   - Result: the outputs of Lean and JS agreed in all 549 cases.
-   - Running time (Intel Core i7-14700F, WSL2): for the 549 cases, Lean with the csimp replacement took 14 seconds and JS took 0.02 seconds.
-   - Eight branches of `expand` were executed in none of the 171,000 cases. For 7 of them, the code shows that they are executed on no input (the reasons are given after the table below).
-   - On the Lean side, the cases covered the successor case and all three ways of building a layer relative to the bad root's layer $`K`$: $`k \lt K`$, $`k = K`$ and $`k \gt K`$.
+   - The initial 549 cases took 14 seconds in Lean with the `@[csimp]` optimization and 0.02 seconds in JS (Intel Core i7-14700F, WSL2).
+   - **Additional comparison.** We searched for standard sequences that reach [line 244 of `script.js`](https://github.com/Naruyoko/YNySequence/blob/2de13970b9ac818c935577b8284c41dec01f0039/script.js#L227-L245), which the initial search missed. We used breadth-first search from seeds $`(1,3),(1,4),(1,5)`$ with a limit of 32 expansions. We limited every sequence, including intermediate ones, to 12 entries with values at most 64.
+     - We took the first 1,000 distinct standard sequences that reached line 244 with $`N = 1`$ and tested each with $`N = 0,1,2,3`$. We measured branch coverage with V8 on the original `script.js`.
+     - We also replayed every expansion path from its seed in the [Lean implementation of Yukito’s rules](https://github.com/koteitan/1y-expand-equiv/blob/272302f203389abadd98137c12f0de487075febc/Equiv/Yukito.lean#L578). Its outputs matched JS in all 4,000 cases.
+   - We tested the successor case in Lean and all three ways of building a layer relative to the bad root’s layer $`K`$: $`k \lt K`$, $`k = K`$ and $`k \gt K`$.
    - **Speeding up the computation.** `expandValues` represents the layers and the rows of the mountain as functions that do not store their values. Therefore the computation time roughly triples each time the number of layers (the maximum value of the sequence) increases by 1 ($`(1,2,4,8,9)`$ with $`N = 0`$ does not finish in 170 seconds).
      - For the comparison, we replaced `rows` and `layers` with versions `rowsFast` and `layersFast` that compute with a table of the columns $`0, \dots, c`$.
      - The replacement uses `@[csimp]`. This mechanism replaces only the compiled code, and the theorems `rows_eq_rowsFast` and `layers_eq_layersFast`, stating equality with the original definitions, are proved in Lean. No definitions or proofs were changed.
      - The replacement was made only in a working copy for this comparison and was not added to 1y-wo-por.
-     - The output of the replaced version was byte-for-byte identical to the 547 cases (values at most 8) computed with the unreplaced version.
+     - We also ran 547 of the initial cases (values at most 8) without the optimization. The two versions produced byte-for-byte identical outputs.
 
 ### Branches and case counts of the numerical comparison
 
-For each branch of `expand` in script.js, we counted the cases that executed a statement inside that branch.
+**Every branch in the table except the seven marked ⛔️ ran in at least 10 cases.** In the additional comparison alone, 145 distinct standard sequences exercised the v notation branch.
 
-| Branch of script.js | Line | 549 compared cases |
+One case pairs a standard sequence with an expansion parameter $`N`$. We count each branch at most once per case, including executions in recursive calls.
+
+| Branch of script.js | Line | Cases (out of 4,549) |
 |---|---:|---:|
 | successor (the last entry has no parent) | 181 | 140 |
-| limit (the last entry has a parent) | 183 | 409 |
-| limit › yamakazi (the last entry of the diagonal is 1) | 193 | 409 |
-| limit › funka (expand the diagonal recursively) | 203 | 16 |
-| limit › passing on entries with a fixed parent (v notation) | 141 | 1 |
-| making copies (N ≥ 1) | 227 | 307 |
-| copies › ascending | 257 | 307 |
-| ascending › Bb | 260 | 5 |
-| ascending › Bb › bad root column | 263 | 5 |
-| ascending › Bb › other columns | 265 | 2 |
+| limit (the last entry has a parent) | 183 | 4,409 |
+| limit › yamakazi (the last entry of the diagonal is 1) | 193 | 4,409 |
+| limit › funka (expand the diagonal recursively) | 203 | 580 |
+| limit › passing on entries with a fixed parent (v notation) | 141 | 581 |
+| making copies (N ≥ 1) | 227 | 3,307 |
+| copies › ascending | 257 | 3,307 |
+| ascending › Bb | 260 | 3,005 |
+| ascending › Bb › bad root column | 263 | 3,005 |
+| ascending › Bb › other columns | 265 | 3,002 |
 | ⛔️ ascending › Bb › parent not found | 273 | 0 |
-| ascending › Br replace | 281 | 307 |
-| ascending › Br replace › bad root column in funka | 284 | 12 |
-| ascending › Br replace › other columns | 286 | 307 |
-| ascending › Br replace › parent not found | 294 | 158 |
-| ascending › Br extend | 302 | 12 |
-| ascending › Br extend › bad root column in funka | 305 | 12 |
+| ascending › Br replace | 281 | 3,307 |
+| ascending › Br replace › bad root column in funka | 284 | 435 |
+| ascending › Br replace › other columns | 286 | 3,307 |
+| ascending › Br replace › parent not found | 294 | 3,155 |
+| ascending › Br extend | 302 | 435 |
+| ascending › Br extend › bad root column in funka | 305 | 435 |
 | ⛔️ ascending › Br extend › other columns | 307 | 0 |
-| ascending › Br extend › parent not found | 315 | 12 |
-| ascending › Be | 324 | 259 |
+| ascending › Br extend › parent not found | 315 | 435 |
+| ascending › Be | 324 | 3,259 |
 | ⛔️ ascending › Be › bad root column in funka | 327 | 0 |
-| ascending › Be › other columns | 329 | 259 |
-| ascending › Be › parent not found | 337 | 259 |
-| copies › not ascending | 348 | 2 |
+| ascending › Be › other columns | 329 | 3,259 |
+| ascending › Be › parent not found | 337 | 3,259 |
+| copies › not ascending | 348 | 3,002 |
 | ⛔️ not ascending › warning for the bad root column | 347 | 0 |
 | ⛔️ not ascending › add a new level | 349 | 0 |
 | ⛔️ not ascending › bad root column | 355 | 0 |
-| not ascending › other columns | 357 | 2 |
-| not ascending › parent not found | 365 | 2 |
-| in the ascending test, the corresponding position in the bad root's level is empty | 244 | 0 |
-| reconstructing the sequence from the mountain › value already present | 385 | 545 |
-| reconstructing the sequence from the mountain › computed from the upper left and the parent | 386 | 271 |
+| not ascending › other columns | 357 | 3,002 |
+| not ascending › parent not found | 365 | 3,002 |
+| in the ascending test, the corresponding position in the bad root's level is empty | 244 | 3,000 |
+| reconstructing the sequence from the mountain › value already present | 385 | 4,545 |
+| reconstructing the sequence from the mountain › computed from the upper left and the parent | 386 | 3,271 |
 | ⛔️ exception "Mountain not complete" | 388 | 0 |
 
-- A count is the number of cases that executed a statement inside the branch at least once. Executions inside recursive calls are also counted. The counts were measured with V8 coverage.
-- A funka case also executes yamakazi while it expands the diagonal recursively. So the yamakazi count equals the limit count. In 393 of the 549 cases, the outermost call is a yamakazi.
-- Bb, Br replace, Br extend and Be are names taken from the comments in script.js.
-- The 8 branches with count 0 were executed in none of the 171,000 cases. The 7 of them marked ⛔️ are executed on no input, for the following reasons. This is an argument from reading script.js and is not machine-checked.
-  - Br extend › other columns (line 307): only the bad root column enters Br extend, and the else inside it is entered only in yamakazi. In yamakazi, `cutHeight` and `badRootHeight` are equal, so the row range of Br extend is empty.
-  - Be › bad root column in funka (line 327): in funka, `badRootHeight` is the top level of the bad root column, so for the bad root column the row range of Be is empty.
-  - not ascending › warning for the bad root column (line 347), not ascending › bad root column (line 355): the bad root's level contains the bad root column, so for the bad root column the ascending test is true at the first step.
-  - not ascending › add a new level (line 349): the row index is less than `seamHeight`, and `seamHeight` is at most the number of levels after the cut, so that level already exists.
-  - Bb › parent not found (line 273): the parent of an entry being copied lies in the original column or in a column copied in the same round (in the previous round, for the bad root column). That column already has an entry at the same level.
-  - exception "Mountain not complete" (line 388): above each level of a copied column, the next level is created. The top level of the copy of each column is copied from the top level of the original column, so it has no parent.
-- The remaining branch, "in the ascending test, the corresponding position in the bad root's level is empty" (line 244), depends on a property of mountains: whether the columns between the bad root column and the cut column are always present in the bad root's level. This is not determined by the code alone, and we have not checked it.
+- A funka case also executes yamakazi when it recursively expands the diagonal. This explains why the yamakazi count equals the limit count.
+- Bb, Br replace, Br extend and Be are names taken from the comments in `script.js`.
 
-The case split on the Lean side and its counts are as follows. Among all 409 limit cases, the cases whose outermost call is a yamakazi coincided with the cases where the bad root's layer in Lean is $`K = 0`$ (funka corresponds to $`K \ge 1`$).
+#### An example that reaches line 244
 
-| Case split in Lean | 549 compared cases |
+**A column between the bad root and the cut column can fall short of the bad root’s level.** Of the 1,000 additional sequences, 958 reached line 244 in the outermost call and 42 reached it only in recursive calls that expand the diagonal. The test is skipped when $`N = 0`$ because no copies are made, giving 3,000 cases in the table.
+
+For example, starting from the seed $`(1,3)`$ and applying the expansion parameters `4,1,1,1,0,1,1,0,1,0,1,0,1,1,1,0` in order gives the standard sequence $`(1,2,4,8,9,8)`$. Its mountain is shown below. Columns and levels start at 0, and `.` marks an empty position.
+
+```text
+Column   0  1  2  3  4  5
+Level 3  .  .  .  1  .  1
+Level 2  .  .  1  2  .  2
+Level 1  .  1  2  4  1  4
+Level 0  1  2  4  8  9  8
+```
+
+The bad root is at level 2 in column 2, and the cut removes column 5. Level 2 contains only columns 2, 3 and 5, so the test for column 4 executes `isAscending=false` on line 244. Expansion with $`N = 1`$ gives $`(1,2,4,8,9,7,12,13)`$.
+
+#### Branches with zero cases
+
+The following arguments for why the seven branches marked ⛔️ are unreachable come from reading `script.js`. They have not been machine-checked.
+
+- **Br extend › other columns (line 307)** Only the bad root column enters Br extend, and the else inside it is entered only in yamakazi. In yamakazi, `cutHeight` and `badRootHeight` are equal, so the row range of Br extend is empty.
+- **Be › bad root column in funka (line 327)** In funka, `badRootHeight` is the top level of the bad root column, so for the bad root column the row range of Be is empty.
+- **not ascending › warning for the bad root column (line 347), not ascending › bad root column (line 355)** The bad root's level contains the bad root column, so for the bad root column the ascending test is true at the first step.
+- **not ascending › add a new level (line 349)** The row index is less than `seamHeight`, and `seamHeight` is at most the number of levels after the cut, so that level already exists.
+- **Bb › parent not found (line 273)** The parent of an entry being copied lies in the original column or in a column copied in the same round (in the previous round, for the bad root column). That column already has an entry at the same level.
+- **exception "Mountain not complete" (line 388)** Above each level of a copied column, the next level is created. The top level of the copy of each column is copied from the top level of the original column, so it has no parent.
+
+#### Cases in Lean
+
+In all 4,409 limit cases, the bad root’s layer was $`K = 0`$ when the outermost call used yamakazi and $`K \ge 1`$ when it used funka.
+
+| Case split in Lean | Cases (out of 4,549) |
 |---|---:|
 | successor (no bad root) | 140 |
-| bad root layer $`K = 0`$ | 393 |
-| bad root layer $`K \ge 1`$ (there are layers with $`k \lt K`$) | 16 |
-| there are layers with $`k \gt K`$ | 409 |
-| bad root row $`d = 0`$ | 402 |
-| bad root row $`d \ge 1`$ | 7 |
+| bad root layer $`K = 0`$ | 3,829 |
+| bad root layer $`K \ge 1`$ (there are layers with $`k \lt K`$) | 580 |
+| there are layers with $`k \gt K`$ | 4,409 |
+| bad root row $`d = 0`$ | 954 |
+| bad root row $`d \ge 1`$ | 3,455 |
 
 ## Computer checks
 
