@@ -4,22 +4,23 @@
 
 ## 주정리
 
-공식 ω-Y와 weak-magma ω-Y의 규칙으로 각각 생성한 수열을 사전식 순서로 정렬하면 두 순서형이 같다.
+공식 ω-Y와 weak-magma ω-Y의 규칙으로 각각 생성한 수열을 사전식 순서로 정렬하면 두 순서형이 같다. 이 공통 순서형은 이론 T의 정렬 순서에 관한 증명론적 순서수와 같다.
 
-```math
-\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
-= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
-= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
-```
-
-[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)의 표기에서 $`F_{r,k}`$는 층이 $`r`$이고 키 길이가 $`k`$인 유한 띠 반사 공리이다. $`|T|_{\mathrm{WO}}`$는 이론 $`T`$가 정초성을 증명할 수 있는 계산 가능한 정렬 순서들의 순서형의 상한이다.
-
-시작 수열 $`[1,D+2]`$의 공식 순서와 weak-magma 순서에서의 순위를 각각 $`a(D)`$와 $`b(D)`$라 하자. 두 순위의 족은 서로 공종이다.
+[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean)의 표기법을 따라 ACA₀에 층 r ≥ 1과 키 길이 k ≥ 0에 대한 모든 유한 띠 반사 공리 F<sub>r,k</sub>를 추가한 이론을 T라 하자. |T|<sub>WO</sub>는 T가 정초성을 증명할 수 있는 계산 가능한 정렬 순서들의 순서형의 상한이다.
 
 ```math
 \begin{aligned}
-&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
-&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\mathrm{otp}(\omega\text{-Y}_{\mathrm{off}})&=\mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})\cr
+&=|T|_{\mathrm{WO}}.
+\end{aligned}
+```
+
+공식 순서와 weak-magma 순서에서 시작 수열의 순위로 이루어진 두 집합은 서로 공종이다. 어느 한쪽 순서에서 시작 수열을 하나 고르면 다른 쪽 순서에 그보다 순위가 더 큰 시작 수열이 있다. 시작 수열 [1,D+2]의 공식 순서와 weak-magma 순서에서의 순위를 각각 a(D)와 b(D)라 하자. D와 K는 0을 포함한 자연수이다.
+
+```math
+\begin{aligned}
+&\forall D\ \exists K,\quad a(D) \lt b(K),\cr
+&\forall K\ \exists D,\quad b(K) \lt a(D).
 \end{aligned}
 ```
 

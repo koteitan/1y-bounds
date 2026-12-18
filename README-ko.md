@@ -45,12 +45,12 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$는 재귀의 길이를 $`\omega_1`$ 이하로
 
 ### 다른 순서수 표기법과의 비교
 
-다음 외부 Lean 증명들을 결합해도 $`|Z_2| \lt |\text{1-Y}|`$을 얻을 수 있다. $`\operatorname{otp}`$는 순서형을 나타낸다.
+다음 외부 Lean 증명들을 결합해도 $`|Z_2| \lt |\text{1-Y}|`$을 얻을 수 있다. $`\mathrm{otp}`$는 순서형을 나타낸다.
 
 | 명제 | 외부 Lean 증명 |
 |---|---|
-| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
-| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+| $`\lvert Z_2\rvert = \mathrm{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\mathrm{otp}(\mathrm{BM4}) \lt \mathrm{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
 
 Phyrion1343은 또한 1-Y의 순서형이 산술 이론의 증명론적 순서수와 같음을 보였다.
 층 $`r`$의 뿌리로 첨자를 붙인 반사 공리를 $`F_r`$로 쓰면 [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22)의 첫 번째 등식은 다음과 같다.
@@ -89,7 +89,7 @@ Phyrion1343은 또한 1-Y의 순서형이 산술 이론의 증명론적 순서�
 [상계 증명](upper-ko.md)에서는 1-Y의 산 도식과 전개 인증서를 나열한 트리를 만들고, 그 Kleene–Brouwer 순서를 자연수 위의 순서 $`P`$로 나타낸다.
 
 ```math
-|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+|\text{1-Y}| \lt \mathrm{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
 1. 결과가 빈 수열이 아닌 전개를 트리의 자식으로 이동하는 것에 대응시켜 [`Child.lt_type`](lean/OneYBounds/Child.lean#L78)로 왼쪽 부등식을 증명한다.

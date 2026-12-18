@@ -4,22 +4,23 @@
 
 ## 主定理
 
-公式の ω-Y 数列と weak-magma ω-Y 数列は、それぞれの規則で生成した数列を辞書式順序で並べると、同じ順序型を持つ。
+公式の ω-Y 数列と weak-magma ω-Y 数列は、それぞれの規則で生成した数列を辞書式順序で並べると、同じ順序型を持つ。この共通の順序型は、理論 T の整列順序に関する証明論的順序数に等しい。
 
-```math
-\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
-= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
-= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
-```
-
-[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) の記法で、$`F_{r,k}`$ は層 $`r`$、鍵の長さ $`k`$ の有限帯の反射公理を表す。$`|T|_{\mathrm{WO}}`$ は理論 $`T`$ が整礎性を証明できる計算可能な整列順序の順序型の上限である。
-
-種 $`[1,D+2]`$ の公式での順位を $`a(D)`$、weak-magma での順位を $`b(D)`$ とする。この二つの順位の族は互いに共終である。
+[WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) の記法を使い、ACA₀ に層 r ≥ 1、鍵の長さ k ≥ 0 のすべての有限帯の反射公理 F<sub>r,k</sub> を加えた理論を T とする。 |T|<sub>WO</sub> は、T が整礎性を証明できる計算可能な整列順序の順序型の上限を表す。
 
 ```math
 \begin{aligned}
-&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
-&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\mathrm{otp}(\omega\text{-Y}_{\mathrm{off}})&=\mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})\cr
+&=|T|_{\mathrm{WO}}.
+\end{aligned}
+```
+
+公式と weak-magma の種の順位の族は互いに共終である。どちらの順序で種を一つ選んでも、もう一方の順序にそれより順位が真に大きい種がある。種 [1,D+2] の公式での順位を a(D)、weak-magma での順位を b(D) とする。D と K は 0 を含む自然数とする。
+
+```math
+\begin{aligned}
+&\forall D\ \exists K,\quad a(D) \lt b(K),\cr
+&\forall K\ \exists D,\quad b(K) \lt a(D).
 \end{aligned}
 ```
 

@@ -45,12 +45,12 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ restricts recursion to lengths at most $`\ome
 
 ### Comparison with other ordinal notations
 
-Combining the following external Lean results also gives $`|Z_2| \lt |\text{1-Y}|`$. Here $`\operatorname{otp}`$ denotes order type.
+Combining the following external Lean results also gives $`|Z_2| \lt |\text{1-Y}|`$. Here $`\mathrm{otp}`$ denotes order type.
 
 | Statement | External Lean proof |
 |---|---|
-| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
-| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+| $`\lvert Z_2\rvert = \mathrm{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\mathrm{otp}(\mathrm{BM4}) \lt \mathrm{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
 
 Phyrion1343 also identified the order type of 1-Y with the proof-theoretic ordinal of a theory of arithmetic.
 Write $`F_r`$ for the root-indexed reflection axiom at layer $`r`$. Then the first equality in [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22) reads
@@ -89,7 +89,7 @@ The transfer via the staircase map and the conservativity argument have yet to b
 The [upper-bound proof](upper.md) constructs a tree of sequences of 1-Y mountain diagrams and expansion certificates. It represents the Kleene–Brouwer order of this tree as an order $`P`$ on the natural numbers.
 
 ```math
-|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+|\text{1-Y}| \lt \mathrm{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
 1. Each expansion with a nonempty result corresponds to a move to a child in the tree. This gives the left inequality by [`Child.lt_type`](lean/OneYBounds/Child.lean#L78).

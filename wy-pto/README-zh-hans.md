@@ -4,22 +4,23 @@
 
 ## 主定理
 
-将官方 ω-Y 和 weak-magma ω-Y 各自生成的序列按字典序排列，所得的两个良序具有相同的序型。
+将官方 ω-Y 和 weak-magma ω-Y 各自生成的序列按字典序排列，所得的两个良序具有相同的序型。这个共同的序型等于理论 T 的良序证明论序数。
 
-```math
-\operatorname{otp}(\omega\text{-Y}_{\mathrm{off}})
-= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})
-= \left|\mathsf{ACA}_0 + \{F_{r,k} \mid r \ge 1,\ k \ge 0\}\right|_{\mathrm{WO}}.
-```
-
-沿用 [WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) 的记号，$`F_{r,k}`$ 表示第 $`r`$ 层、键长为 $`k`$ 的有限带反射公理。$`|T|_{\mathrm{WO}}`$ 是理论 $`T`$ 能证明其良基性的可计算良序的序型的上确界。
-
-设种子 $`[1,D+2]`$ 在官方和 weak-magma 两种顺序中的秩分别为 $`a(D)`$ 和 $`b(D)`$。这两族秩互相共尾。
+沿用 [WO-PTO-Lean](https://github.com/Phyrion1343/WO-PTO-Lean) 的记号，令 T 为在 ACA₀ 上加入所有层 r ≥ 1、键长 k ≥ 0 的有限带反射公理 F<sub>r,k</sub> 得到的理论。|T|<sub>WO</sub> 表示 T 能证明其良基性的可计算良序的序型的上确界。
 
 ```math
 \begin{aligned}
-&\forall D \in \mathbb{N}\ \exists K \in \mathbb{N},\quad a(D) \lt b(K),\cr
-&\forall K \in \mathbb{N}\ \exists D \in \mathbb{N},\quad b(K) \lt a(D).
+\mathrm{otp}(\omega\text{-Y}_{\mathrm{off}})&=\mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})\cr
+&=|T|_{\mathrm{WO}}.
+\end{aligned}
+```
+
+这两族种子的秩互相共尾。在任一顺序中任取一个种子，另一顺序中都存在一个秩严格更大的种子。设种子 [1,D+2] 在官方和 weak-magma 两种顺序中的秩分别为 a(D) 和 b(D)。D 和 K 取遍包括 0 在内的自然数。
+
+```math
+\begin{aligned}
+&\forall D\ \exists K,\quad a(D) \lt b(K),\cr
+&\forall K\ \exists D,\quad b(K) \lt a(D).
 \end{aligned}
 ```
 

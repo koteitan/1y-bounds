@@ -45,12 +45,12 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 将递归长度限制在 $`\omega_1`$ 以内�
 
 ### 与其他序数记号的比较
 
-结合以下外部 Lean 证明也能得到 $`|Z_2| \lt |\text{1-Y}|`$。这里 $`\operatorname{otp}`$ 表示序型。
+结合以下外部 Lean 证明也能得到 $`|Z_2| \lt |\text{1-Y}|`$。这里 $`\mathrm{otp}`$ 表示序型。
 
 | 命题 | 外部 Lean 证明 |
 |---|---|
-| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
-| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+| $`\lvert Z_2\rvert = \mathrm{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\mathrm{otp}(\mathrm{BM4}) \lt \mathrm{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
 
 Phyrion1343 还证明了 1-Y 的序型等于一个算术理论的证明论序数。
 用 $`F_r`$ 表示第 $`r`$ 层以根为下标的反射公理，则 [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22) 的第一个等式可以写成
@@ -89,7 +89,7 @@ Phyrion1343 还证明了 1-Y 的序型等于一个算术理论的证明论序数
 [上界证明](upper-zh-hans.md)构造了一棵由 1-Y 山形图和展开证书组成的序列树，将这棵树的 Kleene–Brouwer 序表示为自然数上的序 $`P`$。
 
 ```math
-|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+|\text{1-Y}| \lt \mathrm{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
 1. 将结果非空的展开对应到树中向子节点的移动，由 [`Child.lt_type`](lean/OneYBounds/Child.lean#L78) 得到左边的不等式。

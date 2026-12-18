@@ -45,12 +45,12 @@ $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ は再帰の長さを $`\omega_1`$ 以下に�
 
 ### 他の順序数表記との比較
 
-$`|Z_2| \lt |\text{1-Y}|`$ は、次の外部の Lean 証明を組み合わせても得られる。$`\operatorname{otp}`$ は順序型を表す。
+$`|Z_2| \lt |\text{1-Y}|`$ は、次の外部の Lean 証明を組み合わせても得られる。$`\mathrm{otp}`$ は順序型を表す。
 
 | 主張 | 外部の Lean 証明 |
 |---|---|
-| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
-| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+| $`\lvert Z_2\rvert = \mathrm{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\mathrm{otp}(\mathrm{BM4}) \lt \mathrm{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \mathrm{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
 
 Phyrion1343 はさらに、1-Y の順序型を算術の理論の証明論的順序数として求めた。
 [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22) の第 1 の等式は、層 $`r`$ の根で添字づけた反射公理を $`F_r`$ と書くと次のようになる。
@@ -89,7 +89,7 @@ Phyrion1343 はさらに、1-Y の順序型を算術の理論の証明論的順�
 [上界の証明](upper-ja.md)では、1-Y の山の図式と展開の証書を並べた木を作り、その Kleene–Brouwer 順序を自然数上の順序 $`P`$ として表す。
 
 ```math
-|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+|\text{1-Y}| \lt \mathrm{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
 1. 空でない列への展開を木の子への移動に対応させ、[`Child.lt_type`](lean/OneYBounds/Child.lean#L78) で左の不等式を示す。
