@@ -1,73 +1,103 @@
 [Chinese (Simplified)](README-zh-hans.md) | [Chinese (Traditional)](README-zh-hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-# 1-Y 수열의 순서수의 상계와 하계: $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt |\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+# 1-Y 수열의 순서수의 상계와 하계
 
-## 물음
-
-1-Y 수열 (Y 수열)의 순서수 $`|\text{1-Y}|`$에 대하여, $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$가 되는 $`k`$를
-[hzyhhzy/proof-theoretic-ordinal-results](https://github.com/hzyhhzy/proof-theoretic-ordinal-results)와 같은 방법
-(BMS의 행 수를 거쳐 증명론적 순서수를 재는 방법)으로 구한다.
-또한 $`|\text{1-Y}| \lt |\Pi^x_y\text{-}\mathsf{CA}_0|`$가 되는 상계를 구한다.
-
-## 답
-
-$`k = 0`$이다.
+1-Y 수열의 순서수는 다음 두 이론의 증명론적 순서수 사이에 있다.
 
 ```math
-|\Pi^1_n\text{-}\mathsf{CA}_0| \le o\bigl((1,2,4,\ldots,2^{n+2})\bigr) < o((1,3)),\qquad |\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \le o((1,3)) < |\text{1-Y}| .
+|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|
+\lt |\text{1-Y}|
+\lt |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
-여기서 $`o(s)`$는 1-Y의 표준열 $`s`$의 순서수이고, $`|\text{1-Y}|`$는 표준열 전체의 사전식 순서의 순서형이다.
+여기서 $`|\text{1-Y}|`$는 1-Y 규칙으로 생성한 표준 수열을 사전식으로 정렬했을 때의 순서형이다.
+따라서 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$을 만족하는 자연수는
+**$`k=0`$뿐이다**. $`k \ge 1`$인 경우는 위 부등식과 [증명론적 순서수의 단조성](lean/OneYBounds/Ordinal3.lean#L79)에 의해 제외된다.
 
-상계는 $`x = 2`$, $`y = 1`$이다 (Lean으로 검사 완료).
+## 주정리
+
+| 결과 | 명제 | 증명 | 증명을 처음 수록한 커밋 시각(JST) |
+|---|---|---|---|
+| 1-Y의 하계 | $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0\rvert = \lvert Z_2\rvert \lt \lvert\text{1-Y}\rvert`$ | [정리 A의 따름정리와 정리 B](lower-ko.md#2-주결과)(지면 증명) | [2026-12-13 14:08:21](https://github.com/koteitan/1y-bounds/commit/0afbfdbb5ec3c7605b6776daae500e0344c0f46d) |
+| 1-Y의 상계 | $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17) | [2026-12-13 23:03:48](https://github.com/koteitan/1y-bounds/commit/09dc27ab862f5fc7d40d207c553cc18901a750f1) |
+| 두 가지 재귀에 의한 상계 | $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ | [`Weak.oneY_lt_pto1Y`](lean/OneYBounds/Weak.lean#L377) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 층수를 제한한 상계 | $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert`$ | [`Weak.oneY_le_ptoOmega`](lean/OneYBounds/Weak.lean#L398) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 재귀의 길이를 제한한 상계 | $`\lvert\text{1-Y}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ | [`Plus.oneY_le_ptoPlus`](lean/OneYBounds/Plus.lean#L364) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+
+표의 시각은 완성된 증명을 처음 수록한 커밋의 일본 표준시이다.
+해당 시각까지 증명이 완성되었음을 뜻한다. 마지막 세 증명은 같은 커밋에 수록되었다.
+
+표의 상계는 모두 [Lean](lean/OneYBounds.lean)으로 증명했다. `Weak`와 `Plus`는 `OneYBounds` 안의 이름공간이다.
+마지막 두 부등식에서 등호가 성립할 수 있는지는 이 증명으로 알 수 없다.
+
+### 상계에 쓰이는 이론의 관계
+
+[기초 이론](pi20-ca0-definition-ko.md) $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 어떤 초한 재귀를 추가하는지에 따라 상계를 더 세밀하게 비교할 수 있다.
+$`\mathsf{ATR}^3_0`$는 3차 초한 재귀를 허용하고, $`T_{\mathrm{1Y}}`$는 1-Y의 상계를 증명하는 데 쓰이는 두 가지 재귀만 허용한다.
+$`T_{\lt\omega}`$는 그중 상단 술어의 층수에 유한한 상한을 두고 각 상한에 대해 공리를 둔다.
+$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$는 재귀의 길이를 $`\omega_1`$ 이하로 제한한다. 정의는 [상계 증명 제7절](upper-ko.md)에 있다.
+
+| 순서수 비교 | Lean 정리(왼쪽부터) |
+|---|---|
+| $`\lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Weak.ptoOmega_le_pto1Y`](lean/OneYBounds/Weak.lean#L408), [`Weak.pto1Y_le_ptoATR`](lean/OneYBounds/Weak.lean#L416) |
+| $`\lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Plus.ptoOmega_le_ptoPlus`](lean/OneYBounds/Plus.lean#L344), [`Plus.ptoPlus_le_ptoATR`](lean/OneYBounds/Plus.lean#L353) |
+| $`\lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`Weak.ptoATR_le_pto₃`](lean/OneYBounds/Weak.lean#L427) |
+
+### 다른 순서수 표기법과의 비교
+
+다음 외부 Lean 증명들을 결합해도 $`|Z_2| \lt |\text{1-Y}|`$을 얻을 수 있다. $`\operatorname{otp}`$는 순서형을 나타낸다.
+
+| 명제 | 외부 Lean 증명 |
+|---|---|
+| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+
+Phyrion1343은 또한 1-Y의 순서형이 산술 이론의 증명론적 순서수와 같음을 보였다.
+층 $`r`$의 뿌리로 첨자를 붙인 반사 공리를 $`F_r`$로 쓰면 [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22)의 첫 번째 등식은 다음과 같다.
 
 ```math
-|\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
+|\text{1-Y}| = \left|\mathsf{ACA}_0 + \{F_r \mid r \ge 1\}\right|_{\mathrm{WO}}.
 ```
 
-따라서 이 개략이 옳다면 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$를 만족하는 것은 $`k = 0`$뿐이며, 1-Y의 순서수는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$와 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 증명론적 순서수 사이에 있다. 이 사이는 넓다 (한 단계 아래의 유형에서는 $`\mathsf{ACA}_0`$와 $`\Pi^1_1\text{-}\mathsf{CA}_0`$의 사이, BMS에서는 2행 행렬 전체에 해당한다). 자세한 내용은 [upper.md](upper-ko.md)의 7절에 있다.
-사용자가 $`\Pi^1_k`$를 의도하고 쓴 경우에는, 모든 $`k`$에서 $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$가 성립한다.
+이 저장소의 [`wy-pto/`](wy-pto/README-ko.md)에서는 위 표의 weak-magma ω-Y와 공식 ω-Y를 비교했다.
 
-상계는 더 약한 두 이론에서도 성립한다 (Lean으로 검사 완료. [upper-ko.md](upper-ko.md)의 7절).
+| 결과 | Lean 정리 |
+|---|---|
+| 공식 ω-Y와 weak-magma ω-Y의 순서형은 같다. | [`WyPto.omegaType_eq_weak`](wy-pto/WyPto/Transfer/Cofinality.lean#L46) |
+| weak-magma 순서에서 공식 순서로 가는 공종인 순서 매장이 존재한다. | [`WyPto.weakEmbedding_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L35) |
+| 두 시작 수열 계열의 순위는 서로 공종이다. | [`WyPto.seeds_mutually_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L49) |
+| 공식 순서형은 $`\mathsf{ACA}_0`$에 모든 유한 키 길이에 대한 유한 띠 반사 공리를 추가한 이론의 WO-PTO와 같다. | [`WyPto.omegaType_eq_woPTO`](wy-pto/WyPto/Transfer/Cofinality.lean#L64) |
+
+## 1-Y의 하계 증명
+
+표준 수열 $`s`$의 순위를 $`o(s)`$라 하자. [계단 사상을 이용한 지면 증명](lower-ko.md#2-주결과)에서 각 자연수 $`n`$에 대해 다음 부등식을 얻는다.
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\Pi^1_n\text{-}\mathsf{CA}_0| \le o((1,2,4,\ldots,2^{n+2})) \lt o((1,3)),
+\qquad |Z_2| \le o((1,3)) \lt |\text{1-Y}|.
 ```
 
-여기서 $`\mathsf{ATR}^3_0`$은 3계 $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$에 클래스에 대해 정초인 관계를 따르는 $`\Pi^2_0`$ 작용소의 초한 재귀를 더한 것)이고, $`T_{\mathrm{1Y}}`$는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 상계의 증명이 쓰는 두 재귀만 더한 것이다.
-
-상단 술어의 층을 수사로 제한하면 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$인 이론 $`T_{\lt\omega}`$를 얻는다 (Lean으로 검사함). 첫 $`\le`$가 진부등호인지는 알려져 있지 않다. $`T_{\lt\omega}`$는 $`\Pi^2_0\text{-}\mathsf{CA}_0`$에 길이 $`\omega_1`$ 이하의 재귀만 더한 이론 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ ($`\mathsf{ACA}_0^+`$의 3계 유사물)에 포함된다. 따라서 $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$이다 (Lean으로 검사함).
-
-## 방법
+계단 사상을 통한 이송과 보존성 논증은 아직 Lean으로 형식화하지 않았다. 전개와 계단 사상에 관한 보조정리는 [유한 범위의 컴퓨터 검사](#컴퓨터-검사)도 거쳤다.
 
 1. hzyhhzy는 Lean으로 $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$ (높이 $`n+1`$ 이하인 BMS의 순서형)을 증명했다. Goucher는 Lean으로 BMS 전체의 순서수가 $`|Z_2|`$와 같음을 증명했다. hzyhhzy는 이것과 합쳐 $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$를 Lean으로 보였다.
-2. 본고는 **계단 사상** $`\mathrm{St}_h`$를 정의한다. 이것은 높이 $`h`$인 BMS 행렬 $`X`$ 앞에 $`h-1`$개의 열 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$를 놓고, 각 열에 $`(h-1, h-2, \ldots, 0)`$를 더하는 것이다. $`X`$의 전개 $`X[N]`$는 $`\mathrm{St}_h(X)`$로부터의 BMS 전개 경로에서 반드시 얻어진다.
+2. 본고는 **계단 사상** $`\mathrm{St}_h`$를 정의한다. 이것은 높이 $`h`$인 BMS 행렬 $`X`$ 앞에 $`h-1`$개의 열 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$를 놓고, 각 열에 $`(h-1, h-2, \ldots, 0)`$를 더하는 것이다. $`X`$의 전개 $`X[N]`$의 상 $`\mathrm{St}_h(X[N])`$는 $`\mathrm{St}_h(X)`$로부터의 BMS 전개 경로에서 반드시 얻어진다.
 3. 그 경로 위의 행렬은 모두 Phyrion의 부호화 $`D`$의 상이며, one-layer인 1-Y 수열에 대응한다. one-layer 수열에서는 1-Y의 전개가 0-Y의 전개와 일치한다. Phyrion은 Lean으로 $`D(E^0_N(s)) = D(s)[N]`$를 증명했다. 따라서 $`\mathrm{seed}(h+1)`$ 아래의 BMS 하강은 1-Y의 $`(1,2,4,\ldots,2^{h+1}) = (1,3)[h+1]`$ 아래의 하강으로 옮겨진다. 하강의 길이에 대한 귀납법으로 $`\mathrm{rowLimit}(h) \le o((1,2,4,\ldots,2^{h+1}))`$를 얻는다.
 4. $`\Pi^2_0\text{-}\mathsf{CA}_0`$는 $`\mathcal L_2`$의 문장에 대하여 $`Z_2`$의 보존적 확대이다 (정의 가능한 클래스로 모델을 확장한다).
 
-상계는 다음 절차에 따른다.
+## 1-Y의 상계 증명
 
-1. Phyrion은 ZFC에서 1-Y의 정초성을 증명했다 (종이 위의 증명). 강도를 쓰는 것은 $`L_{\omega_1}`$ 위의 진리 술어의 탑과 그 위의 Skolem 폐포로부터 가산 순서수의 열 $`\alpha_0 \lt \alpha_1 \lt \cdots`$를 만드는 단계뿐이다. 후반부는 그 열의 부호만 읽는다.
-2. 본고는 이 열의 존재를 나타내는 $`\Sigma^1_2`$ 문장 $`\mathsf S`$를 잡고, $`\mathsf{ATR}_0 + \mathsf S`$가 1-Y의 정초성을 증명함을 개략적으로 보인다.
-3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$는 3계 ATR (클래스 위의 초한 재귀)을 증명하며, 그것으로 만드는 상단 술어와 이름 (항의 값)의 첫 간극을 쓰면 선택 공리 없이 $`\mathsf S`$를 증명한다.
+[상계 증명](upper-ko.md)에서는 1-Y의 산 도식과 전개 인증서를 나열한 트리를 만들고, 그 Kleene–Brouwer 순서를 자연수 위의 순서 $`P`$로 나타낸다.
 
-하계의 자세한 정의와 증명은 [lower.md](lower-ko.md)에, 상계의 개략은 [upper.md](upper-ko.md)에 있다. $`\Pi^2_0\text{-}\mathsf{CA}_0`$의 정의는 [pi20-ca0-definition.md](pi20-ca0-definition-ko.md)에 있다.
+```math
+|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+```
 
-## 무엇이 증명되었는가
+1. 결과가 빈 수열이 아닌 전개를 트리의 자식으로 이동하는 것에 대응시켜 [`Child.lt_type`](lean/OneYBounds/Child.lean#L78)로 왼쪽 부등식을 증명한다.
+2. [`Supplied.lemmaC`](lean/OneYBounds/LemmaC.lean#L478)와 [`LemmaA.minimumPrinciple_true`](lean/OneYBounds/LemmaA.lean#L33)에 의해 $`\Pi^2_1\text{-}\mathsf{CA}_0`$의 모든 모델에서 $`P`$의 최소원 원리가 성립한다. [`Final.presentation`](lean/OneYBounds/Final.lean#L29)에서 완전성 정리를 이용해 도출을 얻어 오른쪽 부등식을 증명한다.
 
-| 부분 | 상태 |
-|---|---|
-| $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$, $`\sup = \lvert Z_2\rvert`$ | hzyhhzy와 Goucher의 Lean 증명 |
-| 1-Y의 정렬성, 정준 재구성, $`F(D(s)) = s`$, $`D(E^0_N(s)) = D(s)[N]`$ | Phyrion의 Lean 증명 |
-| one-layer 보조정리, 계단 사상의 보조정리, 씨앗 등식, 조립, $`\Pi^2_0`$의 보존성 | 본고의 종이 위의 증명 + 컴퓨터 검사 (Lean 미형식화) |
-| 상계 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 본고의 개략 (upper.md). Lean으로 검사 완료 |
-| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 본고의 개략 (upper.md의 7절). Lean으로 검사 완료 |
+## 1-Y 상계의 Lean 증명 검증
 
-## 상계의 Lean 증명의 검증
-
-Lean의 주정리는 `OneYBounds.upperBound : UpperBound` ([lean/OneYBounds/Main.lean](lean/OneYBounds/Main.lean))이다. `UpperBound`는 “생성된 1-Y 수열의 사전식 순서의 정렬성의 증명 `wo` 중 어느 것에 대해서도 `oneYType wo < pto₃ 1`”이라는 명제이다 ([lean/OneYBounds/Statement.lean](lean/OneYBounds/Statement.lean)). 이것을 다음 세 가지 방법으로 확인했다.
+1-Y 상계의 주정리는 [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17)이다. `UpperBound`의 [정의](lean/OneYBounds/Statement.lean#L30)에 따르면 생성된 1-Y 수열의 사전식 순서가 정렬 순서라는 임의의 증명 `wo`에 대해 `oneYType wo < pto₃ 1`가 성립한다. 이를 다음 세 가지 방법으로 확인했다.
 
 1. **주정리 기술의 감사.** 증명을 쓴 것과는 다른 에이전트에게, 기술에 나타나는 정의를 Goucher의 z2_eq_bm4와 Mathlib까지 추적하게 했다. 결과는 다음과 같다.
    - `Presentation₃ k`는 수만을 양화하는 계산 가능한 순서의 논리식과, 그 최소원 원리의 `theory₃ k`에서의 도출의 쌍이다. 이것은 Goucher의 `Presentation`과 필드마다 같은 형태이다. `pto₃ k`는 그 순서형의 상한이며, Goucher의 `z2Ordinal`과 같은 형태이다.
@@ -185,10 +215,10 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion의 y1/engine.js�
 
 ## 파일
 
-- `lower.md`: 하계의 정의, 정리, 증명, 검사 범위
-- `upper.md`: 상계 증명의 개략
-- `docs/plan.md`: 상계를 Lean으로 형식화하는 계획
-- `docs/task.md`: 진척 트리
+- [lean/OneYBounds.lean](lean/OneYBounds.lean)은 1-Y 상계의 Lean 증명을 불러오고 각 정리가 의존하는 공리를 표시한다.
+- [lower-ko.md](lower-ko.md)에는 하계 증명과 검사 범위가, [upper-ko.md](upper-ko.md)에는 상계 증명에 대한 해설이 있다.
+- [wy-pto/README-ko.md](wy-pto/README-ko.md)에는 ω-Y의 주정리와 빌드 방법이 있다.
+- [형식화 계획](docs/plan-ko.md)과 [진행 기록](docs/task-ko.md)에 1-Y 증명의 각 단계를 정리했다.
 - `map.html`: PrSS에서 WBM까지의 정의일과 강도의 도표. 공개판은 [koteitan.github.io/1y-bounds/map.html?lang=ko](https://koteitan.github.io/1y-bounds/map.html?lang=ko)
 - `tools/bms.js`: BM4 (Goucher의 참조 정의에 맞춘 구현)
 - `tools/oney.js`: 1-Y 수열 (Phyrion의 정의의 독립 구현)

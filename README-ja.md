@@ -1,73 +1,103 @@
 [Chinese (Simplified)](README-zh-hans.md) | [Chinese (Traditional)](README-zh-hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-# 1-Y 数列の順序数の上下界: $`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt |\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+# 1-Y 数列の順序数の上下界
 
-## 問い
-
-1-Y 数列 (Y 数列) の順序数 $`|\text{1-Y}|`$ について、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ となる $`k`$ を、
-[hzyhhzy/proof-theoretic-ordinal-results](https://github.com/hzyhhzy/proof-theoretic-ordinal-results) と同じ方法
-(BMS の行数を介して証明論的順序数を測る方法) で求める。
-また、$`|\text{1-Y}| \lt |\Pi^x_y\text{-}\mathsf{CA}_0|`$ となる上界を求める。
-
-## 答
-
-$`k = 0`$ である。
+1-Y 数列の順序数は、次の二つの理論の証明論的順序数の間にある。
 
 ```math
-|\Pi^1_n\text{-}\mathsf{CA}_0| \le o\bigl((1,2,4,\ldots,2^{n+2})\bigr) < o((1,3)),\qquad |\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \le o((1,3)) < |\text{1-Y}| .
+|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|
+\lt |\text{1-Y}|
+\lt |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
-ここで $`o(s)`$ は 1-Y の標準列 $`s`$ の順序数、$`|\text{1-Y}|`$ は標準列全体の辞書式順序の順序型である。
+ここで $`|\text{1-Y}|`$ は、1-Y の規則で生成した標準列を辞書式順序で並べたときの順序型である。
+したがって、$`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たす自然数は
+**$`k=0`$ だけ**である。$`k \ge 1`$ の場合は、上の不等式と[証明論的順序数の単調性](lean/OneYBounds/Ordinal3.lean#L79)から従う。
 
-上界は $`x = 2`$, $`y = 1`$ である (Lean で検査済み)。
+## 主定理
+
+| 結果 | 主張 | 証明 | 証明完了の記録（JST） |
+|---|---|---|---|
+| 1-Y の下界 | $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0\rvert = \lvert Z_2\rvert \lt \lvert\text{1-Y}\rvert`$ | [定理 A の系と定理 B](lower-ja.md#2-主結果)（紙の証明） | [2026-12-13 14:08:21](https://github.com/koteitan/1y-bounds/commit/0afbfdbb5ec3c7605b6776daae500e0344c0f46d) |
+| 1-Y の上界 | $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17) | [2026-12-13 23:03:48](https://github.com/koteitan/1y-bounds/commit/09dc27ab862f5fc7d40d207c553cc18901a750f1) |
+| 2 つの再帰による上界 | $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ | [`Weak.oneY_lt_pto1Y`](lean/OneYBounds/Weak.lean#L377) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 層数を制限した上界 | $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert`$ | [`Weak.oneY_le_ptoOmega`](lean/OneYBounds/Weak.lean#L398) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 再帰の長さを制限した上界 | $`\lvert\text{1-Y}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ | [`Plus.oneY_le_ptoPlus`](lean/OneYBounds/Plus.lean#L364) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+
+日時は、完成した証明を初めて収録したコミットの時刻（日本時間）である。
+その時点までに証明が完成していたことを示す。最後の 3 件は同じコミットに収録された。
+
+表の上界はすべて [Lean](lean/OneYBounds.lean) で証明した。表の `Weak` と `Plus` は `OneYBounds` 内の名前空間である。
+最後の 2 行の不等式が狭義かどうかは、この証明からは分からない。
+
+### 上界に使う理論の関係
+
+[基礎理論](pi20-ca0-definition-ja.md) $`\Pi^2_0\text{-}\mathsf{CA}_0`$ にどの超限再帰を加えるかで、上界を細かく比較できる。
+$`\mathsf{ATR}^3_0`$ は第三階の超限再帰を許し、$`T_{\mathrm{1Y}}`$ は 1-Y の上界の証明に使う 2 つの再帰だけを許す。
+$`T_{\lt\omega}`$ はそのうち上端の述語の層数に有限の上限を設け、各上限について公理を置く。
+$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ は再帰の長さを $`\omega_1`$ 以下に制限する。定義は [上界の証明の第 7 節](upper-ja.md) にある。
+
+| 順序数の比較 | Lean の定理（左から順に） |
+|---|---|
+| $`\lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Weak.ptoOmega_le_pto1Y`](lean/OneYBounds/Weak.lean#L408)、[`Weak.pto1Y_le_ptoATR`](lean/OneYBounds/Weak.lean#L416) |
+| $`\lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Plus.ptoOmega_le_ptoPlus`](lean/OneYBounds/Plus.lean#L344)、[`Plus.ptoPlus_le_ptoATR`](lean/OneYBounds/Plus.lean#L353) |
+| $`\lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`Weak.ptoATR_le_pto₃`](lean/OneYBounds/Weak.lean#L427) |
+
+### 他の順序数表記との比較
+
+$`|Z_2| \lt |\text{1-Y}|`$ は、次の外部の Lean 証明を組み合わせても得られる。$`\operatorname{otp}`$ は順序型を表す。
+
+| 主張 | 外部の Lean 証明 |
+|---|---|
+| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+
+Phyrion1343 はさらに、1-Y の順序型を算術の理論の証明論的順序数として求めた。
+[`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22) の第 1 の等式は、層 $`r`$ の根で添字づけた反射公理を $`F_r`$ と書くと次のようになる。
 
 ```math
-|\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
+|\text{1-Y}| = \left|\mathsf{ACA}_0 + \{F_r \mid r \ge 1\}\right|_{\mathrm{WO}}.
 ```
 
-よって、この概略が正しければ $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ を満たすのは $`k = 0`$ だけで、1-Y の順序数は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ と $`\Pi^2_1\text{-}\mathsf{CA}_0`$ の証明論的順序数の間にある。この間は広い (一つ下の型では $`\mathsf{ACA}_0`$ と $`\Pi^1_1\text{-}\mathsf{CA}_0`$ の間、BMS では 2 行の行列全体に当たる)。詳しくは [upper.md](upper-ja.md) の 7 節にある。
-利用者が $`\Pi^1_k`$ のつもりで書いた場合は、すべての $`k`$ で $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$ が成り立つ。
+このリポジトリの [`wy-pto/`](wy-pto/README-ja.md) では、上の表にある weak-magma ω-Y と公式の ω-Y を比較した。
 
-上界は、より弱い 2 つの理論でも成り立つ (Lean で検査済み。[upper-ja.md](upper-ja.md) の 7 節)。
+| 結果 | Lean の定理 |
+|---|---|
+| 公式と weak-magma の順序型が等しい | [`WyPto.omegaType_eq_weak`](wy-pto/WyPto/Transfer/Cofinality.lean#L46) |
+| weak-magma から公式への共終な順序埋め込みがある | [`WyPto.weakEmbedding_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L35) |
+| 両者の種の順位の族は互いに共終である | [`WyPto.seeds_mutually_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L49) |
+| 公式の順序型は $`\mathsf{ACA}_0`$ にすべての有限の鍵長に対する有限帯の反射公理を加えた理論の WO-PTO に等しい | [`WyPto.omegaType_eq_woPTO`](wy-pto/WyPto/Transfer/Cofinality.lean#L64) |
+
+## 1-Y の下界の証明
+
+標準列 $`s`$ の順位を $`o(s)`$ とする。[階段写像を使った紙の証明](lower-ja.md#2-主結果)では、各自然数 $`n`$ について次の評価を得る。
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\Pi^1_n\text{-}\mathsf{CA}_0| \le o((1,2,4,\ldots,2^{n+2})) \lt o((1,3)),
+\qquad |Z_2| \le o((1,3)) \lt |\text{1-Y}|.
 ```
 
-ここで $`\mathsf{ATR}^3_0`$ は第三階の $`\mathsf{ATR}_0`$ ($`\Pi^2_0\text{-}\mathsf{CA}_0`$ に、クラスについて整礎な関係に沿った $`\Pi^2_0`$ 作用素の超限再帰を加えたもの) であり、$`T_{\mathrm{1Y}}`$ は $`\Pi^2_0\text{-}\mathsf{CA}_0`$ に、上界の証明が使う 2 つの再帰だけを加えたものである。
-
-上端の述語の層を数詞で制限すると、$`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$ となる理論 $`T_{\lt\omega}`$ が得られる (Lean で検査した)。最初の $`\le`$ が真の不等号かどうかは分かっていない。$`T_{\lt\omega}`$ は、$`\Pi^2_0\text{-}\mathsf{CA}_0`$ に長さ $`\omega_1`$ 以下の再帰だけを加えた理論 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ ($`\mathsf{ACA}_0^+`$ の第三階での類似物) に含まれる。よって $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$ である (Lean で検査した)。
-
-## 方法
+この証明のうち、階段写像による移送と保存性の議論は Lean では未形式化である。展開と階段写像の補題は[有限の範囲で計算機検査](#計算機検査)も行った。
 
 1. hzyhhzy は Lean で $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$ (高さ $`n+1`$ 以下の BMS の順序型) を証明した。Goucher は Lean で BMS 全体の順序数が $`|Z_2|`$ に等しいことを証明した。hzyhhzy はこれと合わせて $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$ を Lean で示している。
-2. 本稿は**階段写像** $`\mathrm{St}_h`$ を定義する。これは高さ $`h`$ の BMS 行列 $`X`$ の前に $`h-1`$ 個の列 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$ を置き、各列に $`(h-1, h-2, \ldots, 0)`$ を足すものである。$`X`$ の展開 $`X[N]`$ は、$`\mathrm{St}_h(X)`$ からの BMS の展開の道で必ず得られる。
+2. 本稿は**階段写像** $`\mathrm{St}_h`$ を定義する。これは高さ $`h`$ の BMS 行列 $`X`$ の前に $`h-1`$ 個の列 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$ を置き、各列に $`(h-1, h-2, \ldots, 0)`$ を足すものである。$`X`$ の展開 $`X[N]`$ の像 $`\mathrm{St}_h(X[N])`$ は、$`\mathrm{St}_h(X)`$ からの BMS の展開の道で必ず得られる。
 3. その道の上の行列はすべて、Phyrion の符号化 $`D`$ の像で、one-layer の 1-Y 数列に対応する。one-layer の数列では 1-Y の展開は 0-Y の展開に一致する。Phyrion は Lean で $`D(E^0_N(s)) = D(s)[N]`$ を証明している。よって $`\mathrm{seed}(h+1)`$ の下の BMS の降下は、1-Y の $`(1,2,4,\ldots,2^{h+1}) = (1,3)[h+1]`$ の下の降下に移る。降下の長さについての帰納法で $`\mathrm{rowLimit}(h) \le o((1,2,4,\ldots,2^{h+1}))`$ を得る。
 4. $`\Pi^2_0\text{-}\mathsf{CA}_0`$ は $`\mathcal L_2`$ の文について $`Z_2`$ の保存拡大である (定義可能なクラスでモデルを拡張する)。
 
-上界は次の手順による。
+## 1-Y の上界の証明
 
-1. Phyrion は ZFC で 1-Y の整礎性を証明した (紙の証明)。強さを使うのは、$`L_{\omega_1}`$ 上の真理述語の塔とその上の Skolem 閉包から、可算順序数の列 $`\alpha_0 \lt \alpha_1 \lt \cdots`$ を作る段だけである。後半はその列の符号だけを読む。
-2. 本稿は、この列の存在を表す $`\Sigma^1_2`$ 文 $`\mathsf S`$ をとり、$`\mathsf{ATR}_0 + \mathsf S`$ が 1-Y の整礎性を証明することを概略で示す。
-3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ は第三階の ATR (クラス上の超限再帰) を証明し、それで作る上端の述語と、名前 (項の値) の最初の隙間を使うと、選択公理なしに $`\mathsf S`$ を証明する。
+[上界の証明](upper-ja.md)では、1-Y の山の図式と展開の証書を並べた木を作り、その Kleene–Brouwer 順序を自然数上の順序 $`P`$ として表す。
 
-下界の詳しい定義と証明は [lower.md](lower-ja.md)、上界の概略は [upper.md](upper-ja.md) にある。$`\Pi^2_0\text{-}\mathsf{CA}_0`$ の定義は [pi20-ca0-definition.md](pi20-ca0-definition-ja.md) にある。
+```math
+|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+```
 
-## 何が証明済みか
+1. 空でない列への展開を木の子への移動に対応させ、[`Child.lt_type`](lean/OneYBounds/Child.lean#L78) で左の不等式を示す。
+2. [`Supplied.lemmaC`](lean/OneYBounds/LemmaC.lean#L478) と [`LemmaA.minimumPrinciple_true`](lean/OneYBounds/LemmaA.lean#L33) により、$`\Pi^2_1\text{-}\mathsf{CA}_0`$ のすべてのモデルで $`P`$ の最小元原理が成り立つ。[`Final.presentation`](lean/OneYBounds/Final.lean#L29) で完全性定理から導出を得て、右の不等式を示す。
 
-| 部分 | 状態 |
-|---|---|
-| $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy と Goucher の Lean 証明 |
-| 1-Y の整列性、正準再構成、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion の Lean 証明 |
-| one-layer 補題、階段写像の補題、種の等式、組み立て、$`\Pi^2_0`$ の保存性 | 本稿の紙の証明 + 計算機検査 (Lean 未形式化) |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md)。Lean で検査済み |
-| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 本稿の概略 (upper.md の 7 節)。Lean で検査済み |
+## 1-Y の上界の Lean 証明の検証
 
-## 上界の Lean 証明の検証
-
-Lean の主定理は `OneYBounds.upperBound : UpperBound` ([lean/OneYBounds/Main.lean](lean/OneYBounds/Main.lean)) である。`UpperBound` は「生成された 1-Y 数列の辞書式順序の整列性の証明 `wo` のどれについても `oneYType wo < pto₃ 1`」という命題である ([lean/OneYBounds/Statement.lean](lean/OneYBounds/Statement.lean))。これを次の 3 つの方法で確かめた。
+1-Y の上界の主定理は [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17) である。`UpperBound` は「生成された 1-Y 数列の辞書式順序の整列性の証明 `wo` のどれについても `oneYType wo < pto₃ 1`」という命題である ([命題の定義](lean/OneYBounds/Statement.lean#L30))。これを次の 3 つの方法で確かめた。
 
 1. **主定理の記述の監査.** 証明を書いたのとは別のエージェントに、記述に現れる定義を Goucher の z2_eq_bm4 と Mathlib まで追わせた。結果は次のとおりである。
    - `Presentation₃ k` は、数だけを量化する計算可能な順序の論理式と、その最小元原理の `theory₃ k` での導出の組である。これは Goucher の `Presentation` と欄ごとに同じ形である。`pto₃ k` はその順序型の上限で、Goucher の `z2Ordinal` と同じ形である。
@@ -185,10 +215,10 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # Phyrion の y1/engine.js 
 
 ## ファイル
 
-- `lower.md`: 下界の定義、定理、証明、検査の範囲
-- `upper.md`: 上界の証明の概略
-- `docs/plan.md`: 上界を Lean で形式化する計画
-- `docs/task.md`: 進捗ツリー
+- [lean/OneYBounds.lean](lean/OneYBounds.lean) は 1-Y の上界の Lean 証明を読み込み、各定理の依存公理を表示する。
+- [lower-ja.md](lower-ja.md) に下界の証明と検査の範囲、[upper-ja.md](upper-ja.md) に上界の証明の解説がある。
+- [wy-pto/README-ja.md](wy-pto/README-ja.md) に ω-Y の主定理とビルド手順がある。
+- [形式化の計画](docs/plan-ja.md) と [進捗の記録](docs/task-ja.md) に 1-Y の証明の各段階をまとめた。
 - `map.html`: PrSS から WBM までの定義日と強さの図。公開版は [koteitan.github.io/1y-bounds/map.html?lang=ja](https://koteitan.github.io/1y-bounds/map.html?lang=ja)
 - `tools/bms.js`: BM4 (Goucher の参照定義に合わせた実装)
 - `tools/oney.js`: 1-Y 数列 (Phyrion の定義の独立実装)

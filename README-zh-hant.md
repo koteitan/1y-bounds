@@ -1,71 +1,103 @@
 [Chinese (Simplified)](README-zh-hans.md) | [Chinese (Traditional)](README-zh-hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-# 1-Y 數列序數的上下界：$`|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \lt |\text{1-Y}| \lt |\Pi^2_1\text{-}\mathsf{CA}_0|`$
+# 1-Y 數列序數的上下界
 
-## 問題
-
-關於 1-Y 數列（Y 數列）的序數 $`|\text{1-Y}|`$，以與 [hzyhhzy/proof-theoretic-ordinal-results](https://github.com/hzyhhzy/proof-theoretic-ordinal-results) 相同的方法（透過 BMS 的列數來度量證明論序數的方法），求出使 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ 成立的 $`k`$。
-此外，求出使 $`|\text{1-Y}| \lt |\Pi^x_y\text{-}\mathsf{CA}_0|`$ 成立的上界。
-
-## 答案
-
-$`k = 0`$。
+1-Y 數列的序數嚴格介於以下兩個理論的證明論序數之間。
 
 ```math
-|\Pi^1_n\text{-}\mathsf{CA}_0| \le o\bigl((1,2,4,\ldots,2^{n+2})\bigr) < o((1,3)),\qquad |\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2| \le o((1,3)) < |\text{1-Y}| .
+|\Pi^2_0\text{-}\mathsf{CA}_0| = |Z_2|
+\lt |\text{1-Y}|
+\lt |\Pi^2_1\text{-}\mathsf{CA}_0|.
 ```
 
-其中 $`o(s)`$ 是 1-Y 標準序列 $`s`$ 的序數，$`|\text{1-Y}|`$ 是全體標準序列在字典序下的序型。
+這裡 $`|\text{1-Y}|`$ 表示將 1-Y 規則生成的標準數列按字典序排列所得到的序型。
+因此，滿足 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ 的自然數
+**只有 $`k=0`$**。由上述不等式和[證明論序數的單調性](lean/OneYBounds/Ordinal3.lean#L79)可排除所有 $`k \ge 1`$ 的情形。
 
-上界為 $`x = 2`$，$`y = 1`$（已用 Lean 檢驗）。
+## 主定理
+
+| 結果 | 命題 | 證明 | 首次收錄證明的提交時間（JST） |
+|---|---|---|---|
+| 1-Y 的下界 | $`\lvert\Pi^2_0\text{-}\mathsf{CA}_0\rvert = \lvert Z_2\rvert \lt \lvert\text{1-Y}\rvert`$ | [定理 A 的推論和定理 B](lower-zh-hant.md#2-主要結果)（紙本證明） | [2026-12-13 14:08:21](https://github.com/koteitan/1y-bounds/commit/0afbfdbb5ec3c7605b6776daae500e0344c0f46d) |
+| 1-Y 的上界 | $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17) | [2026-12-13 23:03:48](https://github.com/koteitan/1y-bounds/commit/09dc27ab862f5fc7d40d207c553cc18901a750f1) |
+| 使用兩種遞迴的上界 | $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert`$ | [`Weak.oneY_lt_pto1Y`](lean/OneYBounds/Weak.lean#L377) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 限制層數的上界 | $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert`$ | [`Weak.oneY_le_ptoOmega`](lean/OneYBounds/Weak.lean#L398) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+| 限制遞迴長度的上界 | $`\lvert\text{1-Y}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert`$ | [`Plus.oneY_le_ptoPlus`](lean/OneYBounds/Plus.lean#L364) | [2026-12-14 05:58:27](https://github.com/koteitan/1y-bounds/commit/787b77ab17c2924be91477d9a40c4428a84beef5) |
+
+表中的時間是首次收錄完整證明的提交時間（日本標準時間）。
+這表示證明至遲在該時刻已完成。最後三項證明收錄在同一次提交中。
+
+表中所有上界都已在 [Lean](lean/OneYBounds.lean) 中證明。`Weak` 和 `Plus` 是 `OneYBounds` 中的命名空間。
+這些證明尚未確定最後兩項的不等式是否嚴格成立。
+
+### 用於上界的各理論之間的關係
+
+根據在[基礎理論](pi20-ca0-definition-zh-hant.md) $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入的超限遞迴，可以更細緻地比較各個上界。
+$`\mathsf{ATR}^3_0`$ 允許三階超限遞迴，$`T_{\mathrm{1Y}}`$ 只允許證明 1-Y 上界時用到的兩種遞迴。
+$`T_{\lt\omega}`$ 對其中頂端謂詞的層數設定有限上限，並為每個上限設置一條公理。
+$`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 將遞迴長度限制在 $`\omega_1`$ 以內。定義見[上界證明第 7 節](upper-zh-hant.md)。
+
+| 序數比較 | Lean 定理（從左到右） |
+|---|---|
+| $`\lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Weak.ptoOmega_le_pto1Y`](lean/OneYBounds/Weak.lean#L408)、[`Weak.pto1Y_le_ptoATR`](lean/OneYBounds/Weak.lean#L416) |
+| $`\lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | [`Plus.ptoOmega_le_ptoPlus`](lean/OneYBounds/Plus.lean#L344)、[`Plus.ptoPlus_le_ptoATR`](lean/OneYBounds/Plus.lean#L353) |
+| $`\lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | [`Weak.ptoATR_le_pto₃`](lean/OneYBounds/Weak.lean#L427) |
+
+### 與其他序數記號的比較
+
+結合以下外部 Lean 證明也能得到 $`|Z_2| \lt |\text{1-Y}|`$。這裡 $`\operatorname{otp}`$ 表示序型。
+
+| 命題 | 外部 Lean 證明 |
+|---|---|
+| $`\lvert Z_2\rvert = \operatorname{otp}(\mathrm{BM4})`$ | Goucher [`Z2BM4.z2_eq_bm4`](https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean#L46) |
+| $`\operatorname{otp}(\mathrm{BM4}) \lt \operatorname{otp}(\mathrm{TBMS}) \lt \lvert\text{1-Y}\rvert \lt \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}})`$ | Phyrion1343 [`OrdinalPTO.comparison`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OrdinalPTO.lean#L33) |
+
+Phyrion1343 還證明了 1-Y 的序型等於一個算術理論的證明論序數。
+用 $`F_r`$ 表示第 $`r`$ 層以根為下標的反射公理，則 [`oneY_pto`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/e198ad45ffc3c8cc697eee354471cd58da20998b/OneYTruth/ACA.lean#L22) 的第一個等式可以寫成
 
 ```math
-|\text{1-Y}| < |\Pi^2_1\text{-}\mathsf{CA}_0| < |Z_3| .
+|\text{1-Y}| = \left|\mathsf{ACA}_0 + \{F_r \mid r \ge 1\}\right|_{\mathrm{WO}}.
 ```
 
-因此，若此概要正確，則滿足 $`|\Pi^2_k\text{-}\mathsf{CA}_0| \le |\text{1-Y}|`$ 的只有 $`k = 0`$，而 1-Y 的序數介於 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 與 $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的證明論序數之間。這個區間很寬（在低一階的型中相當於 $`\mathsf{ACA}_0`$ 與 $`\Pi^1_1\text{-}\mathsf{CA}_0`$ 之間，在 BMS 中相當於全體 2 列矩陣）。詳見 [upper.md](upper-zh-hant.md) 第 7 節。
-若使用者原本想寫的是 $`\Pi^1_k`$，則對所有 $`k`$ 都有 $`|\Pi^1_k\text{-}\mathsf{CA}_0| \lt  |\text{1-Y}|`$。
+本儲存庫的 [`wy-pto/`](wy-pto/README-zh-hant.md) 比較了上表中的 weak-magma ω-Y 與官方 ω-Y。
 
-上界在兩個更弱的理論中也成立（已用 Lean 檢驗；見 [upper-zh-hant.md](upper-zh-hant.md) 第 7 節）：
+| 結果 | Lean 定理 |
+|---|---|
+| 官方與 weak-magma 的序型相等。 | [`WyPto.omegaType_eq_weak`](wy-pto/WyPto/Transfer/Cofinality.lean#L46) |
+| 存在從 weak-magma 到官方的共尾序嵌入。 | [`WyPto.weakEmbedding_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L35) |
+| 兩族種子數列的秩互相共尾。 | [`WyPto.seeds_mutually_cofinal`](wy-pto/WyPto/Transfer/Cofinality.lean#L49) |
+| 官方的序型等於在 $`\mathsf{ACA}_0`$ 上加入所有有限鍵長的有限帶反射公理所得理論的 WO-PTO。 | [`WyPto.omegaType_eq_woPTO`](wy-pto/WyPto/Transfer/Cofinality.lean#L64) |
+
+## 1-Y 下界的證明
+
+記標準數列 $`s`$ 的秩為 $`o(s)`$。[使用階梯映射的紙本證明](lower-zh-hant.md#2-主要結果)給出了每個自然數 $`n`$ 對應的下列估計。
 
 ```math
-|\text{1-Y}| < |T_{\mathrm{1Y}}| \le |\mathsf{ATR}^3_0| \le |\Pi^2_1\text{-}\mathsf{CA}_0| .
+|\Pi^1_n\text{-}\mathsf{CA}_0| \le o((1,2,4,\ldots,2^{n+2})) \lt o((1,3)),
+\qquad |Z_2| \le o((1,3)) \lt |\text{1-Y}|.
 ```
 
-這裡 $`\mathsf{ATR}^3_0`$ 是第三階 $`\mathsf{ATR}_0`$（在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入沿著對類良基的關係之 $`\Pi^2_0`$ 算子的超限遞迴），$`T_{\mathrm{1Y}}`$ 是在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上只加入上界證明所用的兩個遞迴的理論。
-
-用數詞限制上端謂詞的層，得到滿足 $`|\text{1-Y}| \le |T_{\lt\omega}| \le |T_{\mathrm{1Y}}|`$ 的理論 $`T_{\lt\omega}`$（已用 Lean 檢驗）。第一個 $`\le`$ 是否為嚴格不等號尚不清楚。$`T_{\lt\omega}`$ 包含於理論 $`\Pi^2_0\text{-}\mathsf{CA}_0^+`$ 中，後者只在 $`\Pi^2_0\text{-}\mathsf{CA}_0`$ 上加入長度至多為 $`\omega_1`$ 的遞迴，是 $`\mathsf{ACA}_0^+`$ 在第三階中的類似物。因此 $`|\text{1-Y}| \le |\Pi^2_0\text{-}\mathsf{CA}_0^+| \le |\mathsf{ATR}^3_0|`$（已用 Lean 檢驗）。
-
-## 方法
+其中，透過階梯映射的轉移和保守性論證尚未在 Lean 中形式化。關於展開和階梯映射的引理還經過了[有限範圍內的電腦檢驗](#電腦檢驗)。
 
 1. hzyhhzy 用 Lean 證明了 $`|\Pi^1_n\text{-}\mathsf{CA}_0| = \mathrm{rowLimit}(n+1)`$（高度不超過 $`n+1`$ 的 BMS 的序型）。Goucher 用 Lean 證明了 BMS 整體的序數等於 $`|Z_2|`$。hzyhhzy 將兩者結合，用 Lean 證明了 $`\sup_n |\Pi^1_n\text{-}\mathsf{CA}_0| = |Z_2|`$。
-2. 本文定義**階梯映射** $`\mathrm{St}_h`$。它在高度 $`h`$ 的 BMS 矩陣 $`X`$ 之前放置 $`h-1`$ 個行 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$，並對每一行加上 $`(h-1, h-2, \ldots, 0)`$。$`X`$ 的展開 $`X[N]`$ 必定會出現在從 $`\mathrm{St}_h(X)`$ 出發的 BMS 展開路徑上。
+2. 本文定義**階梯映射** $`\mathrm{St}_h`$。它在高度 $`h`$ 的 BMS 矩陣 $`X`$ 之前放置 $`h-1`$ 個行 $`\pi_j = (j, j-1, \ldots, 1, 0, \ldots)`$，並對每一行加上 $`(h-1, h-2, \ldots, 0)`$。$`X`$ 的展開 $`X[N]`$ 的像 $`\mathrm{St}_h(X[N])`$ 必定會出現在從 $`\mathrm{St}_h(X)`$ 出發的 BMS 展開路徑上。
 3. 該路徑上的矩陣全都在 Phyrion 的編碼 $`D`$ 的像中，對應到 one-layer 的 1-Y 數列。對於 one-layer 數列，1-Y 的展開與 0-Y 的展開一致。Phyrion 用 Lean 證明了 $`D(E^0_N(s)) = D(s)[N]`$。因此 $`\mathrm{seed}(h+1)`$ 之下的 BMS 下降，會轉移為 1-Y 中 $`(1,2,4,\ldots,2^{h+1}) = (1,3)[h+1]`$ 之下的下降。對下降的長度做歸納，得到 $`\mathrm{rowLimit}(h) \le o((1,2,4,\ldots,2^{h+1}))`$。
 4. 對 $`\mathcal L_2`$ 的語句而言，$`\Pi^2_0\text{-}\mathsf{CA}_0`$ 是 $`Z_2`$ 的保守擴張（以可定義的類擴張模型）。
 
-上界依照以下步驟。
+## 1-Y 上界的證明
 
-1. Phyrion 在 ZFC 中證明了 1-Y 的良基性（紙本證明）。用到強度的只有一個步驟：由 $`L_{\omega_1}`$ 上的真理謂詞塔及其上的 Skolem 閉包，構造可數序數的序列 $`\alpha_0 \lt \alpha_1 \lt \cdots`$。後半部只讀取該序列的編碼。
-2. 本文取表示此序列存在的 $`\Sigma^1_2`$ 語句 $`\mathsf S`$，並以概要說明 $`\mathsf{ATR}_0 + \mathsf S`$ 證明 1-Y 的良基性。
-3. $`\Pi^2_1\text{-}\mathsf{CA}_0`$ 證明第三階的 ATR（類上的超限遞迴），並利用由此構造的上端謂詞，以及名稱（項的值）的第一個間隙，在不使用選擇公理的情況下證明 $`\mathsf S`$。
+[上界證明](upper-zh-hant.md)建構了一棵由 1-Y 山形圖和展開證書組成的數列樹，將這棵樹的 Kleene–Brouwer 序表示為自然數上的序 $`P`$。
 
-下界的詳細定義與證明見 [lower.md](lower-zh-hant.md)，上界的概要見 [upper.md](upper-zh-hant.md)。$`\Pi^2_0\text{-}\mathsf{CA}_0`$ 的定義見 [pi20-ca0-definition.md](pi20-ca0-definition-zh-hant.md)。
+```math
+|\text{1-Y}| \lt \operatorname{otp}(P) \le |\Pi^2_1\text{-}\mathsf{CA}_0|.
+```
 
-## 哪些已證明
+1. 將結果非空的展開對應到樹中向子節點的移動，由 [`Child.lt_type`](lean/OneYBounds/Child.lean#L78) 得到左邊的不等式。
+2. 由 [`Supplied.lemmaC`](lean/OneYBounds/LemmaC.lean#L478) 和 [`LemmaA.minimumPrinciple_true`](lean/OneYBounds/LemmaA.lean#L33) 可知，$`\Pi^2_1\text{-}\mathsf{CA}_0`$ 的所有模型都滿足 $`P`$ 的最小元原理。[`Final.presentation`](lean/OneYBounds/Final.lean#L29) 利用完備性定理得到形式推導，從而證明右邊的不等式。
 
-| 部分 | 狀態 |
-|---|---|
-| $`\lvert\Pi^1_n\text{-}\mathsf{CA}_0\rvert = \mathrm{rowLimit}(n+1)`$、$`\sup = \lvert Z_2\rvert`$ | hzyhhzy 與 Goucher 的 Lean 證明 |
-| 1-Y 的良序性、正準重構、$`F(D(s)) = s`$、$`D(E^0_N(s)) = D(s)[N]`$ | Phyrion 的 Lean 證明 |
-| one-layer 引理、階梯映射的引理、種子等式、組裝、$`\Pi^2_0`$ 的保守性 | 本文的紙本證明 + 電腦檢驗（未以 Lean 形式化） |
-| 上界 $`\lvert\text{1-Y}\rvert \lt \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本文的概要（upper.md）。已用 Lean 檢驗 |
-| $`\lvert\text{1-Y}\rvert \lt \lvert T_{\mathrm{1Y}}\rvert \le \lvert\mathsf{ATR}^3_0\rvert \le \lvert\Pi^2_1\text{-}\mathsf{CA}_0\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert T_{\mathrm{1Y}}\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
-| $`\lvert\text{1-Y}\rvert \le \lvert T_{\lt\omega}\rvert \le \lvert\Pi^2_0\text{-}\mathsf{CA}_0^+\rvert \le \lvert\mathsf{ATR}^3_0\rvert`$ | 本文的概要（upper.md 第 7 節）。已用 Lean 檢驗 |
+## 驗證 1-Y 上界的 Lean 證明
 
-## 上界 Lean 證明的驗證
-
-Lean 的主定理是 `OneYBounds.upperBound : UpperBound`（[lean/OneYBounds/Main.lean](lean/OneYBounds/Main.lean)）。`UpperBound` 是這樣一個命題：「對於所生成之 1-Y 數列的字典序之良序性的任何證明 `wo`，都有 `oneYType wo < pto₃ 1`」（[lean/OneYBounds/Statement.lean](lean/OneYBounds/Statement.lean)）。以下列 3 種方法確認了這一點。
+1-Y 上界的主定理是 [`OneYBounds.upperBound`](lean/OneYBounds/Main.lean#L17)。根據 `UpperBound` 的[定義](lean/OneYBounds/Statement.lean#L30)，對任意證明 `wo`，只要它證明了生成的 1-Y 數列的字典序是良序，就有 `oneYType wo < pto₃ 1`。我們用以下三種方法進行了驗證。
 
 1. **主定理陳述的審查.** 讓一個與撰寫證明者不同的代理，把陳述中出現的定義一路追溯到 Goucher 的 z2_eq_bm4 與 Mathlib。結果如下。
    - `Presentation₃ k` 是由「只對數做量化的可計算序的公式」與「其最小元原理在 `theory₃ k` 中的推導」所組成的配對。它與 Goucher 的 `Presentation` 逐欄位形式相同。`pto₃ k` 是其序型的上確界，與 Goucher 的 `z2Ordinal` 形式相同。
@@ -183,10 +215,10 @@ node tools/check-engine.js PATH/TO/engine.js 6 7 3   # 與 Phyrion 的 y1/engine
 
 ## 檔案
 
-- `lower.md`：下界的定義、定理、證明、檢驗範圍
-- `upper.md`：上界證明的概要
-- `docs/plan.md`：以 Lean 形式化上界的計畫
-- `docs/task.md`：進度樹
+- [lean/OneYBounds.lean](lean/OneYBounds.lean) 匯入 1-Y 上界的 Lean 證明，並列出各定理相依的公理。
+- [lower-zh-hant.md](lower-zh-hant.md) 給出下界的證明和檢驗範圍，[upper-zh-hant.md](upper-zh-hant.md) 解釋上界的證明。
+- [wy-pto/README-zh-hant.md](wy-pto/README-zh-hant.md) 給出 ω-Y 的主定理和建置方法。
+- [形式化計畫](docs/plan-zh-hant.md)和[進度記錄](docs/task-zh-hant.md)記錄了 1-Y 證明的各個階段。
 - `map.html`：從 PrSS 到 WBM 的定義日期與強度的圖。公開版為 [koteitan.github.io/1y-bounds/map.html?lang=zh-hant](https://koteitan.github.io/1y-bounds/map.html?lang=zh-hant)
 - `tools/bms.js`：BM4（配合 Goucher 之參考定義的實作）
 - `tools/oney.js`：1-Y 數列（Phyrion 之定義的獨立實作）
